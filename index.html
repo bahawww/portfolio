@@ -88,6 +88,7 @@
       }
       .js .bf.in { opacity: 1; filter: blur(0); transform: translateY(calc(var(--bf-y, 6px) * -1)); }
       .hero h1.bf, .hero .tagline.bf { --bf-y: 8px; }
+      .js .bf.bf-done { transition: transform .2s ease, box-shadow .25s ease, background .18s ease, color .18s ease, border-color .2s ease; will-change: auto; }
 
       h2.sec {
         font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
@@ -354,10 +355,70 @@
         .js .bf, .js .bf.in { opacity: 1; filter: none; transform: none; transition: none; }
         * { transition-duration: 0.01ms !important; }
       }
+
+      /* ---------- interactive extras ---------- */
+      #net-bg {
+        position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+        opacity: 0.55;
+      }
+      .view { position: relative; z-index: 1; }
+      .wave { display: inline-block; transform-origin: 70% 70%; cursor: grab; }
+      .wave.go, .hero h1:hover .wave { animation: wave 1.6s ease-in-out; }
+      @keyframes wave {
+        0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(14deg); }
+        20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); }
+      }
+      .avatar { transition: transform 0.4s cubic-bezier(.2,.7,.2,1), box-shadow 0.4s ease; }
+      .avatar:hover { transform: rotate(-4deg) scale(1.06); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+      .stat {
+        border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      .stat:hover { border-color: var(--faint); transform: translateY(-2px); }
+      .stat-num { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      .skill { transition: transform .18s ease, background .18s ease, color .18s ease; cursor: default; }
+      .skill:hover { transform: translateY(-2px) scale(1.06); }
+
+      .project-card { position: relative; transform-style: preserve-3d; will-change: transform; }
+      .project-card::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.10), transparent 45%);
+        opacity: 0; transition: opacity .3s ease;
+      }
+      .project-card:hover::before { opacity: 1; }
+      .project-card .project-shot { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+      .project-card:hover .project-shot { transform: scale(1.03); }
+      .project-card { overflow: hidden; }
+
+      .copy-email { cursor: copy; }
+      .toast {
+        position: fixed; left: 50%; bottom: 92px; z-index: 70;
+        transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+        background: var(--badge-bg); color: var(--badge-fg); font-size: 13px; font-weight: 500;
+        padding: 8px 14px; border-radius: 999px; transition: opacity .25s ease, transform .25s ease;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+      @media (max-width: 560px) {
+        .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .stat-num { font-size: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #net-bg { display: none; }
+        .wave.go, .hero h1:hover .wave { animation: none; }
+      }
     </style>
   </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
+    <canvas id="net-bg" aria-hidden="true"></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- ================= HOME ================= -->
     <main class="view active" id="view-home">
@@ -366,7 +427,7 @@
         <!-- HERO -->
         <header class="hero reveal">
           <div class="hero-text">
-            <h1>Hi, I'm Bahar <span aria-hidden="true">👋</span></h1>
+            <h1>Hi, I'm Bahar <span class="wave" aria-hidden="true">👋</span></h1>
             <p class="tagline">Network Engineer behind the links you never notice, because they never fail.</p>
             <div class="hero-actions">
               <a class="pill-btn" href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener"><span class="dot"></span><span class="pb-text">CV Review</span><span class="pb-hover" aria-hidden="true">CV Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
@@ -381,6 +442,11 @@
           <h2 class="sec" id="h-about">About</h2>
           <div class="about">
             <p>I got into networking at SMK Negeri 1 Bukateja in 2020, and that curiosity led me to Telkom Indonesia, Politeknik Negeri Semarang, and Weave, where I migrated B2B networks to MPLS across 17 stations and monitored 1,680 devices. Now I'm working on a final project that brings AI into computer networking. We'll see where the packets take me next.</p>
+            <div class="stats">
+              <div class="stat"><div class="stat-num" data-count="17">0</div><div class="stat-label">Station sites migrated to MPLS</div></div>
+              <div class="stat"><div class="stat-num" data-count="1680">0</div><div class="stat-label">Devices monitored in real time</div></div>
+              <div class="stat"><div class="stat-num" data-count="12">0</div><div class="stat-label">Inter-station fiber links validated</div></div>
+            </div>
           </div>
         </section>
 
@@ -505,7 +571,7 @@
           <div class="center-head" style="margin-bottom:0">
             <span class="tag">Contact</span>
             <h2 id="h-contact">Get in Touch</h2>
-            <p>Want to chat? Just shoot me a DM <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">on Instagram</a> or send an email to <a href="mailto:careerbahar@gmail.com">careerbahar@gmail.com</a>, and I'll respond whenever I can. Would be glad to connect.</p>
+            <p>Want to chat? Just shoot me a DM <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">on Instagram</a> or send an email to <a class="copy-email" href="mailto:careerbahar@gmail.com" title="Click to copy">careerbahar@gmail.com</a>, and I'll respond whenever I can. Would be glad to connect.</p>
           </div>
         </section>
 
@@ -594,8 +660,18 @@
         } else {
           root.setAttribute("data-theme", "light");
         }
-        document.getElementById("theme-toggle").addEventListener("click", function () {
-          root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        var themeBtn = document.getElementById("theme-toggle");
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!document.startViewTransition || reduce) { root.setAttribute("data-theme", next); return; }
+          var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          document.startViewTransition(function () { root.setAttribute("data-theme", next); }).ready.then(function () {
+            document.documentElement.animate(
+              { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+              { duration: 550, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+          });
         });
 
         /* ----- view switching (home / blog / article) ----- */
@@ -649,8 +725,10 @@
             var hits = entries.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
             hits.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
             hits.forEach(function (el, i) {
-              el.style.transitionDelay = Math.min(i * 40, 900) + "ms";
+              var dl = Math.min(i * 40, 900);
+              el.style.transitionDelay = dl + "ms";
               el.classList.add("in");
+              setTimeout(function () { el.style.transitionDelay = ""; el.classList.add("bf-done"); }, dl + 450);
               io.unobserve(el);
             });
           }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
@@ -661,6 +739,109 @@
           });
         }
         revealScan();
+
+
+        /* ----- interactive extras ----- */
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* waving hand on load and on tap */
+        var wave = document.querySelector(".wave");
+        if (wave) {
+          setTimeout(function () { wave.classList.add("go"); }, 600);
+          wave.addEventListener("animationend", function () { wave.classList.remove("go"); });
+          wave.addEventListener("click", function () { wave.classList.remove("go"); void wave.offsetWidth; wave.classList.add("go"); });
+        }
+
+        /* count-up stats */
+        function countUp(el) {
+          var end = +el.getAttribute("data-count"), t0 = null, dur = 1400;
+          if (reduceMotion) { el.textContent = end.toLocaleString("en-US"); return; }
+          function step(t) {
+            if (!t0) t0 = t;
+            var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+            el.textContent = Math.round(end * e).toLocaleString("en-US");
+            if (k < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        var nums = document.querySelectorAll(".stat-num");
+        if ("IntersectionObserver" in window) {
+          var cio = new IntersectionObserver(function (es) {
+            es.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
+          }, { threshold: 0.6 });
+          nums.forEach(function (n) { cio.observe(n); });
+        } else { nums.forEach(countUp); }
+
+        /* project card tilt + spotlight */
+        document.querySelectorAll(".project-card").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            var r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+            card.style.setProperty("--mx", (px * 100) + "%"); card.style.setProperty("--my", (py * 100) + "%");
+            if (!reduceMotion && e.pointerType === "mouse") {
+              card.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 4).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 5).toFixed(2) + "deg)";
+            }
+          });
+          card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+        });
+
+        /* copy email with toast */
+        var toast = document.getElementById("toast"), toastT;
+        function showToast(msg) {
+          toast.textContent = msg; toast.classList.add("show");
+          clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+        }
+        document.querySelectorAll(".copy-email").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            var mail = a.getAttribute("href").replace("mailto:", "");
+            if (navigator.clipboard && window.isSecureContext) {
+              e.preventDefault();
+              navigator.clipboard.writeText(mail).then(function () { showToast("Email copied to clipboard"); },
+                function () { location.href = "mailto:" + mail; });
+            }
+          });
+        });
+
+        /* network background: drifting nodes, links light up near the cursor */
+        (function () {
+          var cv = document.getElementById("net-bg");
+          if (!cv || reduceMotion) return;
+          var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, nodes = [];
+          var mouse = { x: -9999, y: -9999 };
+          function size() {
+            W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            var n = Math.round(Math.min(70, W * H / 22000)); nodes = [];
+            for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+          }
+          size(); addEventListener("resize", size);
+          addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+          addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+          var LINK = 130, HOT = 170, running = true;
+          document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
+          function tick() {
+            if (!running) return;
+            var dark = root.getAttribute("data-theme") === "dark", c = dark ? "255,255,255" : "10,10,10";
+            ctx.clearRect(0, 0, W, H);
+            for (var i = 0; i < nodes.length; i++) {
+              var a = nodes[i]; a.x += a.vx; a.y += a.vy;
+              if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+              var dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+              if (dm < HOT) { a.x += (a.x - mouse.x) / dm * 0.25; a.y += (a.y - mouse.y) / dm * 0.25; }
+              for (var j = i + 1; j < nodes.length; j++) {
+                var b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d < LINK) {
+                  var hot = Math.min(dm, Math.hypot(b.x - mouse.x, b.y - mouse.y)) < HOT;
+                  ctx.strokeStyle = hot ? "rgba(239,68,68," + (0.55 * (1 - d / LINK)) + ")" : "rgba(" + c + "," + (0.12 * (1 - d / LINK)) + ")";
+                  ctx.lineWidth = hot ? 1.2 : 0.8;
+                  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+              }
+              ctx.fillStyle = dm < HOT ? "rgba(239,68,68,.9)" : "rgba(" + c + ",.28)";
+              ctx.beginPath(); ctx.arc(a.x, a.y, dm < HOT ? 2.2 : 1.5, 0, 6.283); ctx.fill();
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        })();
 
         /* ----- dock magnification (desktop hover, like the reference) ----- */
         var dock = document.getElementById("dock");
