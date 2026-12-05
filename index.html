@@ -359,7 +359,9 @@
       /* ---------- interactive extras ---------- */
       #net-bg {
         position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-        opacity: 0.55;
+        opacity: 0.6; filter: blur(1px);
+        -webkit-mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,.25) calc(50% - 360px), rgba(0,0,0,.25) calc(50% + 360px), #000 100%);
+        mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,.25) calc(50% - 360px), rgba(0,0,0,.25) calc(50% + 360px), #000 100%);
       }
       .view { position: relative; z-index: 1; }
       .wave { display: inline-block; transform-origin: 70% 70%; cursor: grab; }
