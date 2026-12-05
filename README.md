@@ -25,7 +25,7 @@ Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengatu
 ## Teknologi
 
 - **Satu file `index.html`**: HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa build step, tanpa dependensi.
-- Font **Inter** dari Google Fonts; kode memakai monospace sistem.
+- Font **Inter** variable di-host sendiri (`assets/fonts`, 48 KB, satu file untuk semua ketebalan); kode memakai monospace sistem.
 - Di-deploy di **Vercel** sebagai situs statis. Setiap push ke `main` otomatis deploy ke production.
 
 ## Fitur interaktif
@@ -44,12 +44,13 @@ Semua animasi dimatikan kalau pengunjung mengaktifkan *reduce motion*.
 
 ```
 index.html              seluruh halaman: konten, gaya, dan skrip
-vercel.json             header cache (aset 7 hari) dan header keamanan dasar
+vercel.json             header cache (font 1 tahun, aset 7 hari) dan header keamanan dasar
 favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
 assets/
-  foto-bahar-240.jpg    foto profil
-  logo/                 logo tempat kerja, kampus, dan sertifikasi (192 px)
+  foto-bahar-240.webp   foto profil
+  fonts/                Inter variable (woff2) + lisensi OFL
+  logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
   projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
   blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
 ```
@@ -79,6 +80,10 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` di daftar blog, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode pakai `<pre class="code" data-lang="sh|ts|text">`, warnanya diberi otomatis.
 
 **Ganti gambar = ganti nama file**, misalnya `louvre-workspace-v5.webp` → `-v5.webp`. Aset di-cache 7 hari, jadi menimpa file lama dengan nama yang sama bisa membuat pengunjung masih melihat versi lama.
+
+## Performa
+
+Muatan halaman utama sekitar 175 KB tanpa kompresi (10 request, satu domain): HTML 98 KB (sekitar 25 KB setelah kompresi Vercel), font 48 KB, sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
 
 ## Catatan
 
