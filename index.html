@@ -7,10 +7,19 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>Bahar Rizqi Patria</title>
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baharzqi.vercel.app/" />
+    <meta property="og:title" content="Bahar Rizqi Patria" />
+    <meta property="og:description" content="Network Engineer behind the links you never notice, because they never fail." />
+    <meta property="og:image" content="https://baharzqi.vercel.app/assets/projects/louvre-workspace-v4.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
     <meta name="description" content="Portfolio of Bahar Rizqi Patria: Network Engineer (MPLS, fiber optic, network monitoring) and D4 Telecommunications Engineering student at Politeknik Negeri Semarang." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #ffffff;
@@ -376,7 +385,7 @@
 
       /* ---------- floating dock ---------- */
       .dock {
-        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+        position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
         z-index: 50; display: flex; align-items: flex-end; gap: 2px;
         background: var(--dock-bg); border: 1px solid var(--dock-line);
         border-radius: 999px; padding: 5px 7px;
@@ -501,6 +510,57 @@
         .js .view.active, .js .dock { animation: none; }
         .wave.go, .hero h1:hover .wave { animation: none; }
       }
+
+      /* ---------- mobile polish ---------- */
+      html { -webkit-text-size-adjust: 100%; }
+      a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      img { max-width: 100%; }
+      @media (max-width: 560px) {
+        .wrap { padding: 48px 18px calc(130px + env(safe-area-inset-bottom)); }
+        section { margin-top: 44px; }
+        .hero { gap: 14px; }
+        .hero h1 { font-size: 34px; letter-spacing: -0.04em; margin-bottom: 10px; }
+        .hero .tagline { font-size: 16px; }
+        .avatar, .avatar-slot { width: 76px; height: 76px; }
+        .hero-actions { gap: 8px; margin-top: 20px; }
+        .pill-btn { min-height: 40px; padding: 8px 13px 8px 26px; font-size: 13.5px; }
+        .pill-btn .dot { left: 12px; width: 6px; height: 6px; margin-top: -3px; }
+        .hero-actions { flex-wrap: nowrap; width: calc(100vw - 36px); }
+        .pill-btn { white-space: nowrap; }
+        .row-main { flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 10px 4px; }
+        .logo-img, .logo-slot { width: 40px; height: 40px; }
+        .row-info { flex: 1 1 calc(100% - 52px); }
+        .row-name { font-size: 14px; }
+        .row-role { font-size: 12.5px; }
+        .row-date { flex-basis: 100%; padding-left: 52px; font-size: 12px; margin-top: 2px; }
+        .row-detail-inner { padding: 4px 4px 12px 52px; }
+        .detail-list { font-size: 13.5px; }
+        .stats { gap: 8px; }
+        .stat { padding: 12px 10px 10px; }
+        .stat-num { font-size: 22px; }
+        .stat-label { font-size: 11px; }
+        .center-head { margin-bottom: 28px; }
+        .center-head h2 { font-size: 30px; }
+        .center-head p { font-size: 15px; }
+        .project-body { padding: 14px; }
+        .award { padding: 18px 0 18px 36px; }
+        .award h3 { font-size: 16px; }
+        .contact { margin-top: 80px; }
+        .article-head h1 { font-size: 21px; }
+        .article-body h2 { font-size: 19px; margin-top: 30px; }
+        .article-body pre.code { font-size: 12px; }
+        pre.code .line::before { width: 32px; padding-right: 12px; }
+        .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+      }
+      @media (max-width: 360px) {
+        .hero h1 { font-size: 30px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stats .stat:last-child { grid-column: 1 / -1; }
+      }
+      @media (hover: none) {
+        .project-card:hover .project-shot, .avatar:hover, .stat:hover, .skill:hover, .article-body .fig img:hover { transform: none; }
+        .dock-btn[data-tip]::after { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -523,7 +583,7 @@
               <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span><span class="pb-text">Personal Blog</span><span class="pb-hover" aria-hidden="true">Personal Blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
             </div>
           </div>
-          <img class="avatar" src="assets/foto-bahar.jpg" width="480" height="480" alt="Photo of Bahar Rizqi Patria" />
+          <img class="avatar" src="assets/foto-bahar-240.jpg" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
         </header>
 
         <!-- ABOUT -->
@@ -545,7 +605,7 @@
           <div class="row-list">
             <div class="row-item">
               <button class="row-main" type="button" aria-expanded="false">
-                <img class="logo-img" src="assets/logo/weave.png" width="48" height="48" alt="Logo Weave" loading="lazy" />
+                <img class="logo-img" src="assets/logo/weave.png" width="48" height="48" alt="Logo Weave" loading="lazy" decoding="async" />
                 <span class="row-info">
                   <span class="row-name"><span>PT. Integrasi Jaringan Ekosistem (Weave)</span>
                     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -561,7 +621,7 @@
             </div>
             <div class="row-item">
               <button class="row-main" type="button" aria-expanded="false">
-                <img class="logo-img" src="assets/logo/telkom.png" width="48" height="48" alt="Logo Telkom Indonesia" loading="lazy" />
+                <img class="logo-img" src="assets/logo/telkom.png" width="48" height="48" alt="Logo Telkom Indonesia" loading="lazy" decoding="async" />
                 <span class="row-info">
                   <span class="row-name"><span>PT. Telkom Indonesia</span>
                     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -583,7 +643,7 @@
           <h2 class="sec" id="h-edu">Education</h2>
           <div class="row-list">
             <div class="row-main row-static">
-              <img class="logo-img" src="assets/logo/polines.png" width="48" height="48" alt="Logo Politeknik Negeri Semarang" loading="lazy" />
+              <img class="logo-img" src="assets/logo/polines.png" width="48" height="48" alt="Logo Politeknik Negeri Semarang" loading="lazy" decoding="async" />
               <span class="row-info">
                 <span class="row-name"><span>Politeknik Negeri Semarang</span></span>
                 <span class="row-role">Bachelor of Applied Science (D4), Telecommunications Engineering · GPA 3.70 / 4.00</span>
@@ -591,7 +651,7 @@
               <span class="row-date">Aug 2023 – Present</span>
             </div>
             <div class="row-main row-static">
-              <img class="logo-img" src="assets/logo/smkn1-bukateja.png" width="48" height="48" alt="Logo SMK Negeri 1 Bukateja" loading="lazy" />
+              <img class="logo-img" src="assets/logo/smkn1-bukateja.png" width="48" height="48" alt="Logo SMK Negeri 1 Bukateja" loading="lazy" decoding="async" />
               <span class="row-info">
                 <span class="row-name"><span>SMK Negeri 1 Bukateja</span></span>
                 <span class="row-role">Computer and Network Engineering</span>
@@ -618,7 +678,7 @@
           </div>
           <div class="project-grid">
             <article class="project-card project-wide">
-              <img class="project-shot" src="assets/projects/louvre-workspace-v4.webp" width="1600" height="900" alt="Louvre at louvre.my.id connecting Sport Louvre, Langit Jakarta, the brand guide, and Pulse on one VPS" loading="lazy" />
+              <img class="project-shot" src="assets/projects/louvre-workspace-v4.webp" srcset="assets/projects/louvre-workspace-v4-800.webp 800w, assets/projects/louvre-workspace-v4.webp 1600w" sizes="(max-width: 700px) 100vw, 624px" decoding="async" width="1600" height="900" alt="Louvre at louvre.my.id connecting Sport Louvre, Langit Jakarta, the brand guide, and Pulse on one VPS" loading="lazy" decoding="async" />
               <div class="project-body">
                 <h3>Louvre Workspace</h3>
                 <div class="project-date">Nov 2026 – Present</div>
@@ -1150,11 +1210,11 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         (function () {
           var cv = document.getElementById("net-bg");
           if (!cv || reduceMotion) return;
-          var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, nodes = [];
+          var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2), W, H, nodes = [];
           var mouse = { x: -9999, y: -9999 };
           function size() {
             W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            var n = Math.round(Math.min(70, W * H / 22000)); nodes = [];
+            var small = W < 700 || !(window.matchMedia && matchMedia('(pointer: fine)').matches); var n = Math.round(Math.min(small ? 26 : 70, W * H / (small ? 16000 : 22000))); nodes = [];
             for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
           }
           size(); addEventListener("resize", size);
