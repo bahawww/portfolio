@@ -216,6 +216,7 @@
       }
       .mini-btn svg { width: 14px; height: 14px; }
 
+      .project-wide { grid-column: 1 / -1; }
       .project-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--slot-bg); }
 
       /* ---------- awards timeline ---------- */
@@ -425,44 +426,14 @@
             <p>My recent works and projects that I've built in teams and individually. Feel free to check them out!</p>
           </div>
           <div class="project-grid">
-            <article class="project-card">
-              <img class="project-shot" src="assets/projects/sport-louvre.webp" width="960" height="600" alt="Screenshot of Sport Louvre" loading="lazy" />
+            <article class="project-card project-wide">
+              <img class="project-shot" src="assets/projects/louvre-workspace.webp" width="1200" height="675" alt="Louvre workspace with Sport Louvre, Langit Jakarta, and Louvre Logo" loading="lazy" />
               <div class="project-body">
-                <h3>Sport Louvre</h3>
-                <div class="project-date">Nov 2026</div>
-                <p class="project-desc">Football player market value analysis covering 2,418 players from Europe's top five leagues.</p>
-                <div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span></div>
-                <div class="card-actions"><a class="mini-btn" href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</a><a class="mini-btn" href="https://github.com/bahawww/sport-louvre" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a></div>
-              </div>
-            </article>
-            <article class="project-card">
-              <img class="project-shot" src="assets/projects/langit-jakarta.webp" width="960" height="600" alt="Screenshot of Langit Jakarta" loading="lazy" />
-              <div class="project-body">
-                <h3>Langit Jakarta</h3>
-                <div class="project-date">Nov 2026</div>
-                <p class="project-desc">Jakarta air quality (ISPU) analysis with three machine learning models.</p>
-                <div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span></div>
-                <div class="card-actions"><a class="mini-btn" href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</a><a class="mini-btn" href="https://github.com/bahawww/langit-jakarta-ispu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a></div>
-              </div>
-            </article>
-            <article class="project-card">
-              <img class="project-shot" src="assets/projects/louvre-logo.webp" width="960" height="600" alt="Screenshot of Louvre Logo" loading="lazy" />
-              <div class="project-body">
-                <h3>Louvre Logo</h3>
-                <div class="project-date">Nov 2026</div>
-                <p class="project-desc">The Louvre visual identity, with lockups, usage guidelines, export options, and mockups.</p>
-                <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span></div>
-                <div class="card-actions"><a class="mini-btn" href="https://logo.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</a><a class="mini-btn" href="https://github.com/bahawww/louvre-logo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a></div>
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-img" role="img" aria-label="Private project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Owner-only</span></div>
-              <div class="project-body">
-                <h3>Pulse</h3>
-                <div class="project-date">2026</div>
-                <p class="project-desc">A personal server dashboard with live metrics, logs, a browser terminal, and AI agent controls.</p>
-                <div class="chips"><span class="chip">React</span><span class="chip">Express</span></div>
-                <div class="card-actions"><a class="mini-btn" href="https://pulse.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</a></div>
+                <h3>Louvre Workspace</h3>
+                <div class="project-date">Nov 2026 – Present</div>
+                <p class="project-desc">My personal workspace on a self-hosted VPS that brings all my projects under one domain: Sport Louvre (football player market value analysis), Langit Jakarta (Jakarta air quality with machine learning), the Louvre visual identity, and Pulse, a private server dashboard.</p>
+                <div class="chips"><span class="chip">Astro</span><span class="chip">Caddy</span><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">VPS</span></div>
+                <div class="card-actions"><a class="mini-btn" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</a><a class="mini-btn" href="https://github.com/bahawww/louvre-site" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a></div>
               </div>
             </article>
           </div>
