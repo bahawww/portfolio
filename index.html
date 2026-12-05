@@ -331,30 +331,30 @@
         position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
         z-index: 50; display: flex; align-items: flex-end; gap: 2px;
         background: var(--dock-bg); border: 1px solid var(--dock-line);
-        border-radius: 999px; padding: 7px 9px;
+        border-radius: 999px; padding: 5px 7px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
         backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         max-width: calc(100vw - 24px);
       }
       .dock-btn {
-        width: 44px; height: 44px; border-radius: 50%;
+        width: 36px; height: 36px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
         color: var(--fg); text-decoration: none; flex: none;
         transition: transform 0.15s ease, background 0.2s ease;
         transform-origin: bottom center;
       }
-      .dock-btn svg { width: 21px; height: 21px; pointer-events: none; }
+      .dock-btn svg { width: 17px; height: 17px; pointer-events: none; }
       .dock-btn:hover { background: var(--slot-bg); }
       .dock-btn { position: relative; }
       .dock-btn[data-tip]::after {
-        content: attr(data-tip); position: absolute; bottom: calc(100% + 12px); left: 50%;
+        content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%;
         transform: translate(-50%, 4px); padding: 4px 9px; border-radius: 6px;
         background: var(--badge-bg); color: var(--badge-fg); font-size: 12px; font-weight: 500;
         white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
       }
       .dock-btn[data-tip]:hover::after, .dock-btn[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
       .dock-btn.active { background: var(--slot-bg); }
-      .dock-sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--line); flex: none; }
+      .dock-sep { width: 1px; align-self: stretch; margin: 5px 3px; background: var(--line); flex: none; }
       .icon-moon { display: none; }
       html[data-theme="dark"] .icon-sun { display: none; }
       html[data-theme="dark"] .icon-moon { display: block; }
@@ -372,7 +372,7 @@
         .row-detail-inner { padding-left: 8px; }
         .blog-head h1 { font-size: 36px; }
         .article-head h1 { font-size: 30px; }
-        .dock-btn { width: 42px; height: 42px; }
+        .dock-btn { width: 36px; height: 36px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -424,7 +424,7 @@
 
       .copy-email { cursor: copy; }
       .toast {
-        position: fixed; left: 50%; bottom: 92px; z-index: 70;
+        position: fixed; left: 50%; bottom: 76px; z-index: 70;
         transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
         background: var(--badge-bg); color: var(--badge-fg); font-size: 13px; font-weight: 500;
         padding: 8px 14px; border-radius: 999px; transition: opacity .25s ease, transform .25s ease;
@@ -770,9 +770,6 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
       <a class="dock-btn" href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tip="LinkedIn">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
       </a>
-      <a class="dock-btn" href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tip="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>
-      </a>
       <a class="dock-btn" href="mailto:careerbahar@gmail.com" aria-label="Email" data-tip="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
       </a>
@@ -1063,7 +1060,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         /* ----- dock: icons spread apart around the cursor (smooth, no scaling) ----- */
         var dock = document.getElementById("dock");
         var dockBtns = Array.prototype.slice.call(dock.querySelectorAll(".dock-btn"));
-        var SPREAD = 10, RADIUS = 120, base = [], cur = dockBtns.map(function () { return 0; }), tgt = cur.slice(), raf = 0, hover = false, mx = 0;
+        var SPREAD = 8, RADIUS = 100, base = [], cur = dockBtns.map(function () { return 0; }), tgt = cur.slice(), raf = 0, hover = false, mx = 0;
         function measure() {
           var d = dock.getBoundingClientRect(), c = d.left + d.width / 2;
           base = dockBtns.map(function (b, i) {
