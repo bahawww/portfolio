@@ -937,9 +937,9 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           });
           return found;
         }
-        function go(name, slug) {
+        function go(name, slug, fromHistory) {
           var hash = name === "home" ? "" : name === "article" ? "#blog/" + slug : "#" + name;
-          if (location.hash !== hash) history.replaceState(null, "", hash || location.pathname);
+          if (!fromHistory && location.hash !== hash) history.pushState({ view: name, slug: slug || null }, "", hash || location.pathname);
           if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
           else document.title = "Bahar Rizqi Patria";
           Object.keys(views).forEach(function (k) {
@@ -952,17 +952,24 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           revealScan();
         }
         document.querySelectorAll("[data-goto]").forEach(function (el) {
-          el.addEventListener("click", function () { go(el.getAttribute("data-goto")); });
+          el.addEventListener("click", function () {
+            var target = el.getAttribute("data-goto");
+            if (el.classList.contains("back-btn") && history.state && history.state.view === "article" && cameFromBlog) { history.back(); return; }
+            go(target);
+          });
         });
         document.querySelectorAll("[data-post]").forEach(function (el) {
-          el.addEventListener("click", function () { var sl = el.getAttribute("data-post"); if (showPost(sl)) go("article", sl); });
+          el.addEventListener("click", function () { var sl = el.getAttribute("data-post"); if (showPost(sl)) { cameFromBlog = true; go("article", sl); } });
         });
+        var cameFromBlog = false;
         function route() {
+          if (!(history.state && history.state.view === "article")) cameFromBlog = false;
           var h = location.hash.replace(/^#/, "");
-          if (h.indexOf("blog/") === 0 && showPost(h.slice(5))) go("article", h.slice(5));
-          else if (h === "blog") go("blog");
+          if (h.indexOf("blog/") === 0 && showPost(h.slice(5))) go("article", h.slice(5), true);
+          else if (h === "blog") go("blog", null, true);
+          else go("home", null, true);
         }
-        window.addEventListener("hashchange", route);
+        window.addEventListener("popstate", route);
 
         /* ----- placeholder links: inert until real URLs are filled in ----- */
         document.querySelectorAll("[data-placeholder]").forEach(function (el) {
