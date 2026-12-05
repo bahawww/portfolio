@@ -393,6 +393,10 @@
         backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         max-width: calc(100vw - 24px);
       }
+      .dock { view-transition-name: dock; }
+      ::view-transition-group(dock) { animation: none; }
+      ::view-transition-old(dock) { display: none; }
+      ::view-transition-new(dock) { animation: none; }
       .dock-btn {
         width: 36px; height: 36px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
@@ -989,15 +993,30 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           if (!fromHistory && location.hash !== hash) history.pushState({ view: name, slug: slug || null }, "", hash || location.pathname);
           if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
           else document.title = "Bahar Rizqi Patria";
-          Object.keys(views).forEach(function (k) {
-            document.getElementById(views[k]).classList.toggle("active", k === name);
+          var order = { home: 0, blog: 1, article: 2 };
+          var cur = Object.keys(views).filter(function (k) { return document.getElementById(views[k]).classList.contains("active"); })[0] || "home";
+          function apply() {
+            Object.keys(views).forEach(function (k) {
+              document.getElementById(views[k]).classList.toggle("active", k === name);
+            });
+            document.querySelectorAll(".dock-btn[data-goto]").forEach(function (b) {
+              b.classList.toggle("active", b.getAttribute("data-goto") === name || (name === "article" && b.getAttribute("data-goto") === "blog"));
+            });
+            window.scrollTo(0, 0);
+            revealScan();
+          }
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!booted || cur === name || reduce || !document.startViewTransition) { apply(); booted = true; return; }
+          var dir = order[name] >= order[cur] ? 1 : -1;
+          document.startViewTransition(apply).ready.then(function () {
+            var de = document.documentElement;
+            de.animate({ opacity: [0, 1], filter: ["blur(4px)", "blur(0px)"], transform: ["translateY(" + (14 * dir) + "px)", "none"] },
+              { duration: 340, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+            de.animate({ opacity: [1, 0], filter: ["blur(0px)", "blur(3px)"], transform: ["none", "translateY(" + (-8 * dir) + "px)"] },
+              { duration: 240, easing: "ease-in", pseudoElement: "::view-transition-old(root)" });
           });
-          document.querySelectorAll(".dock-btn[data-goto]").forEach(function (b) {
-            b.classList.toggle("active", b.getAttribute("data-goto") === name || (name === "article" && b.getAttribute("data-goto") === "blog"));
-          });
-          window.scrollTo(0, 0);
-          revealScan();
         }
+        var booted = false;
         document.querySelectorAll("[data-goto]").forEach(function (el) {
           el.addEventListener("click", function () {
             var target = el.getAttribute("data-goto");
