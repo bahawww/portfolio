@@ -298,6 +298,20 @@
         font-size: 13px; color: var(--faint); margin: 0 0 18px; overflow-x: auto; white-space: nowrap;
       }
 
+      .article-body a { color: var(--link); text-decoration: none; }
+      .article-body a:hover { text-decoration: underline; }
+      .article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: var(--chip-bg); padding: 2px 6px; border-radius: 5px; }
+      .article-body pre.code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.6;
+        background: var(--slot-bg); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; margin: 0 0 18px; overflow-x: auto; color: var(--fg);
+      }
+      .article-body ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); line-height: 1.75; }
+      .article-body li { margin-bottom: 6px; }
+      .article-body b { color: var(--fg); font-weight: 600; }
+      .post-item { cursor: pointer; }
+      .post-item h3 { transition: color .2s ease; }
+
       .view { display: none; }
       .view.active { display: block; }
 
@@ -598,18 +612,28 @@
       <div class="wrap">
         <header class="blog-head">
           <h1>Blog</h1>
-          <p class="ph">Notes on networking, infrastructure, and things I learn along the way.</p>
+          <p>Notes on the things I build, from networks to the apps that run on them.</p>
         </header>
         <div class="post-list">
-          <button class="post-item" type="button" data-goto="article">
-            <span class="post-date ph">Coming soon</span>
-            <h3 class="ph">First post coming soon</h3>
-            <p class="ph">Stay tuned.</p>
+          <button class="post-item" type="button" data-post="one-server-one-domain">
+            <span class="post-date">November 2026 · 4 min read</span>
+            <h3>One server, one domain: building Louvre</h3>
+            <p>How I put every project I run under louvre.my.id, with no open ports and no tracking.</p>
           </button>
-          <button class="post-item" type="button" data-goto="article">
-            <span class="post-date ph">Coming soon</span>
-            <h3 class="ph">Second post coming soon</h3>
-            <p class="ph">Stay tuned.</p>
+          <button class="post-item" type="button" data-post="honest-football-models">
+            <span class="post-date">November 2026 · 5 min read</span>
+            <h3>What a football dataset taught me about honest models</h3>
+            <p>Sport Louvre predicts player market values. The most useful result was comparing every model against no model at all.</p>
+          </button>
+          <button class="post-item" type="button" data-post="logo-from-memory">
+            <span class="post-date">November 2026 · 3 min read</span>
+            <h3>Designing a logo you can draw from memory</h3>
+            <p>Nine triangles, one font, no accent color. The thinking behind the Louvre identity.</p>
+          </button>
+          <button class="post-item" type="button" data-post="langit-jakarta">
+            <span class="post-date">October 2026 · 5 min read</span>
+            <h3>Langit Jakarta: from class assignment to a self-retraining service</h3>
+            <p>A college task on Jakarta's air quality index became a full stack app that retrains, rolls back, and backs itself up.</p>
           </button>
         </div>
       </div>
@@ -622,17 +646,98 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           Back to blog
         </button>
-        <header class="article-head">
-          <span class="post-date ph">Coming soon</span>
-          <h1 class="ph">Coming soon</h1>
-        </header>
-        <div class="article-body">
-          <p class="ph">This article is not published yet.</p>
-          <h2 class="ph">Section heading</h2>
-          <p class="ph">Content will appear here once the post is published.</p>
-          <div class="code-slot">// code sample</div>
-          <p class="ph">Check back soon.</p>
-        </div>
+        <article class="post" data-slug="one-server-one-domain" hidden>
+          <header class="article-head">
+            <span class="post-date">November 2026 · 4 min read</span>
+            <h1>One server, one domain: building Louvre</h1>
+          </header>
+          <div class="article-body">
+<p>By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a private server dashboard. Each one lived on its own subdomain, but there was no front door. Louvre is that front door, at <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>.</p>
+<h2>Keep the landing page boring</h2>
+<p>The landing page is built with Astro as a fully static site. There is one CSS file, no JavaScript framework shipped to the browser, and only a few small inline scripts for the theme switch, the language switch, and animations. It is available in English and Indonesian, in light and dark themes.</p>
+<p>Every app on the page comes from a single data file. Adding a new app means adding one entry, and the menu, the collection panel, the footer, and the structured data all update on their own. The "Updated" date for each public repo is pulled from GitHub at build time, and if GitHub is unreachable the build still finishes, just without dates.</p>
+<pre class="code">{
+  id: 'example',
+  url: 'https://example.louvre.my.id/',
+  access: 'public',   // or 'login'
+  repo: 'repo-name',  // omit when the code is private
+}</pre>
+<h2>The network side</h2>
+<p>This is the part I care about most as a network engineer. The server sits behind NAT, so nothing is exposed directly to the internet. Each app runs in Docker with Caddy in front of it, bound only to <code>127.0.0.1</code>. Public traffic arrives through a Cloudflare Tunnel, and HTTPS terminates at Cloudflare's edge. No new firewall rules, no open inbound ports.</p>
+<p>Caddy also sets the security headers. The Content Security Policy is strict: scripts and styles only load from the site itself. That means adding any third-party service is a deliberate change, not an accident.</p>
+<h2>What I learned</h2>
+<p>The site has no cookies and no trackers. Theme and language live in the visitor's own browser. Images are cached for a year, so replacing one means giving it a new file name instead of overwriting the old one. Small rules like that keep a self-hosted setup predictable, which is exactly what I want from infrastructure.</p>
+          </div>
+        </article>
+        <article class="post" data-slug="honest-football-models" hidden>
+          <header class="article-head">
+            <span class="post-date">November 2026 · 5 min read</span>
+            <h1>What a football dataset taught me about honest models</h1>
+          </header>
+          <div class="article-body">
+<p><a href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer">Sport Louvre</a> is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903 market value records since 2004, all from Transfermarkt.</p>
+<p>The task required two models: a Decision Tree to classify each player's price trend (rising, stable, declining, or dropping sharply), and Linear Regression to predict the next market value. I built both, but I also compared them against a simple question: what if I just assumed nothing changes?</p>
+<h2>The baseline is humbling</h2>
+<p>All models were tested on 484 players (20%) that were never seen during training, split per player so the same person never appears in both sets.</p>
+<pre class="code">Trend classification       Accuracy
+Decision Tree              85.1%
+No model (trend stays)     82.8%
+
+Next value prediction      Median error
+Linear Regression          13.6%
+No model (price stays)     12.5%</pre>
+<p>The Decision Tree only beats the no-model guess by a small margin, and Linear Regression does not beat it at all. I put this right on the dashboard instead of hiding it. The Simulator tab uses gradient boosting instead, because cross-validation favored it.</p>
+<h2>Watch for leakage</h2>
+<p>The dataset includes summary columns like a player's peak value. They look like great features, but they contain the answer. Using them would have produced impressive numbers that mean nothing, so they were left out. The dashboard even includes an example of what data leakage looks like.</p>
+<h2>Where it actually helps</h2>
+<p>The 12-month projection turned out to be the most useful part: 83% of players predicted to rise actually did, compared to 48% when picking at random. That is a result worth showing.</p>
+<p>The stack is FastAPI and scikit-learn on the backend, Next.js with ECharts on the frontend, all running in Docker Compose behind a Cloudflare Tunnel. The data has clear limits too: no performance, injury, or contract data, and it predicts Transfermarkt estimates, not real transfer fees.</p>
+          </div>
+        </article>
+        <article class="post" data-slug="logo-from-memory" hidden>
+          <header class="article-head">
+            <span class="post-date">November 2026 · 3 min read</span>
+            <h1>Designing a logo you can draw from memory</h1>
+          </header>
+          <div class="article-body">
+<p>Once Louvre had a few apps, it needed a face. My one rule for the logo was simple: someone should be able to draw it from memory after seeing it once.</p>
+<h2>Nine triangles</h2>
+<p>The symbol is a glass pyramid made of nine triangles in three rows: one, three, and five, with thin gaps between them. It reads as a pyramid from far away and as a grid of small pieces up close, which fits a collection of separate apps that make up one whole.</p>
+<p>The name is always written <b>Louvre</b>, with a capital L and the rest in lowercase, set in Hanken Grotesk 700.</p>
+<h2>No accent color</h2>
+<p>The palette is ink <code>#0D0D0D</code>, white, and three grays. There is no accent color on purpose. Every app under Louvre has its own colors, and a neutral brand stays out of their way.</p>
+<h2>Generated, not hand-exported</h2>
+<p>Instead of exporting files by hand from a design tool, every asset is built by Python scripts: the lockup SVG straight from the font, then PNG, WebP, JPG, and PDF versions, mockups on shirts, mugs, and business cards, the Open Graph image, and the downloadable zip kits. Change the source once and everything regenerates the same way.</p>
+<pre class="code">python src/lockup.py    # lockup SVG from the font
+python src/formats.py   # PNG, WebP, JPG, PDF
+python src/mockups.py   # mockups with the latest lockup
+python src/kits.py      # downloadable .zip kits</pre>
+<p>The brand guide, with safe space rules, minimum sizes, and things to avoid, lives at <a href="https://logo.louvre.my.id/" target="_blank" rel="noopener noreferrer">logo.louvre.my.id</a>. It is the same favicon you see on this site.</p>
+          </div>
+        </article>
+        <article class="post" data-slug="langit-jakarta" hidden>
+          <header class="article-head">
+            <span class="post-date">October 2026 · 5 min read</span>
+            <h1>Langit Jakarta: from class assignment to a self-retraining service</h1>
+          </header>
+          <div class="article-body">
+<p>It started as a college assignment called "From Data to an AI Solution". The first models were built in Orange Data Mining, using air quality index (ISPU) data from five monitoring stations in Jakarta, January 2024 to November 2025, published by the Jakarta Environment Agency on Satu Data Jakarta.</p>
+<p>I wanted to see what it would take to turn that notebook-style work into something that runs on its own. The result is <a href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer">Langit Jakarta</a>.</p>
+<h2>Three simple models, kept honest</h2>
+<p>The app classifies each day's air quality category from six pollutants using three plain scikit-learn models with no tuning: Decision Tree, Random Forest, and kNN. On the 626-row test set from the original assignment, the Decision Tree got 615 days right (98.24%), Random Forest 611 (97.60%), and kNN 575 (91.85%).</p>
+<p>While cleaning the data, I found 21 rows from one station in December 2024 whose labels did not match the official thresholds. Instead of deleting them, they are flagged as inconsistent so anyone can see them.</p>
+<h2>A service, not a script</h2>
+<p>The stack runs as eight Docker Compose services: PostgreSQL, Redis, the FastAPI backend, a Celery worker and scheduler, the Next.js frontend, Caddy, and a backup container.</p>
+<ul>
+<li><b>Retraining:</b> new data triggers a retrain, with a weekly fallback every Sunday at 02:00 WIB.</li>
+<li><b>Champion and challenger:</b> a new model is promoted only if its macro F1 is at least as good as the current one on the same holdout. Every decision is logged.</li>
+<li><b>Rollback:</b> one button, with a two-step confirmation.</li>
+<li><b>Backups:</b> a daily database dump at 01:00 WIB, keeping the latest 14. The health check fails if no backup is newer than 26 hours.</li>
+</ul>
+<h2>Network design</h2>
+<p>Only Caddy is published, and only on <code>127.0.0.1:8300</code>. The VPS is behind NAT, so public access goes through a Cloudflare Tunnel, and no firewall change was needed. The admin page sits behind its own login. For me this was the most satisfying part: a public app with zero open inbound ports.</p>
+          </div>
+        </article>
       </div>
     </main>
 
@@ -702,7 +807,18 @@
 
         /* ----- view switching (home / blog / article) ----- */
         var views = { home: "view-home", blog: "view-blog", article: "view-article" };
-        function go(name) {
+        function showPost(slug) {
+          var found = false;
+          document.querySelectorAll("#view-article .post").forEach(function (a) {
+            var on = a.getAttribute("data-slug") === slug; a.hidden = !on; if (on) found = true;
+          });
+          return found;
+        }
+        function go(name, slug) {
+          var hash = name === "home" ? "" : name === "article" ? "#blog/" + slug : "#" + name;
+          if (location.hash !== hash) history.replaceState(null, "", hash || location.pathname);
+          if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
+          else document.title = "Bahar Rizqi Patria";
           Object.keys(views).forEach(function (k) {
             document.getElementById(views[k]).classList.toggle("active", k === name);
           });
@@ -715,6 +831,15 @@
         document.querySelectorAll("[data-goto]").forEach(function (el) {
           el.addEventListener("click", function () { go(el.getAttribute("data-goto")); });
         });
+        document.querySelectorAll("[data-post]").forEach(function (el) {
+          el.addEventListener("click", function () { var sl = el.getAttribute("data-post"); if (showPost(sl)) go("article", sl); });
+        });
+        function route() {
+          var h = location.hash.replace(/^#/, "");
+          if (h.indexOf("blog/") === 0 && showPost(h.slice(5))) go("article", h.slice(5));
+          else if (h === "blog") go("blog");
+        }
+        window.addEventListener("hashchange", route);
 
         /* ----- placeholder links: inert until real URLs are filled in ----- */
         document.querySelectorAll("[data-placeholder]").forEach(function (el) {
@@ -765,6 +890,7 @@
           });
         }
         revealScan();
+        route();
 
 
         /* ----- interactive extras ----- */
