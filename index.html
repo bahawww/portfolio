@@ -402,6 +402,7 @@
         max-width: calc(100vw - 24px);
       }
       .dock { view-transition-name: dock; }
+      .vt-theme .dock { view-transition-name: none; }
       ::view-transition-group(dock) { animation: none; }
       ::view-transition-old(dock) { display: none; }
       ::view-transition-new(dock) { animation: none; }
@@ -979,7 +980,10 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
           var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           if (reduce || !document.startViewTransition) { root.setAttribute("data-theme", next); return; }
-          document.startViewTransition(function () { root.setAttribute("data-theme", next); }).ready.then(function () {
+          root.classList.add("vt-theme");
+          var vt = document.startViewTransition(function () { root.setAttribute("data-theme", next); });
+          vt.finished.then(function () { root.classList.remove("vt-theme"); }, function () { root.classList.remove("vt-theme"); });
+          vt.ready.then(function () {
             var de = document.documentElement;
             de.animate({ opacity: [0, 1], filter: ["blur(4px)", "blur(0px)"] },
               { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
