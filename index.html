@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Portfolio Bahar — Struktur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #0a0a0a;
+        --muted: #737373;
+        --faint: #a3a3a3;
+        --line: #e5e5e5;
+        --line-dashed: #d4d4d4;
+        --badge-bg: #171717;
+        --badge-fg: #fafafa;
+        --chip-bg: #f5f5f5;
+        --chip-fg: #404040;
+        --slot-bg: #f5f5f5;
+        --slot-line: #d4d4d4;
+        --dock-bg: rgba(255, 255, 255, 0.92);
+        --dock-line: #e5e5e5;
+        --link: #2563eb;
+        --accent: #ef4444;
+        --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+      }
+      html[data-theme="dark"] {
+        --bg: #0a0a0a;
+        --fg: #fafafa;
+        --muted: #a3a3a3;
+        --faint: #737373;
+        --line: #262626;
+        --line-dashed: #333333;
+        --badge-bg: #fafafa;
+        --badge-fg: #171717;
+        --chip-bg: #262626;
+        --chip-fg: #d4d4d4;
+        --slot-bg: #171717;
+        --slot-line: #333333;
+        --dock-bg: rgba(23, 23, 23, 0.92);
+        --dock-line: #333333;
+        --link: #60a5fa;
+        --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      a { color: inherit; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+
+      /* ---------- scroll progress ---------- */
+      #progress {
+        position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+        background: var(--accent); z-index: 60;
+      }
+
+      /* ---------- layout ---------- */
+      .wrap {
+        max-width: 672px;
+        margin: 0 auto;
+        padding: 88px 24px 180px;
+      }
+      section { margin-top: 56px; }
+      .reveal { opacity: 1; }
+
+      h2.sec {
+        font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
+        margin: 0 0 14px;
+      }
+      .ph { color: var(--faint); } /* placeholder text */
+
+      /* ---------- hero ---------- */
+      .hero { display: flex; gap: 24px; align-items: flex-start; }
+      .hero-text { flex: 1; min-width: 0; }
+      .hero h1 {
+        font-size: 56px; line-height: 1.05; font-weight: 800;
+        letter-spacing: -0.03em; margin: 0 0 14px;
+      }
+      .hero .tagline { font-size: 20px; line-height: 1.45; margin: 0; color: var(--fg); }
+      .avatar-slot {
+        flex: none; width: 112px; height: 112px; border-radius: 50%;
+        border: 2px dashed var(--slot-line); background: var(--slot-bg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; color: var(--faint);
+      }
+      .avatar-slot svg { width: 30px; height: 30px; }
+      .avatar-slot span { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .pill-btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 44px; padding: 10px 22px;
+        border: 1px solid var(--line); border-radius: 999px;
+        font-weight: 600; font-size: 15px; text-decoration: none;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+      .pill-btn:hover { border-color: var(--faint); transform: translateY(-1px); }
+      .pill-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); flex: none; }
+
+      /* ---------- about ---------- */
+      .about p { margin: 0; color: var(--muted); font-size: 15px; }
+
+      /* ---------- list rows (work / education) ---------- */
+      .row-list { display: flex; flex-direction: column; }
+      .row-item { border-radius: 10px; }
+      .row-main {
+        display: flex; align-items: center; gap: 14px; width: 100%;
+        padding: 10px 8px; text-align: left; border-radius: 10px;
+        text-decoration: none;
+      }
+      button.row-main:hover, a.row-main:hover { background: var(--slot-bg); }
+      .logo-slot {
+        flex: none; width: 48px; height: 48px; border-radius: 50%;
+        border: 1px dashed var(--slot-line); background: var(--slot-bg);
+        display: flex; align-items: center; justify-content: center; color: var(--faint);
+      }
+      .logo-slot svg { width: 20px; height: 20px; }
+      .row-info { flex: 1; min-width: 0; }
+      .row-name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; line-height: 1.35; }
+      .row-name svg { width: 15px; height: 15px; color: var(--muted); flex: none; transition: transform 0.25s ease; }
+      .row-role { font-size: 13px; color: var(--muted); line-height: 1.4; }
+      .row-date { flex: none; font-size: 14px; color: var(--muted); white-space: nowrap; }
+      .row-detail {
+        max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+      }
+      .row-detail-inner { padding: 2px 8px 14px 70px; }
+      .row-detail p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+      .row-item.open .row-detail { max-height: 300px; }
+      .row-item.open .row-name .chev { transform: rotate(180deg); }
+
+      /* ---------- skills ---------- */
+      .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+      .skill {
+        background: var(--badge-bg); color: var(--badge-fg);
+        font-size: 13px; font-weight: 600; line-height: 1;
+        padding: 7px 11px; border-radius: 7px;
+      }
+
+      /* ---------- centered section headers (projects / awards / contact) ---------- */
+      .center-head { text-align: center; margin-bottom: 40px; }
+      .center-head .tag {
+        display: inline-block; background: var(--badge-bg); color: var(--badge-fg);
+        font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 8px;
+      }
+      .center-head h2 {
+        font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+        margin: 14px 0 12px;
+      }
+      .center-head p { margin: 0 auto; max-width: 540px; font-size: 19px; color: var(--muted); line-height: 1.55; }
+
+      /* ---------- projects ---------- */
+      .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .project-card {
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        background: var(--bg); display: flex; flex-direction: column;
+        transition: box-shadow 0.25s ease;
+      }
+      .project-card:hover { box-shadow: var(--card-hover-shadow); }
+      .project-img {
+        aspect-ratio: 16 / 9; background: var(--slot-bg);
+        border-bottom: 1px solid var(--line);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 6px; color: var(--faint);
+      }
+      .project-img svg { width: 34px; height: 34px; }
+      .project-img span { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+      .project-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+      .project-body h3 { margin: 0; font-size: 16px; font-weight: 700; }
+      .project-date { font-size: 13px; color: var(--fg); }
+      .project-desc { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
+      .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+      .chip {
+        background: var(--chip-bg); color: var(--chip-fg);
+        font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; line-height: 1.3;
+      }
+      .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .mini-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--badge-bg); color: var(--badge-fg);
+        font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 7px;
+        min-height: 32px; text-decoration: none;
+      }
+      .mini-btn svg { width: 14px; height: 14px; }
+
+      /* ---------- awards timeline ---------- */
+      .timeline { position: relative; margin-left: 24px; }
+      .timeline::before {
+        content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+        width: 1px; background: var(--line);
+      }
+      .award { position: relative; padding: 22px 0 22px 44px; border-bottom: 1px dashed var(--line-dashed); }
+      .award:last-child { border-bottom: 0; }
+      .award .logo-slot { position: absolute; left: -24px; top: 18px; background: var(--bg); z-index: 1; }
+      .award-date { font-size: 13px; color: var(--muted); }
+      .award h3 { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
+      .award-org { font-size: 15px; color: var(--muted); }
+      .award p { margin: 6px 0 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
+      .award .card-actions { margin-top: 12px; }
+
+      /* ---------- contact ---------- */
+      .contact { margin-top: 110px; }
+      .contact p a { color: var(--link); text-decoration: none; font-weight: 500; }
+      .contact p a:hover { text-decoration: underline; }
+
+      /* ---------- blog ---------- */
+      .blog-head h1 {
+        font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 10px;
+      }
+      .blog-head p { margin: 0; color: var(--muted); font-size: 17px; }
+      .post-list { margin-top: 40px; display: flex; flex-direction: column; }
+      .post-item {
+        display: block; width: 100%; text-align: left; padding: 20px 8px;
+        border-bottom: 1px solid var(--line); border-radius: 6px;
+      }
+      .post-item:hover { background: var(--slot-bg); }
+      .post-date { font-size: 13px; color: var(--muted); }
+      .post-item h3 { margin: 3px 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+      .post-item p { margin: 0; font-size: 15px; color: var(--muted); }
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+        font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 4px;
+      }
+      .back-btn:hover { color: var(--fg); }
+      .back-btn svg { width: 16px; height: 16px; }
+      .article-head { margin-top: 18px; }
+      .article-head h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; margin: 6px 0 10px; }
+      .article-body { margin-top: 26px; }
+      .article-body p { font-size: 16px; color: var(--muted); line-height: 1.75; margin: 0 0 18px; }
+      .article-body h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; margin: 30px 0 10px; }
+      .code-slot {
+        border: 1px dashed var(--slot-line); background: var(--slot-bg); border-radius: 10px;
+        padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px; color: var(--faint); margin: 0 0 18px; overflow-x: auto; white-space: nowrap;
+      }
+
+      .view { display: none; }
+      .view.active { display: block; }
+
+      /* ---------- floating dock ---------- */
+      .dock {
+        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+        z-index: 50; display: flex; align-items: flex-end; gap: 2px;
+        background: var(--dock-bg); border: 1px solid var(--dock-line);
+        border-radius: 999px; padding: 7px 9px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        max-width: calc(100vw - 24px);
+      }
+      .dock-btn {
+        width: 44px; height: 44px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--fg); text-decoration: none; flex: none;
+        transition: transform 0.15s ease, background 0.2s ease;
+        transform-origin: bottom center;
+      }
+      .dock-btn svg { width: 21px; height: 21px; pointer-events: none; }
+      .dock-btn:hover { background: var(--slot-bg); }
+      .dock-btn.active { background: var(--slot-bg); }
+      .dock-sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--line); flex: none; }
+      .icon-moon { display: none; }
+      html[data-theme="dark"] .icon-sun { display: none; }
+      html[data-theme="dark"] .icon-moon { display: block; }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 560px) {
+        .wrap { padding: 56px 20px 170px; }
+        .hero h1 { font-size: 40px; }
+        .hero .tagline { font-size: 17px; }
+        .avatar-slot { width: 84px; height: 84px; }
+        .center-head h2 { font-size: 36px; }
+        .center-head p { font-size: 16px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .row-date { font-size: 12px; }
+        .row-detail-inner { padding-left: 8px; }
+        .blog-head h1 { font-size: 36px; }
+        .article-head h1 { font-size: 30px; }
+        .dock-btn { width: 42px; height: 42px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        * { transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+    <!-- ================= HOME ================= -->
+    <main class="view active" id="view-home">
+      <div class="wrap">
+
+        <!-- HERO -->
+        <header class="hero reveal">
+          <div class="hero-text">
+            <h1>Hi, I'm Bahar <span aria-hidden="true">👋</span></h1>
+            <p class="tagline ph">Tagline kamu di sini — satu kalimat tentang keahlian dan fokusmu.</p>
+            <div class="hero-actions">
+              <a class="pill-btn" href="#" data-placeholder><span class="dot"></span>CV Review</a>
+              <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span>Personal Blog</button>
+            </div>
+          </div>
+          <div class="avatar-slot" role="img" aria-label="Slot foto profil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            <span>Foto</span>
+          </div>
+        </header>
+
+        <!-- ABOUT -->
+        <section class="reveal" aria-labelledby="h-about">
+          <h2 class="sec" id="h-about">About</h2>
+          <div class="about">
+            <p class="ph">Paragraf tentang kamu di sini: latar belakang, awal ketertarikan di bidangmu, proyek atau hal yang pernah kamu kerjakan, dan yang sedang kamu kejar sekarang. Di web referensi bagian ini sekitar 5–6 kalimat dalam satu paragraf.</p>
+          </div>
+        </section>
+
+        <!-- WORK EXPERIENCE -->
+        <section class="reveal" aria-labelledby="h-work">
+          <h2 class="sec" id="h-work">Work Experience</h2>
+          <div class="row-list">
+            <div class="row-item">
+              <button class="row-main" type="button" aria-expanded="false">
+                <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+                <span class="row-info">
+                  <span class="row-name"><span class="ph">Nama Perusahaan 1</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                  <span class="row-role ph">Posisi / Jabatan</span>
+                </span>
+                <span class="row-date ph">Bln Thn – Bln Thn</span>
+              </button>
+              <div class="row-detail"><div class="row-detail-inner">
+                <p class="ph">Deskripsi singkat pekerjaan dan pencapaianmu di sini, satu sampai dua kalimat.</p>
+                <div class="chips"><span class="chip ph">Tech 1</span><span class="chip ph">Tech 2</span><span class="chip ph">Tech 3</span></div>
+              </div></div>
+            </div>
+            <div class="row-item">
+              <button class="row-main" type="button" aria-expanded="false">
+                <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+                <span class="row-info">
+                  <span class="row-name"><span class="ph">Nama Perusahaan 2</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                  <span class="row-role ph">Posisi / Jabatan</span>
+                </span>
+                <span class="row-date ph">Bln Thn – Bln Thn</span>
+              </button>
+              <div class="row-detail"><div class="row-detail-inner">
+                <p class="ph">Deskripsi singkat pekerjaan dan pencapaianmu di sini, satu sampai dua kalimat.</p>
+                <div class="chips"><span class="chip ph">Tech 1</span><span class="chip ph">Tech 2</span><span class="chip ph">Tech 3</span></div>
+              </div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="reveal" aria-labelledby="h-edu">
+          <h2 class="sec" id="h-edu">Education</h2>
+          <div class="row-list">
+            <a class="row-main" href="#" data-placeholder>
+              <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span>
+              <span class="row-info">
+                <span class="row-name"><span class="ph">Nama Kampus</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </span>
+                <span class="row-role ph">Gelar, Program Studi</span>
+              </span>
+              <span class="row-date ph">Thn – Present</span>
+            </a>
+            <a class="row-main" href="#" data-placeholder>
+              <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span>
+              <span class="row-info">
+                <span class="row-name"><span class="ph">Nama Sekolah</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </span>
+                <span class="row-role ph">Ijazah, Jurusan</span>
+              </span>
+              <span class="row-date ph">Thn – Thn</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="reveal" aria-labelledby="h-skills">
+          <h2 class="sec" id="h-skills">Skills</h2>
+          <div class="skills">
+            <span class="skill ph">Skill 01</span><span class="skill ph">Skill 02</span><span class="skill ph">Skill 03</span><span class="skill ph">Skill 04</span><span class="skill ph">Skill 05</span><span class="skill ph">Skill 06</span><span class="skill ph">Skill 07</span><span class="skill ph">Skill 08</span><span class="skill ph">Skill 09</span><span class="skill ph">Skill 10</span>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="reveal" aria-labelledby="h-projects">
+          <div class="center-head">
+            <span class="tag">My Projects</span>
+            <h2 id="h-projects">Check out my latest work</h2>
+            <p class="ph">Satu sampai dua kalimat pembuka tentang proyek-proyekmu di sini.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-img" role="img" aria-label="Slot screenshot proyek">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+                <span>Screenshot 16:9</span>
+              </div>
+              <div class="project-body">
+                <h3 class="ph">Judul Proyek 1</h3>
+                <div class="project-date ph">Bln Thn – Bln Thn</div>
+                <p class="project-desc ph">Deskripsi proyek: masalah yang diselesaikan, peranmu, dan hasil akhirnya. Dua sampai tiga kalimat.</p>
+                <div class="chips"><span class="chip ph">Tech 1</span><span class="chip ph">Tech 2</span><span class="chip ph">Tech 3</span><span class="chip ph">Tech 4</span></div>
+                <div class="card-actions">
+                  <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</button>
+                  <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</button>
+                </div>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-img" role="img" aria-label="Slot screenshot proyek">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+                <span>Screenshot 16:9</span>
+              </div>
+              <div class="project-body">
+                <h3 class="ph">Judul Proyek 2</h3>
+                <div class="project-date ph">Bln Thn – Present</div>
+                <p class="project-desc ph">Deskripsi proyek: masalah yang diselesaikan, peranmu, dan hasil akhirnya. Dua sampai tiga kalimat.</p>
+                <div class="chips"><span class="chip ph">Tech 1</span><span class="chip ph">Tech 2</span><span class="chip ph">Tech 3</span><span class="chip ph">Tech 4</span></div>
+                <div class="card-actions">
+                  <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- AWARDS -->
+        <section class="reveal" aria-labelledby="h-awards">
+          <div class="center-head">
+            <span class="tag">Awards</span>
+            <h2 id="h-awards">Build, Learn, Compete</h2>
+            <p class="ph">Paragraf pembuka tentang pengalaman lomba atau penghargaanmu di sini, sekitar empat sampai lima kalimat.</p>
+          </div>
+          <div class="timeline">
+            <article class="award">
+              <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>
+              <div class="award-date ph">Bulan Tahun</div>
+              <h3 class="ph">Nama Lomba / Penghargaan 1</h3>
+              <div class="award-org ph">Penyelenggara</div>
+              <p class="ph">Capaian dan cerita singkatnya di sini, satu sampai tiga kalimat.</p>
+              <div class="card-actions">
+                <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</button>
+                <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</button>
+              </div>
+            </article>
+            <article class="award">
+              <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>
+              <div class="award-date ph">Bulan Tahun</div>
+              <h3 class="ph">Nama Lomba / Penghargaan 2</h3>
+              <div class="award-org ph">Penyelenggara</div>
+              <p class="ph">Capaian dan cerita singkatnya di sini, satu sampai tiga kalimat.</p>
+              <div class="card-actions">
+                <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</button>
+              </div>
+            </article>
+            <article class="award">
+              <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>
+              <div class="award-date ph">Bulan Tahun</div>
+              <h3 class="ph">Nama Lomba / Penghargaan 3</h3>
+              <div class="award-org ph">Penyelenggara</div>
+              <p class="ph">Capaian dan cerita singkatnya di sini, satu sampai tiga kalimat.</p>
+              <div class="card-actions">
+                <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Article</button>
+                <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</button>
+              </div>
+            </article>
+            <article class="award">
+              <span class="logo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>
+              <div class="award-date ph">Bulan Tahun</div>
+              <h3 class="ph">Nama Lomba / Penghargaan 4</h3>
+              <div class="award-org ph">Penyelenggara</div>
+              <p class="ph">Capaian dan cerita singkatnya di sini, satu sampai tiga kalimat.</p>
+              <div class="card-actions">
+                <button class="mini-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Article</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact reveal" aria-labelledby="h-contact">
+          <div class="center-head" style="margin-bottom:0">
+            <span class="tag">Contact</span>
+            <h2 id="h-contact">Get in Touch</h2>
+            <p>Want to chat? Just shoot me a dm <a href="#" data-placeholder>with a direct question on instagram</a> and I'll respond whenever I can. Or send me an email at <a href="#" data-placeholder>email@kamu.com</a>. Would be very glad to connect</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ================= BLOG INDEX ================= -->
+    <main class="view" id="view-blog">
+      <div class="wrap">
+        <header class="blog-head">
+          <h1>Blog</h1>
+          <p class="ph">Satu kalimat tentang isi blogmu di sini.</p>
+        </header>
+        <div class="post-list">
+          <button class="post-item" type="button" data-goto="article">
+            <span class="post-date ph">Tanggal Bulan Tahun</span>
+            <h3 class="ph">Judul Artikel 1</h3>
+            <p class="ph">Ringkasan artikel dalam satu sampai dua kalimat.</p>
+          </button>
+          <button class="post-item" type="button" data-goto="article">
+            <span class="post-date ph">Tanggal Bulan Tahun</span>
+            <h3 class="ph">Judul Artikel 2</h3>
+            <p class="ph">Ringkasan artikel dalam satu sampai dua kalimat.</p>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= BLOG ARTICLE ================= -->
+    <main class="view" id="view-article">
+      <div class="wrap">
+        <button class="back-btn" type="button" data-goto="blog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Back to blog
+        </button>
+        <header class="article-head">
+          <span class="post-date ph">Tanggal Bulan Tahun · Waktu baca</span>
+          <h1 class="ph">Judul Artikel</h1>
+        </header>
+        <div class="article-body">
+          <p class="ph">Paragraf pembuka artikel. Di web referensi artikel ditulis dalam format MDX: teks, subjudul, daftar, dan blok kode bisa dicampur dalam satu halaman.</p>
+          <h2 class="ph">Subjudul Bagian</h2>
+          <p class="ph">Isi bagian ini. Jelaskan langkah atau argumennya dalam beberapa paragraf, sama seperti struktur artikel di referensi.</p>
+          <div class="code-slot">// blok kode — contoh perintah atau potongan kode di sini</div>
+          <p class="ph">Paragraf penutup: kesimpulan atau langkah berikutnya untuk pembaca.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FLOATING DOCK ================= -->
+    <nav class="dock" id="dock" aria-label="Navigasi utama">
+      <button class="dock-btn active" type="button" data-goto="home" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
+      </button>
+      <button class="dock-btn" type="button" data-goto="blog" aria-label="Blog" title="Blog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <a class="dock-btn" href="#" data-placeholder aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a class="dock-btn" href="#" data-placeholder aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="dock-btn" href="#" data-placeholder aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn" type="button" id="theme-toggle" aria-label="Ganti tema terang/gelap" title="Tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+      </button>
+    </nav>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+
+        /* ----- theme: follow system first, toggle overrides for this session ----- */
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          root.setAttribute("data-theme", "dark");
+        } else {
+          root.setAttribute("data-theme", "light");
+        }
+        document.getElementById("theme-toggle").addEventListener("click", function () {
+          root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+
+        /* ----- view switching (home / blog / article) ----- */
+        var views = { home: "view-home", blog: "view-blog", article: "view-article" };
+        function go(name) {
+          Object.keys(views).forEach(function (k) {
+            document.getElementById(views[k]).classList.toggle("active", k === name);
+          });
+          document.querySelectorAll(".dock-btn[data-goto]").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-goto") === name || (name === "article" && b.getAttribute("data-goto") === "blog"));
+          });
+          window.scrollTo(0, 0);
+          revealScan();
+        /* Safety net: never leave a section hidden if the observer missed it. */
+        setTimeout(function () {
+          document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { el.classList.add("in"); });
+        }, 1400);
+        }
+        document.querySelectorAll("[data-goto]").forEach(function (el) {
+          el.addEventListener("click", function () { go(el.getAttribute("data-goto")); });
+        });
+
+        /* ----- placeholder links: inert until real URLs are filled in ----- */
+        document.querySelectorAll("[data-placeholder]").forEach(function (el) {
+          el.addEventListener("click", function (e) { e.preventDefault(); });
+        });
+
+        /* ----- work experience accordion ----- */
+        document.querySelectorAll(".row-item > .row-main").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var item = btn.parentElement;
+            var open = item.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        });
+
+        /* ----- scroll progress bar ----- */
+        var bar = document.getElementById("progress");
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* ----- reveal on scroll ----- */
+        var io = null;
+        if ("IntersectionObserver" in window) {
+          io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { threshold: 0.08 });
+        }
+        function revealScan() {
+          document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+            if (io) { io.observe(el); } else { el.classList.add("in"); }
+          });
+        }
+        revealScan();
+        setTimeout(function () {
+          document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { el.classList.add("in"); });
+        }, 1400);
+
+        /* ----- dock magnification (desktop hover, like the reference) ----- */
+        var dock = document.getElementById("dock");
+        var dockBtns = Array.prototype.slice.call(dock.querySelectorAll(".dock-btn"));
+        dock.addEventListener("mousemove", function (e) {
+          dockBtns.forEach(function (b) {
+            var r = b.getBoundingClientRect();
+            var dist = Math.abs(e.clientX - (r.left + r.width / 2));
+            var s = 1 + 0.38 * Math.max(0, 1 - dist / 90);
+            b.style.transform = "scale(" + s.toFixed(3) + ") translateY(" + (-(s - 1) * 14).toFixed(1) + "px)";
+          });
+        });
+        dock.addEventListener("mouseleave", function () {
+          dockBtns.forEach(function (b) { b.style.transform = ""; });
+        });
+      })();
+    </script>
+  </body>
+</html>
