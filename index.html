@@ -17,7 +17,6 @@
     <link rel="apple-touch-icon" href="/favicon.ico" />
     <meta name="description" content="Portfolio of Bahar Rizqi Patria: Network Engineer (MPLS, fiber optic, network monitoring) and D4 Telecommunications Engineering student at Politeknik Negeri Semarang." />
     <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/foto-bahar-240.webp" as="image" fetchpriority="high" />
     <style>
       @font-face {
         font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
@@ -525,6 +524,10 @@
         .wave.go, .hero h1:hover .wave { animation: none; }
       }
 
+      .avatar-light { display: none; }
+      html[data-theme="light"] .avatar-dark { display: none; }
+      html[data-theme="light"] .avatar-light { display: block; }
+
       /* ---------- mobile polish ---------- */
       html { -webkit-text-size-adjust: 100%; }
       html, body { overflow-x: clip; }
@@ -598,7 +601,7 @@
               <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span><span class="pb-text">Personal Blog</span><span class="pb-hover" aria-hidden="true">Personal Blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
             </div>
           </div>
-          <img class="avatar" src="assets/foto-bahar-240.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
+          <img class="avatar avatar-dark" src="assets/foto-bahar-dark.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" /><img class="avatar avatar-light" src="assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="" aria-hidden="true" />
         </header>
 
         <!-- ABOUT -->
