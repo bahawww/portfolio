@@ -267,50 +267,61 @@
       .contact p a { color: var(--link); text-decoration: none; font-weight: 500; }
       .contact p a:hover { text-decoration: underline; }
 
-      /* ---------- blog ---------- */
-      .blog-head h1 {
-        font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 10px;
-      }
-      .blog-head p { margin: 0; color: var(--muted); font-size: 17px; }
-      .post-list { margin-top: 40px; display: flex; flex-direction: column; }
-      .post-item {
-        display: block; width: 100%; text-align: left; padding: 20px 8px;
-        border-bottom: 1px solid var(--line); border-radius: 6px;
-      }
-      .post-item:hover { background: var(--slot-bg); }
-      .post-date { font-size: 13px; color: var(--muted); }
-      .post-item h3 { margin: 3px 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-      .post-item p { margin: 0; font-size: 15px; color: var(--muted); }
+      /* ---------- blog (minimal, like the reference) ---------- */
+      .blog-head h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+      .post-list { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+      .post-item { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; padding: 2px 0; cursor: pointer; }
+      .post-title { font-size: 15px; font-weight: 400; color: var(--fg); letter-spacing: -0.01em; transition: color .2s ease; }
+      .post-item:hover .post-title { color: var(--muted); }
+      .post-date { font-size: 12px; color: var(--muted); }
       .back-btn {
         display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
-        font-size: 14px; font-weight: 600; color: var(--muted); padding: 6px 4px;
+        font-size: 13px; font-weight: 500; color: var(--muted); padding: 6px 0;
       }
       .back-btn:hover { color: var(--fg); }
-      .back-btn svg { width: 16px; height: 16px; }
-      .article-head { margin-top: 18px; }
-      .article-head h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; margin: 6px 0 10px; }
-      .article-body { margin-top: 26px; }
-      .article-body p { font-size: 16px; color: var(--muted); line-height: 1.75; margin: 0 0 18px; }
-      .article-body h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; margin: 30px 0 10px; }
-      .code-slot {
-        border: 1px dashed var(--slot-line); background: var(--slot-bg); border-radius: 10px;
-        padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 13px; color: var(--faint); margin: 0 0 18px; overflow-x: auto; white-space: nowrap;
-      }
-
-      .article-body a { color: var(--link); text-decoration: none; }
-      .article-body a:hover { text-decoration: underline; }
-      .article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: var(--chip-bg); padding: 2px 6px; border-radius: 5px; }
-      .article-body pre.code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.6;
-        background: var(--slot-bg); border: 1px solid var(--line); border-radius: 10px;
-        padding: 16px 18px; margin: 0 0 18px; overflow-x: auto; color: var(--fg);
-      }
-      .article-body ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); line-height: 1.75; }
+      .back-btn svg { width: 15px; height: 15px; }
+      .article-head { margin-top: 14px; }
+      .article-head h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 4px; }
+      .article-body { margin-top: 28px; }
+      .article-body p { font-size: 14px; color: var(--muted); line-height: 1.75; margin: 0 0 18px; }
+      .article-body h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 36px 0 12px; color: var(--fg); }
+      .article-body a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+      .article-body a:hover { text-decoration-color: var(--fg); }
+      .article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 0.86em; background: var(--chip-bg); color: var(--fg); padding: 2px 6px; border-radius: 5px; }
+      .article-body ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.75; }
       .article-body li { margin-bottom: 6px; }
       .article-body b { color: var(--fg); font-weight: 600; }
-      .post-item { cursor: pointer; }
-      .post-item h3 { transition: color .2s ease; }
+
+      /* code blocks with VS Code (Dark+ / Light+) colors */
+      .codebox { margin: 0 0 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--code-bg); }
+      .codebox-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--code-bar); }
+      .codebox-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .codebox-bar i:nth-child(1) { background: #ff5f57; } .codebox-bar i:nth-child(2) { background: #febc2e; } .codebox-bar i:nth-child(3) { background: #28c840; }
+      .codebox-bar span { margin-left: 8px; font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+      .article-body pre.code {
+        margin: 0; padding: 12px 0; overflow-x: auto; background: transparent; border: 0; border-radius: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 13.5px; line-height: 1.75; color: var(--c-text); counter-reset: ln;
+      }
+      pre.code .line { display: block; padding: 0 18px 0 0; min-height: 1.75em; white-space: pre; }
+      pre.code .line::before {
+        counter-increment: ln; content: counter(ln); display: inline-block; width: 44px; padding-right: 20px;
+        text-align: right; color: var(--c-ln); user-select: none;
+      }
+      :root {
+        --code-bg: #f8f8f8; --code-bar: #efefef; --c-text: #000000; --c-ln: #a0a0a0;
+        --c-kw: #0000ff; --c-ctl: #af00db; --c-fn: #795e26; --c-str: #a31515; --c-num: #098658;
+        --c-com: #008000; --c-var: #001080; --c-type: #267f99; --c-prompt: #098658; --c-flag: #0000ff; --c-punc: #000000;
+      }
+      html[data-theme="dark"] {
+        --code-bg: #1e1e1e; --code-bar: #252526; --c-text: #d4d4d4; --c-ln: #6e7681;
+        --c-kw: #569cd6; --c-ctl: #c586c0; --c-fn: #dcdcaa; --c-str: #ce9178; --c-num: #b5cea8;
+        --c-com: #6a9955; --c-var: #9cdcfe; --c-type: #4ec9b0; --c-prompt: #4ec9b0; --c-flag: #569cd6; --c-punc: #d4d4d4;
+      }
+      .tk-kw { color: var(--c-kw); } .tk-ctl { color: var(--c-ctl); } .tk-fn { color: var(--c-fn); }
+      .tk-str { color: var(--c-str); } .tk-num { color: var(--c-num); } .tk-com { color: var(--c-com); font-style: italic; }
+      .tk-var { color: var(--c-var); } .tk-type { color: var(--c-type); } .tk-prompt { color: var(--c-prompt); user-select: none; }
+      .tk-flag { color: var(--c-flag); }
 
       .view { display: none; }
       .view.active { display: block; }
@@ -611,29 +622,24 @@
     <main class="view" id="view-blog">
       <div class="wrap">
         <header class="blog-head">
-          <h1>Blog</h1>
-          <p>Notes on the things I build, from networks to the apps that run on them.</p>
+          <h1>baharzqi blog</h1>
         </header>
         <div class="post-list">
-          <button class="post-item" type="button" data-post="one-server-one-domain">
-            <span class="post-date">November 2026 · 4 min read</span>
-            <h3>One server, one domain: building Louvre</h3>
-            <p>How I put every project I run under louvre.my.id, with no open ports and no tracking.</p>
-          </button>
           <button class="post-item" type="button" data-post="honest-football-models">
-            <span class="post-date">November 2026 · 5 min read</span>
-            <h3>What a football dataset taught me about honest models</h3>
-            <p>Sport Louvre predicts player market values. The most useful result was comparing every model against no model at all.</p>
+            <span class="post-title">What a football dataset taught me about honest models</span>
+            <span class="post-date">2026-11-13</span>
+          </button>
+          <button class="post-item" type="button" data-post="one-server-one-domain">
+            <span class="post-title">One server, one domain: building Louvre</span>
+            <span class="post-date">2026-11-12</span>
           </button>
           <button class="post-item" type="button" data-post="logo-from-memory">
-            <span class="post-date">November 2026 · 3 min read</span>
-            <h3>Designing a logo you can draw from memory</h3>
-            <p>Nine triangles, one font, no accent color. The thinking behind the Louvre identity.</p>
+            <span class="post-title">Designing a logo you can draw from memory</span>
+            <span class="post-date">2026-11-11</span>
           </button>
           <button class="post-item" type="button" data-post="langit-jakarta">
-            <span class="post-date">October 2026 · 5 min read</span>
-            <h3>Langit Jakarta: from class assignment to a self-retraining service</h3>
-            <p>A college task on Jakarta's air quality index became a full stack app that retrains, rolls back, and backs itself up.</p>
+            <span class="post-title">Langit Jakarta: from class assignment to a self-retraining service</span>
+            <span class="post-date">2026-10-30</span>
           </button>
         </div>
       </div>
@@ -646,40 +652,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           Back to blog
         </button>
-        <article class="post" data-slug="one-server-one-domain" hidden>
-          <header class="article-head">
-            <span class="post-date">November 2026 · 4 min read</span>
-            <h1>One server, one domain: building Louvre</h1>
-          </header>
-          <div class="article-body">
-<p>By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a private server dashboard. Each one lived on its own subdomain, but there was no front door. Louvre is that front door, at <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>.</p>
-<h2>Keep the landing page boring</h2>
-<p>The landing page is built with Astro as a fully static site. There is one CSS file, no JavaScript framework shipped to the browser, and only a few small inline scripts for the theme switch, the language switch, and animations. It is available in English and Indonesian, in light and dark themes.</p>
-<p>Every app on the page comes from a single data file. Adding a new app means adding one entry, and the menu, the collection panel, the footer, and the structured data all update on their own. The "Updated" date for each public repo is pulled from GitHub at build time, and if GitHub is unreachable the build still finishes, just without dates.</p>
-<pre class="code">{
-  id: 'example',
-  url: 'https://example.louvre.my.id/',
-  access: 'public',   // or 'login'
-  repo: 'repo-name',  // omit when the code is private
-}</pre>
-<h2>The network side</h2>
-<p>This is the part I care about most as a network engineer. The server sits behind NAT, so nothing is exposed directly to the internet. Each app runs in Docker with Caddy in front of it, bound only to <code>127.0.0.1</code>. Public traffic arrives through a Cloudflare Tunnel, and HTTPS terminates at Cloudflare's edge. No new firewall rules, no open inbound ports.</p>
-<p>Caddy also sets the security headers. The Content Security Policy is strict: scripts and styles only load from the site itself. That means adding any third-party service is a deliberate change, not an accident.</p>
-<h2>What I learned</h2>
-<p>The site has no cookies and no trackers. Theme and language live in the visitor's own browser. Images are cached for a year, so replacing one means giving it a new file name instead of overwriting the old one. Small rules like that keep a self-hosted setup predictable, which is exactly what I want from infrastructure.</p>
-          </div>
-        </article>
         <article class="post" data-slug="honest-football-models" hidden>
           <header class="article-head">
-            <span class="post-date">November 2026 · 5 min read</span>
             <h1>What a football dataset taught me about honest models</h1>
+            <span class="post-date" data-date="2026-11-13">2026-11-13</span>
           </header>
           <div class="article-body">
 <p><a href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer">Sport Louvre</a> is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903 market value records since 2004, all from Transfermarkt.</p>
 <p>The task required two models: a Decision Tree to classify each player's price trend (rising, stable, declining, or dropping sharply), and Linear Regression to predict the next market value. I built both, but I also compared them against a simple question: what if I just assumed nothing changes?</p>
 <h2>The baseline is humbling</h2>
 <p>All models were tested on 484 players (20%) that were never seen during training, split per player so the same person never appears in both sets.</p>
-<pre class="code">Trend classification       Accuracy
+<pre class="code" data-lang="text">Trend classification       Accuracy
 Decision Tree              85.1%
 No model (trend stays)     82.8%
 
@@ -694,10 +677,37 @@ No model (price stays)     12.5%</pre>
 <p>The stack is FastAPI and scikit-learn on the backend, Next.js with ECharts on the frontend, all running in Docker Compose behind a Cloudflare Tunnel. The data has clear limits too: no performance, injury, or contract data, and it predicts Transfermarkt estimates, not real transfer fees.</p>
           </div>
         </article>
+        <article class="post" data-slug="one-server-one-domain" hidden>
+          <header class="article-head">
+            <h1>One server, one domain: building Louvre</h1>
+            <span class="post-date" data-date="2026-11-12">2026-11-12</span>
+          </header>
+          <div class="article-body">
+<p>By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a private server dashboard. Each one lived on its own subdomain, but there was no front door. Louvre is that front door, at <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>.</p>
+<h2>Keep the landing page boring</h2>
+<p>The landing page is built with Astro as a fully static site. There is one CSS file, no JavaScript framework shipped to the browser, and only a few small inline scripts for the theme switch, the language switch, and animations. It is available in English and Indonesian, in light and dark themes.</p>
+<p>Every app on the page comes from a single data file. Adding a new app means adding one entry, and the menu, the collection panel, the footer, and the structured data all update on their own. The "Updated" date for each public repo is pulled from GitHub at build time, and if GitHub is unreachable the build still finishes, just without dates.</p>
+<pre class="code" data-lang="ts">{
+  id: 'example',
+  url: 'https://example.louvre.my.id/',
+  access: 'public',   // or 'login'
+  repo: 'repo-name',  // omit when the code is private
+}</pre>
+<h2>The network side</h2>
+<p>This is the part I care about most as a network engineer. The server sits behind NAT, so nothing is exposed directly to the internet. Each app runs in Docker with Caddy in front of it, bound only to <code>127.0.0.1</code>. Public traffic arrives through a Cloudflare Tunnel, and HTTPS terminates at Cloudflare's edge. No new firewall rules, no open inbound ports.</p>
+<pre class="code" data-lang="sh">$ docker run --rm -p 8089:80 \
+    -v "$PWD/dist:/srv:ro" \
+    -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+    caddy:2-alpine</pre>
+<p>Caddy also sets the security headers. The Content Security Policy is strict: scripts and styles only load from the site itself. That means adding any third-party service is a deliberate change, not an accident.</p>
+<h2>What I learned</h2>
+<p>The site has no cookies and no trackers. Theme and language live in the visitor's own browser. Images are cached for a year, so replacing one means giving it a new file name instead of overwriting the old one. Small rules like that keep a self-hosted setup predictable, which is exactly what I want from infrastructure.</p>
+          </div>
+        </article>
         <article class="post" data-slug="logo-from-memory" hidden>
           <header class="article-head">
-            <span class="post-date">November 2026 · 3 min read</span>
             <h1>Designing a logo you can draw from memory</h1>
+            <span class="post-date" data-date="2026-11-11">2026-11-11</span>
           </header>
           <div class="article-body">
 <p>Once Louvre had a few apps, it needed a face. My one rule for the logo was simple: someone should be able to draw it from memory after seeing it once.</p>
@@ -708,17 +718,17 @@ No model (price stays)     12.5%</pre>
 <p>The palette is ink <code>#0D0D0D</code>, white, and three grays. There is no accent color on purpose. Every app under Louvre has its own colors, and a neutral brand stays out of their way.</p>
 <h2>Generated, not hand-exported</h2>
 <p>Instead of exporting files by hand from a design tool, every asset is built by Python scripts: the lockup SVG straight from the font, then PNG, WebP, JPG, and PDF versions, mockups on shirts, mugs, and business cards, the Open Graph image, and the downloadable zip kits. Change the source once and everything regenerates the same way.</p>
-<pre class="code">python src/lockup.py    # lockup SVG from the font
-python src/formats.py   # PNG, WebP, JPG, PDF
-python src/mockups.py   # mockups with the latest lockup
-python src/kits.py      # downloadable .zip kits</pre>
+<pre class="code" data-lang="sh">$ python3 src/lockup.py    # lockup SVG from the font
+$ python3 src/formats.py   # PNG, WebP, JPG, PDF
+$ python3 src/mockups.py   # mockups with the latest lockup
+$ python3 src/kits.py      # downloadable .zip kits</pre>
 <p>The brand guide, with safe space rules, minimum sizes, and things to avoid, lives at <a href="https://logo.louvre.my.id/" target="_blank" rel="noopener noreferrer">logo.louvre.my.id</a>. It is the same favicon you see on this site.</p>
           </div>
         </article>
         <article class="post" data-slug="langit-jakarta" hidden>
           <header class="article-head">
-            <span class="post-date">October 2026 · 5 min read</span>
             <h1>Langit Jakarta: from class assignment to a self-retraining service</h1>
+            <span class="post-date" data-date="2026-10-30">2026-10-30</span>
           </header>
           <div class="article-body">
 <p>It started as a college assignment called "From Data to an AI Solution". The first models were built in Orange Data Mining, using air quality index (ISPU) data from five monitoring stations in Jakarta, January 2024 to November 2025, published by the Jakarta Environment Agency on Satu Data Jakarta.</p>
@@ -735,6 +745,10 @@ python src/kits.py      # downloadable .zip kits</pre>
 <li><b>Backups:</b> a daily database dump at 01:00 WIB, keeping the latest 14. The health check fails if no backup is newer than 26 hours.</li>
 </ul>
 <h2>Network design</h2>
+<pre class="code" data-lang="sh">$ deploy/build.sh
+$ docker compose -f deploy/compose.yaml up -d --no-build
+$ docker compose -f deploy/compose.yaml ps   # wait until all are healthy
+$ curl -sI https://udara.louvre.my.id/ | head -1</pre>
 <p>Only Caddy is published, and only on <code>127.0.0.1:8300</code>. The VPS is behind NAT, so public access goes through a Cloudflare Tunnel, and no firewall change was needed. The admin page sits behind its own login. For me this was the most satisfying part: a public app with zero open inbound ports.</p>
           </div>
         </article>
@@ -864,6 +878,57 @@ python src/kits.py      # downloadable .zip kits</pre>
         }
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
+
+
+        /* ----- syntax highlight (VS Code style) + terminal frames ----- */
+        (function () {
+          function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+          var RULES = {
+            ts: [[/\/\/.*$/, "com"], [/'[^']*'|"[^"]*"/, "str"], [/\b\d+(\.\d+)?\b/, "num"],
+                 [/\b(const|let|var|function|return|import|export|from|type|interface)\b/, "kw"],
+                 [/\b(if|else|for|while)\b/, "ctl"], [/[A-Za-z_$][\w$]*(?=\s*:)/, "var"], [/[A-Za-z_$][\w$]*(?=\s*\()/, "fn"]],
+            sh: [[/#.*$/, "com"], [/^\$ /, "prompt"], [/'[^']*'|"[^"]*"/, "str"], [/(^|\|\s*|\$ )[A-Za-z0-9_.\/-]+/, "fn"],
+                 [/\s--?[A-Za-z][\w-]*/, "flag"], [/\b\d+(:\d+)?\b/, "num"], [/\$[A-Z_]+|\$PWD/, "var"]],
+            text: [[/\b\d[\d,.]*%?/, "num"], [/^[A-Z][A-Za-z ]+?(?=\s{2,}[A-Z])/, "type"], [/\b(Accuracy|Median error)\b/, "type"], [/\(.*?\)/, "com"]]
+          };
+          function hl(line, rules) {
+            var out = "", rest = line, guard = 0;
+            while (rest.length && guard++ < 500) {
+              var best = null;
+              rules.forEach(function (r) {
+                var re = new RegExp(r[0].source, "m"), m = re.exec(rest);
+                if (m && m[0].length && (!best || m.index < best.i)) best = { i: m.index, t: m[0], c: r[1] };
+              });
+              if (!best) { out += esc(rest); break; }
+              out += esc(rest.slice(0, best.i));
+              var tok = best.t, lead = "";
+              if (best.c === "fn" && /^(\|\s*|\$ )/.test(tok)) { lead = tok.match(/^(\|\s*|\$ )/)[0]; tok = tok.slice(lead.length); out += lead === "$ " ? '<span class="tk-prompt">$ </span>' : esc(lead); }
+              out += '<span class="tk-' + best.c + '">' + esc(tok) + "</span>";
+              rest = rest.slice(best.i + best.t.length);
+              rules = rules.map(function (r) { return r[1] === "prompt" ? [/(?!)/, "prompt"] : r; });
+            }
+            return out;
+          }
+          document.querySelectorAll("pre.code").forEach(function (pre) {
+            var lang = pre.getAttribute("data-lang") || "text", rules = RULES[lang] || RULES.text;
+            var src = pre.textContent.replace(/\n$/, "");
+            pre.innerHTML = src.split("\n").map(function (l) {
+              var r = rules; if (lang === "sh" && !/^\$ /.test(l)) r = rules.filter(function (x) { return x[1] !== "fn"; });
+              return '<span class="line">' + hl(l, r) + "</span>";
+            }).join("");
+            var box = document.createElement("div"); box.className = "codebox";
+            var label = lang === "sh" ? "bash" : lang === "ts" ? "apps.ts" : "output";
+            box.innerHTML = '<div class="codebox-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + label + "</span></div>";
+            pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+          });
+        })();
+
+        /* ----- relative post dates: "November 12, 2026 (3w ago)" ----- */
+        document.querySelectorAll(".article-head .post-date[data-date]").forEach(function (el) {
+          var d = new Date(el.getAttribute("data-date") + "T00:00:00"), now = new Date(), days = Math.floor((now - d) / 864e5);
+          var rel = days < 1 ? "today" : days < 7 ? days + "d ago" : days < 30 ? Math.floor(days / 7) + "w ago" : days < 365 ? Math.floor(days / 30) + "mo ago" : Math.floor(days / 365) + "y ago";
+          el.textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + " (" + rel + ")";
+        });
 
         /* ----- blur fade on enter, staggered 40ms like the reference ----- */
         var BF = [".hero h1", ".hero .tagline", ".hero-actions", ".avatar", "h2.sec", ".about p",
