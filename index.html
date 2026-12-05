@@ -80,6 +80,14 @@
       }
       section { margin-top: 56px; }
       .reveal { opacity: 1; }
+      /* blur fade in (like Magic UI BlurFade) */
+      .js .bf {
+        opacity: 0; filter: blur(6px); transform: translateY(var(--bf-y, 6px));
+        transition: opacity 0.4s ease-out, filter 0.4s ease-out, transform 0.4s ease-out;
+        will-change: opacity, filter, transform;
+      }
+      .js .bf.in { opacity: 1; filter: blur(0); transform: translateY(calc(var(--bf-y, 6px) * -1)); }
+      .hero h1.bf, .hero .tagline.bf { --bf-y: 8px; }
 
       h2.sec {
         font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
@@ -91,8 +99,8 @@
       .hero { display: flex; gap: 24px; align-items: flex-start; }
       .hero-text { flex: 1; min-width: 0; }
       .hero h1 {
-        font-size: 56px; line-height: 1.05; font-weight: 800;
-        letter-spacing: -0.03em; margin: 0 0 14px;
+        font-size: 56px; line-height: 1.05; font-weight: 700;
+        letter-spacing: -0.05em; margin: 0 0 12px;
       }
       .hero .tagline { font-size: 20px; line-height: 1.45; margin: 0; color: var(--fg); }
       .avatar-slot {
@@ -105,17 +113,31 @@
       .avatar-slot span { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
       .pill-btn {
-        display: inline-flex; align-items: center; gap: 9px;
-        min-height: 44px; padding: 10px 22px;
+        position: relative; overflow: hidden; isolation: isolate;
+        display: inline-flex; align-items: center;
+        min-height: 44px; padding: 10px 22px 10px 36px;
         border: 1px solid var(--line); border-radius: 999px;
         font-weight: 600; font-size: 15px; text-decoration: none;
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        background: var(--bg);
       }
-      .pill-btn:hover { border-color: var(--faint); transform: translateY(-1px); }
-      .pill-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); flex: none; }
+      .pill-btn .dot {
+        position: absolute; left: 20px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+        border-radius: 50%; background: var(--fg); z-index: -1;
+        transition: transform 0.4s cubic-bezier(.2,.7,.2,1);
+      }
+      .pill-btn .pb-text { display: inline-block; transition: transform 0.3s ease, opacity 0.3s ease; }
+      .pill-btn .pb-hover {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+        color: var(--bg); opacity: 0; transform: translateX(48px);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .pill-btn .pb-hover svg { width: 16px; height: 16px; }
+      .pill-btn:hover .dot, .pill-btn:focus-visible .dot { transform: scale(80); }
+      .pill-btn:hover .pb-text, .pill-btn:focus-visible .pb-text { transform: translateX(48px); opacity: 0; }
+      .pill-btn:hover .pb-hover, .pill-btn:focus-visible .pb-hover { transform: none; opacity: 1; }
 
       /* ---------- about ---------- */
-      .about p { margin: 0; color: var(--muted); font-size: 15px; }
+      .about p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 
       /* ---------- list rows (work / education) ---------- */
       .row-list { display: flex; flex-direction: column; }
@@ -125,7 +147,7 @@
         padding: 10px 8px; text-align: left; border-radius: 10px;
         text-decoration: none;
       }
-      button.row-main:hover, a.row-main:hover { background: var(--slot-bg); }
+      button.row-main { cursor: pointer; }
       .logo-slot {
         flex: none; width: 48px; height: 48px; border-radius: 50%;
         border: 1px dashed var(--slot-line); background: var(--slot-bg);
@@ -142,8 +164,11 @@
       }
       .row-detail-inner { padding: 2px 8px 14px 70px; }
       .row-detail p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
-      .row-item.open .row-detail { max-height: 720px; }
-      .row-item.open .row-name .chev { transform: rotate(180deg); }
+      .row-detail { opacity: 0; transition: max-height 0.35s ease, opacity 0.3s ease; }
+      .row-item.open .row-detail { max-height: 720px; opacity: 1; }
+      .row-name .chev { opacity: 0; transform: translateX(-4px); transition: opacity 0.2s ease, transform 0.25s ease; }
+      .row-main:hover .chev, .row-main:focus-visible .chev { opacity: 1; transform: translateX(0); }
+      .row-item.open .row-name .chev { opacity: 1; transform: rotate(90deg); }
 
 
       .avatar {
@@ -178,7 +203,7 @@
         font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 8px;
       }
       .center-head h2 {
-        font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+        font-size: 48px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.1;
         margin: 14px 0 12px;
       }
       .center-head p { margin: 0 auto; max-width: 540px; font-size: 19px; color: var(--muted); line-height: 1.55; }
@@ -294,6 +319,14 @@
       }
       .dock-btn svg { width: 21px; height: 21px; pointer-events: none; }
       .dock-btn:hover { background: var(--slot-bg); }
+      .dock-btn { position: relative; }
+      .dock-btn[data-tip]::after {
+        content: attr(data-tip); position: absolute; bottom: calc(100% + 12px); left: 50%;
+        transform: translate(-50%, 4px); padding: 4px 9px; border-radius: 6px;
+        background: var(--badge-bg); color: var(--badge-fg); font-size: 12px; font-weight: 500;
+        white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .dock-btn[data-tip]:hover::after, .dock-btn[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
       .dock-btn.active { background: var(--slot-bg); }
       .dock-sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--line); flex: none; }
       .icon-moon { display: none; }
@@ -318,6 +351,7 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .reveal { opacity: 1; transform: none; transition: none; }
+        .js .bf, .js .bf.in { opacity: 1; filter: none; transform: none; transition: none; }
         * { transition-duration: 0.01ms !important; }
       }
     </style>
@@ -335,7 +369,7 @@
             <h1>Hi, I'm Bahar <span aria-hidden="true">👋</span></h1>
             <p class="tagline">Network Engineer behind the links you never notice, because they never fail.</p>
             <div class="hero-actions">
-              <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span>Personal Blog</button>
+              <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span><span class="pb-text">Personal Blog</span><span class="pb-hover" aria-hidden="true">Personal Blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
             </div>
           </div>
           <img class="avatar" src="assets/foto-bahar.jpg" width="480" height="480" alt="Photo of Bahar Rizqi Patria" />
@@ -358,7 +392,7 @@
                 <img class="logo-img" src="assets/logo/weave.png" width="48" height="48" alt="Logo Weave" loading="lazy" />
                 <span class="row-info">
                   <span class="row-name"><span>PT. Integrasi Jaringan Ekosistem (Weave)</span>
-                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                   </span>
                   <span class="row-role">IP Network Support</span>
                 </span>
@@ -374,7 +408,7 @@
                 <img class="logo-img" src="assets/logo/telkom.png" width="48" height="48" alt="Logo Telkom Indonesia" loading="lazy" />
                 <span class="row-info">
                   <span class="row-name"><span>PT. Telkom Indonesia</span>
-                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                   </span>
                   <span class="row-role">Operations Support</span>
                 </span>
@@ -522,21 +556,24 @@
 
     <!-- ================= FLOATING DOCK ================= -->
     <nav class="dock" id="dock" aria-label="Main navigation">
-      <button class="dock-btn active" type="button" data-goto="home" aria-label="Home" title="Home">
+      <button class="dock-btn active" type="button" data-goto="home" aria-label="Home" data-tip="Home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
       </button>
-      <button class="dock-btn" type="button" data-goto="blog" aria-label="Blog" title="Blog">
+      <button class="dock-btn" type="button" data-goto="blog" aria-label="Blog" data-tip="Blog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
       </button>
       <span class="dock-sep" aria-hidden="true"></span>
-      <a class="dock-btn" href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <a class="dock-btn" href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       </a>
-      <a class="dock-btn" href="mailto:careerbahar@gmail.com" aria-label="Email" title="Email">
+      <a class="dock-btn" href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tip="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="dock-btn" href="mailto:careerbahar@gmail.com" aria-label="Email" data-tip="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
       </a>
       <span class="dock-sep" aria-hidden="true"></span>
-      <button class="dock-btn" type="button" id="theme-toggle" aria-label="Toggle light/dark theme" title="Theme">
+      <button class="dock-btn" type="button" id="theme-toggle" aria-label="Toggle light/dark theme" data-tip="Theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
       </button>
@@ -545,6 +582,7 @@
     <script>
       (function () {
         var root = document.documentElement;
+        root.classList.add("js");
 
         /* ----- theme: follow system first, toggle overrides for this session ----- */
         if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -567,10 +605,6 @@
           });
           window.scrollTo(0, 0);
           revealScan();
-        /* Safety net: never leave a section hidden if the observer missed it. */
-        setTimeout(function () {
-          document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { el.classList.add("in"); });
-        }, 1400);
         }
         document.querySelectorAll("[data-goto]").forEach(function (el) {
           el.addEventListener("click", function () { go(el.getAttribute("data-goto")); });
@@ -600,24 +634,29 @@
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
 
-        /* ----- reveal on scroll ----- */
+        /* ----- blur fade on enter, staggered 40ms like the reference ----- */
+        var BF = [".hero h1", ".hero .tagline", ".hero-actions", ".avatar", "h2.sec", ".about p",
+          ".row-list > .row-item", ".row-list > .row-static", ".skill", ".center-head", ".project-card",
+          ".award", ".blog-head", ".post-item", ".back-btn", ".article-head", ".article-body > *"];
+        document.querySelectorAll(BF.join(",")).forEach(function (el) { el.classList.add("bf"); });
         var io = null;
         if ("IntersectionObserver" in window) {
           io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+            var hits = entries.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
+            hits.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
+            hits.forEach(function (el, i) {
+              el.style.transitionDelay = Math.min(i * 40, 900) + "ms";
+              el.classList.add("in");
+              io.unobserve(el);
             });
-          }, { threshold: 0.08 });
+          }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
         }
         function revealScan() {
-          document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+          document.querySelectorAll(".bf:not(.in)").forEach(function (el) {
             if (io) { io.observe(el); } else { el.classList.add("in"); }
           });
         }
         revealScan();
-        setTimeout(function () {
-          document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { el.classList.add("in"); });
-        }, 1400);
 
         /* ----- dock magnification (desktop hover, like the reference) ----- */
         var dock = document.getElementById("dock");
