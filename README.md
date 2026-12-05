@@ -4,7 +4,7 @@ Web portfolio pribadi **Bahar Rizqi Patria**, Network Engineer dan mahasiswa D4 
 
 Live: **https://baharzqi.vercel.app**
 
-![Louvre Workspace](assets/projects/louvre-workspace-v4.webp)
+![Louvre Workspace](assets/projects/louvre-workspace-v5.webp)
 
 ## Isi
 
@@ -78,7 +78,7 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 
 Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` di daftar blog, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode pakai `<pre class="code" data-lang="sh|ts|text">`, warnanya diberi otomatis.
 
-**Ganti gambar = ganti nama file**, misalnya `louvre-workspace-v4.webp` → `-v5.webp`. Aset di-cache 7 hari, jadi menimpa file lama dengan nama yang sama bisa membuat pengunjung masih melihat versi lama.
+**Ganti gambar = ganti nama file**, misalnya `louvre-workspace-v5.webp` → `-v5.webp`. Aset di-cache 7 hari, jadi menimpa file lama dengan nama yang sama bisa membuat pengunjung masih melihat versi lama.
 
 ## Catatan
 
