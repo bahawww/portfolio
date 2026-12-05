@@ -963,23 +963,13 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         themeBtn.addEventListener("click", function () {
           var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
           var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (reduce) { root.setAttribute("data-theme", next); return; }
-          if (!document.startViewTransition) {
-            var v = document.querySelector(".view.active");
-            v.animate([{ filter: "blur(0px)" }, { filter: "blur(10px)" }, { filter: "blur(0px)" }], { duration: 500, easing: "ease-in-out" });
-            setTimeout(function () { root.setAttribute("data-theme", next); }, 250);
-            return;
-          }
-          var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-          var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          if (reduce || !document.startViewTransition) { root.setAttribute("data-theme", next); return; }
           document.startViewTransition(function () { root.setAttribute("data-theme", next); }).ready.then(function () {
-            document.documentElement.animate(
-              { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"],
-                filter: ["blur(14px)", "blur(0px)"] },
-              { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
-            document.documentElement.animate(
-              { filter: ["blur(0px)", "blur(8px)"], opacity: [1, 0.6] },
-              { duration: 650, easing: "ease-out", pseudoElement: "::view-transition-old(root)" });
+            var de = document.documentElement;
+            de.animate({ opacity: [0, 1], filter: ["blur(4px)", "blur(0px)"] },
+              { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+            de.animate({ opacity: [1, 0], filter: ["blur(0px)", "blur(3px)"] },
+              { duration: 300, easing: "ease-out", pseudoElement: "::view-transition-old(root)" });
           });
         });
 
