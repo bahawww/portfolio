@@ -462,12 +462,6 @@
       }
 
       /* ---------- interactive extras ---------- */
-      #net-bg {
-        position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-        opacity: 0.9;
-        -webkit-mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,.25) calc(50% - 360px), rgba(0,0,0,.25) calc(50% + 360px), #000 100%);
-        mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,.25) calc(50% - 360px), rgba(0,0,0,.25) calc(50% + 360px), #000 100%);
-      }
       .view { position: relative; z-index: 1; }
       .wave { display: inline-block; transform-origin: 70% 70%; cursor: grab; }
       .wave.go, .hero h1:hover .wave { animation: wave 1.6s ease-in-out; }
@@ -522,14 +516,12 @@
       @keyframes intro-blur-flat { from { filter: blur(6px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
       .js .view.active { animation: intro-blur 0.9s cubic-bezier(.2,.7,.2,1) both; }
       .js .dock { animation: intro-blur-flat 0.9s 0.25s cubic-bezier(.2,.7,.2,1) both; }
-      .js #net-bg { animation: intro-blur-flat 1.4s ease-out both; }
-      .js.intro-done .view.active, .js.intro-done .dock, .js.intro-done #net-bg { animation: none; }
+      .js.intro-done .view.active, .js.intro-done .dock { animation: none; }
       @media (max-width: 560px) {
         .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .stat-num { font-size: 22px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        #net-bg { display: none; }
         .js .view.active, .js .dock { animation: none; }
         .wave.go, .hero h1:hover .wave { animation: none; }
       }
@@ -590,7 +582,6 @@
   </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
-    <canvas id="net-bg" aria-hidden="true"></canvas>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
 
@@ -1217,50 +1208,6 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             }
           });
         });
-
-        /* dot grid background: dots bend away from the cursor, clicks send a ripple through the grid */
-        (function () {
-          var cv = document.getElementById("net-bg");
-          if (!cv || reduceMotion) return;
-          var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, GAP, cols, rows, running = true;
-          var mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 }, ripples = [];
-          var R = 170, PUSH = 26;
-          function size() {
-            W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            GAP = W < 700 ? 34 : 28; cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1;
-          }
-          size(); addEventListener("resize", size);
-          addEventListener("pointermove", function (e) { if (mouse.tx < -999) { mouse.x = e.clientX; mouse.y = e.clientY; } mouse.tx = e.clientX; mouse.ty = e.clientY; }, { passive: true });
-          addEventListener("pointerleave", function () { mouse.tx = mouse.ty = -9999; });
-          addEventListener("pointerdown", function (e) { ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (ripples.length > 4) ripples.shift(); }, { passive: true });
-          document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
-          function tick(now) {
-            if (!running) return;
-            var dark = root.getAttribute("data-theme") === "dark", base = dark ? "255,255,255" : "10,10,10", hi = dark ? "165,180,252" : "79,70,229";
-            if (mouse.tx < -999) { mouse.x = mouse.tx; mouse.y = mouse.ty; } else { mouse.x += (mouse.tx - mouse.x) * 0.18; mouse.y += (mouse.ty - mouse.y) * 0.18; }
-            for (var k = ripples.length - 1; k >= 0; k--) if (now - ripples[k].t > 1400) ripples.splice(k, 1);
-            ctx.clearRect(0, 0, W, H);
-            for (var i = 0; i < cols; i++) {
-              for (var j = 0; j < rows; j++) {
-                var bx = i * GAP, by = j * GAP, x = bx, y = by, heat = 0;
-                var dx = bx - mouse.x, dy = by - mouse.y, d = Math.hypot(dx, dy);
-                if (d < R) { var f = 1 - d / R; f *= f; x += dx / (d || 1) * f * PUSH; y += dy / (d || 1) * f * PUSH; heat = f; }
-                for (var r = 0; r < ripples.length; r++) {
-                  var age = (now - ripples[r].t) / 1400, rr = age * 420, rd = Math.hypot(bx - ripples[r].x, by - ripples[r].y), off = rd - rr;
-                  if (Math.abs(off) < 46) {
-                    var w = Math.cos(off / 46 * Math.PI / 2) * (1 - age) * 14;
-                    x += (bx - ripples[r].x) / (rd || 1) * w; y += (by - ripples[r].y) / (rd || 1) * w; heat = Math.max(heat, (1 - age) * Math.cos(off / 46 * Math.PI / 2));
-                  }
-                }
-                var wave = 0.5 + 0.5 * Math.sin((bx + by) * 0.012 - now * 0.0007);
-                ctx.fillStyle = heat > 0.02 ? "rgba(" + hi + "," + (0.35 + heat * 0.6) + ")" : "rgba(" + base + "," + (0.10 + wave * 0.12) + ")";
-                ctx.beginPath(); ctx.arc(x, y, 1.1 + heat * 1.9, 0, 6.283); ctx.fill();
-              }
-            }
-            requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        })();
 
         /* ----- dock: icons spread apart around the cursor (smooth, no scaling) ----- */
         var dock = document.getElementById("dock");
