@@ -15,8 +15,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>Langit Jakarta: from class assignment to a self-retraining service | Bahar Rizqi Patria</title>
-    <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://baharzqi.vercel.app/blog/langit-jakarta" />
     <link rel="canonical" href="https://baharzqi.vercel.app/blog/langit-jakarta" />
@@ -25,53 +25,60 @@
     <meta name="twitter:card" content="summary" />
     <link rel="apple-touch-icon" href="/favicon.ico" />
     <meta name="description" content="It started as a college assignment called &quot;From Data to an AI Solution&quot;. The first models were built in Orange Data Mining, using air quality index…" />
-    <link rel="preload" href="/assets/fonts/plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
-        font-family: "Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap;
-        src: url("/assets/fonts/plex-sans-latin-var.woff2") format("woff2");
+        font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("/assets/fonts/inter-latin-var.woff2") format("woff2");
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto");
+        ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 107.06%;
       }
       @font-face {
         font-family: "Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
         src: url("/assets/fonts/plex-mono-latin-400.woff2") format("woff2");
       }
-      @font-face {
-        font-family: "Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
-        src: url("/assets/fonts/plex-mono-latin-500.woff2") format("woff2");
-      }
+      /* Taste: taste/piyushraj (values and rules). One size, two inks, hairlines, one-line rows. */
       :root {
-        --sans: "Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --sans: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         --mono: "Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        --bg: #f6f6f3;
-        --fg: #121212;
-        --muted: #62625e;
+        --bg: #fdfdfc;
+        --tile: #f3f3f1;
+        --fg: #21201c;
+        --muted: #63635e;
         --faint: #9a9a94;
-        --line: #deded8;
-        --line-dashed: #cfcfc8;
-        --badge-bg: #121212;
-        --badge-fg: #f6f6f3;
-        --chip-bg: #ebebe6;
-        --chip-fg: #3a3a37;
-        --slot-bg: #ecece7;
-        --link: #121212;
-        --accent: #15803d;
+        --line: rgb(33 32 28 / .08);
+        --line-dashed: rgb(33 32 28 / .14);
+        --hover: rgb(0 0 0 / .03);
+        --underline: rgb(33 32 28 / .25);
+        --badge-bg: #21201c;
+        --badge-fg: #fdfdfc;
+        --chip-bg: #f3f3f1;
+        --chip-fg: #3a3935;
+        --slot-bg: #f3f3f1;
+        --link: #21201c;
+        --accent: #21201c;
+        --ease: cubic-bezier(.4, 0, .2, 1);
       }
       html[data-theme="dark"] {
-        --bg: #0d0d0c;
-        --fg: #ececea;
-        --muted: #8f8f8a;
-        --faint: #5f5f5b;
-        --line: #242422;
-        --line-dashed: #30302d;
-        --badge-bg: #ececea;
-        --badge-fg: #0d0d0c;
+        --bg: #111110;
+        --tile: #1c1c1a;
+        --fg: #ededea;
+        --muted: #9b9b95;
+        --faint: #62625d;
+        --line: rgb(237 237 234 / .08);
+        --line-dashed: rgb(237 237 234 / .14);
+        --hover: rgb(255 255 255 / .04);
+        --underline: rgb(237 237 234 / .25);
+        --badge-bg: #ededea;
+        --badge-fg: #111110;
         --chip-bg: #1c1c1a;
-        --chip-fg: #cfcfcb;
-        --slot-bg: #161615;
-        --link: #ececea;
-        --accent: #4ade80;
+        --chip-fg: #d4d4cf;
+        --slot-bg: #1c1c1a;
+        --link: #ededea;
+        --accent: #ededea;
       }
 
       * { box-sizing: border-box; }
@@ -79,182 +86,97 @@
       html, body { overflow-x: clip; }
       body {
         margin: 0; background: var(--bg); color: var(--fg);
-        font-family: var(--sans); font-size: 16px; line-height: 1.6;
+        font: 500 15.5px/26px var(--sans);
         -webkit-font-smoothing: antialiased;
       }
       a { color: inherit; }
       a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; text-align: left; }
       img { max-width: 100%; }
-      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-      .mono { font-family: var(--mono); }
+      :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px; }
       .view { display: none; }
       .view.active { display: block; }
 
-      /* ---------- top bar ---------- */
-      .bar {
-        position: sticky; top: 0; z-index: 40;
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--line);
+      /* ---------- column ---------- */
+      .col { width: 100%; max-width: 580px; margin: 0 auto; padding: 0 20px; }
+      .top { display: flex; justify-content: space-between; align-items: center; padding: 72px 0 40px; }
+      .tile {
+        display: block; width: 42px; height: 42px; border-radius: 10px; overflow: hidden;
+        background: var(--tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04);
       }
-      .bar-in {
-        max-width: 1040px; margin: 0 auto; padding: 12px 32px;
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        font-family: var(--mono); font-size: 13px;
-      }
-      .bar-name { text-decoration: none; font-weight: 500; white-space: nowrap; }
-      .bar-nav { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; justify-content: flex-end; }
-      .nav-link { color: var(--muted); text-decoration: none; white-space: nowrap; }
-      .nav-link:hover, .nav-link.active { color: var(--fg); }
-      .nav-link.active { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-      #theme-toggle { color: var(--muted); display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; }
-      #theme-toggle:hover { color: var(--fg); }
-      #theme-toggle svg { width: 15px; height: 15px; }
+      .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      #theme-toggle { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; color: var(--muted); border-radius: 8px; transition: color .2s var(--ease), background-color .2s var(--ease); }
+      #theme-toggle:hover { color: var(--fg); background: var(--hover); }
+      #theme-toggle svg { width: 16px; height: 16px; }
       .icon-moon { display: none; }
       html[data-theme="dark"] .icon-sun { display: none; }
       html[data-theme="dark"] .icon-moon { display: block; }
 
-      /* ---------- home layout ---------- */
-      .page { max-width: 1040px; margin: 0 auto; padding: 0 32px 96px; }
-      .row {
-        display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 40px;
-        padding: 64px 0; border-top: 1px solid var(--line);
-      }
-      .row:first-child { border-top: 0; }
-      .label {
-        font-family: var(--mono); font-size: 12px; color: var(--muted);
-        letter-spacing: 0.02em; margin: 0; font-weight: 400;
-      }
-      .label span { color: var(--faint); }
-      .label-in { position: sticky; top: 72px; }
+      /* ---------- letter ---------- */
+      .letter p { margin: 0 0 20px; color: var(--muted); }
+      .letter p:first-of-type { color: var(--fg); }
+      .letter b { font-weight: 500; color: var(--fg); }
+      .u { color: var(--fg); text-decoration: underline dotted var(--underline); text-underline-offset: 4px; }
+      a.u:hover { text-decoration-style: solid; text-decoration-color: var(--fg); }
+      hr { border: 0; border-top: .8px solid var(--line); margin: 40px 0 48px; }
 
-      /* hero */
-      .hero { padding: 88px 0 56px; }
-      .hero h1 {
-        font-size: clamp(38px, 6.2vw, 68px); line-height: 1.04; letter-spacing: -0.03em;
-        font-weight: 500; margin: 0; max-width: 15ch; text-wrap: balance;
+      /* ---------- sections and rows ---------- */
+      .sec h2 { margin: 0 0 12px; font: 500 15px/22px var(--sans); color: var(--muted); }
+      .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .r {
+        display: flex; align-items: center; gap: 10px; width: calc(100% + 16px);
+        margin: 0 -8px; padding: 0 8px; min-height: 24px;
+        font-size: 15px; line-height: 24px; border-radius: 8px; text-decoration: none;
+        transition: background-color .2s var(--ease);
       }
-      .hero h1 em { font-style: normal; color: var(--muted); }
-      .byline { display: flex; align-items: center; gap: 14px; margin-top: 40px; max-width: 560px; }
-      .avatar { flex: none; width: 52px; height: 52px; border-radius: 4px; object-fit: cover; border: 1px solid var(--line); background: var(--slot-bg); filter: grayscale(1); }
-      .byline p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
-      .byline b { color: var(--fg); font-weight: 600; }
-      .hero-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-family: var(--mono); font-size: 13px; }
-      .hero-links a, .hero-links button { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 4px; }
-      .hero-links a:hover, .hero-links button:hover { text-decoration-color: var(--fg); }
-
-      /* numbers */
-      .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-      .stat { padding: 22px 20px 20px 0; }
-      .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
-      .stat-num { font-family: var(--mono); font-size: 34px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-      .stat-label { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
-
-      /* prose */
-      .prose p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; max-width: 62ch; }
-      .prose p:last-child { margin-bottom: 0; }
-      .prose .dim { color: var(--muted); }
-
-      /* traceroute */
-      .cmd { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0 0 18px; }
-      .cmd b { color: var(--fg); font-weight: 400; }
-      .hops { border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
-      .hop { border-bottom: 1px solid var(--line); }
-      .hop-main {
-        display: grid; grid-template-columns: 28px 28px minmax(0, 1fr) auto; align-items: center; gap: 0 14px;
-        width: 100%; padding: 16px 0; text-align: left;
-      }
-      .hop-n { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
-      .hop-logo { width: 28px; height: 28px; border-radius: 4px; object-fit: cover; background: #fff; border: 1px solid var(--line); }
-      .hop-name { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.35; }
-      .hop-role { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
-      .hop-when { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; text-align: right; }
-      .hop-when .plus { display: inline-block; width: 1ch; margin-left: 10px; color: var(--faint); transition: transform .2s ease; }
-      button.hop-main:hover .hop-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+      a.r:hover, button.r:hover, .hop.open > .r { background: var(--hover); }
+      .r .ic { flex: none; width: 14px; height: 14px; border-radius: 3px; object-fit: cover; margin-right: 6px; background: #fff; }
+      html[data-theme="dark"] .r .ic[src="/favicon.svg"] { filter: invert(1); }
+      .r .ic.svg { background: none; color: var(--muted); }
+      .r .n { flex: none; color: var(--fg); }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .r .n.grow { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .r .d { min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .r .v { flex: none; margin-left: auto; padding-left: 16px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .r .v .plus { display: inline-block; width: 1ch; margin-left: 8px; color: var(--faint); transition: transform .2s var(--ease); }
       .hop.open .plus { transform: rotate(45deg); }
-      .hop-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+      .hop-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }
       .hop.open .hop-detail { grid-template-rows: 1fr; }
       .hop-detail > div { overflow: hidden; }
-      .hop-detail ul { margin: 0; padding: 0 0 18px 84px; list-style: none; }
-      .hop-detail li { position: relative; font-size: 14.5px; color: var(--muted); line-height: 1.6; margin: 0 0 8px; max-width: 64ch; }
-      .hop-detail li::before { content: "–"; position: absolute; left: -16px; color: var(--faint); }
-      .tags { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 0 0 20px 84px; }
-
-      /* work */
-      .feature { display: block; text-decoration: none; }
-      .feature-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 4px; background: var(--slot-bg); }
-      .feature-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; }
-      .feature h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-      .feature p { margin: 6px 0 0; color: var(--muted); font-size: 15px; max-width: 60ch; }
-      .meta-r { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-      .feature-links { display: flex; gap: 18px; margin-top: 12px; font-family: var(--mono); font-size: 13px; }
-      .feature-links a { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 4px; }
-      .feature-links a:hover { text-decoration-color: var(--fg); }
-      .list { margin-top: 40px; border-top: 1px solid var(--line); }
-      .list-item {
-        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline;
-        width: 100%; padding: 16px 0; border-bottom: 1px solid var(--line); text-align: left; text-decoration: none;
-      }
-      .list-item .t { font-weight: 600; font-size: 15.5px; }
-      .list-item .d { grid-column: 1; color: var(--muted); font-size: 14.5px; }
-      .list-item .r { grid-row: 1; grid-column: 2; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-      a.list-item:hover .t, button.list-item:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-
-      /* stack + certs tables */
-      .kv { display: grid; grid-template-columns: 160px minmax(0, 1fr); border-top: 1px solid var(--line); }
-      .kv dt, .kv dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
-      .kv dt { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 16px; }
-      .kv dd { font-size: 15px; }
-      .kv dd small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-
-      /* contact */
-      .mail { display: inline-block; font-family: var(--mono); font-size: clamp(20px, 3.4vw, 32px); letter-spacing: -0.02em; text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-      .mail:hover { text-decoration-color: var(--fg); }
+      .hop-detail ul { margin: 0; padding: 10px 0 4px 30px; list-style: none; }
+      .hop-detail li { position: relative; font-size: 14.5px; line-height: 23px; color: var(--muted); margin: 0 0 8px; }
+      .hop-detail li::before { content: "–"; position: absolute; left: -14px; color: var(--faint); }
+      .more p { margin: 0; color: var(--muted); }
+      .more a { color: color-mix(in srgb, var(--fg) 80%, transparent); text-decoration: underline var(--underline); text-underline-offset: 4px; transition: color .2s var(--ease), text-decoration-color .2s var(--ease); }
+      .more a:hover { color: var(--fg); text-decoration-color: var(--fg); }
       .copy-email { cursor: copy; }
-      .contact-note { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
-      .contact-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; font-family: var(--mono); font-size: 13px; }
-      .contact-links a { color: var(--muted); text-decoration: none; }
-      .contact-links a:hover { color: var(--fg); }
-      .foot { max-width: 1040px; margin: 0 auto; padding: 24px 32px 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+      .end { height: 120px; }
+
+      /* soft fade at the bottom edge of the window */
+      .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none; z-index: 30;
+        background: linear-gradient(to bottom, transparent, var(--bg)); }
 
       .toast {
         position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 70;
         transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
-        background: var(--badge-bg); color: var(--badge-fg); font-family: var(--mono); font-size: 12.5px;
-        padding: 8px 14px; border-radius: 4px; transition: opacity .2s ease, transform .2s ease;
+        background: var(--badge-bg); color: var(--badge-fg); font: 500 13px/1 var(--sans);
+        padding: 9px 14px; border-radius: 8px; transition: opacity .2s var(--ease), transform .2s var(--ease);
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-      /* blog wrapper (reading width) */
-      .wrap { max-width: 672px; margin: 0 auto; padding: 64px 24px 120px; }
+      /* blog uses the same column */
+      .wrap { max-width: 580px; margin: 0 auto; padding: 0 20px 120px; }
 
-      @media (max-width: 760px) {
-        .bar-in { padding: 10px 20px; }
-        .bar-nav .opt { display: none; }
-        .page { padding: 0 20px 64px; }
-        .row { grid-template-columns: 1fr; padding: 48px 0; }
-        .label { margin-bottom: 20px; }
-        .label-in { position: static; }
-        .hero { padding: 56px 0 40px; }
-        .stats { grid-template-columns: 1fr 1fr; }
-        .stat:nth-child(3) { padding-left: 0; border-left: 0; }
-        .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-        .stat-num { font-size: 28px; }
-        .hop-main { grid-template-columns: 22px minmax(0, 1fr) auto; }
-        .hop-logo { display: none; }
-        .hop-detail ul, .tags { padding-left: 36px; }
-        .kv { grid-template-columns: 1fr; }
-        .kv dt { border-bottom: 0; padding: 14px 0 0; }
-        .kv dd { padding-top: 4px; }
-        .feature-meta { flex-direction: column; gap: 4px; }
-        .foot { padding: 20px; flex-direction: column; gap: 4px; }
-        .wrap { padding: 40px 18px 96px; }
-      }
-      @media (max-width: 420px) {
-        .hop-when { font-size: 11.5px; }
-        .list-item { grid-template-columns: 1fr; }
-        .list-item .r { grid-row: auto; grid-column: 1; }
+      @media (max-width: 520px) {
+        body { font-size: 15px; line-height: 25px; }
+        .top { padding: 40px 0 32px; }
+        .r { flex-wrap: wrap; row-gap: 0; padding-top: 2px; padding-bottom: 2px; }
+        .r .d { order: 3; width: 100%; white-space: normal; padding-left: 30px; font-size: 14px; line-height: 21px; }
+        .r .n.grow { flex: 1 1 0; white-space: normal; }
+        .rows { gap: 14px; }
+        .r.split { flex-wrap: wrap; row-gap: 0; padding-top: 2px; padding-bottom: 2px; }
+        .r.split .v { width: 100%; margin-left: 0; padding-left: 0; white-space: normal; }
+        .hop-detail ul { padding-left: 22px; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -369,8 +291,10 @@
       .codebox, .article-body pre.code, .codebox-bar span { font-family: var(--mono); }
       .article-body pre.code { font-family: var(--mono); }
       .article-body code { font-family: var(--mono); }
-      .blog-head h1, .article-head h1 { font-weight: 600; }
-      .post-date { font-family: var(--mono); }
+      .blog-head h1, .article-head h1 { font-weight: 500; }
+      .article-body p, .article-body ul { font-size: 15px; line-height: 26px; }
+      .post-title { font-weight: 500; }
+      .post-date { font-family: var(--sans); }
       @media (max-width: 560px) {
         .article-head h1 { font-size: 21px; }
         .article-body h2 { font-size: 19px; margin-top: 30px; }
@@ -385,182 +309,127 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
 
-    <!-- ================= TOP BAR ================= -->
-    <header class="bar">
-      <div class="bar-in">
-        <a class="bar-name" href="/" data-goto="home">bahar rizqi patria</a>
-        <nav class="bar-nav" aria-label="Main navigation">
-          <a class="nav-link opt" href="/#route">route</a>
-          <a class="nav-link opt" href="/#work">work</a>
-          <a class="nav-link" href="/blog" data-goto="blog">blog</a>
-          <a class="nav-link" href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener">cv</a>
-          <a class="nav-link" href="/#contact">contact</a>
-          <button type="button" id="theme-toggle" aria-label="Toggle light/dark theme">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
-          </button>
-        </nav>
-      </div>
-    </header>
+    <div class="col">
+      <header class="top">
+        <a class="tile" href="/" data-goto="home" aria-label="Home"><img src="/assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" /></a>
+        <button type="button" id="theme-toggle" aria-label="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+        </button>
+      </header>
+    </div>
 
     <!-- ================= HOME ================= -->
     <main class="view active" id="view-home">
-      <div class="page">
+      <div class="col">
 
         <!-- HERO -->
-        <section class="hero" aria-labelledby="h-hero">
-          <h1 id="h-hero">The links you never notice, <em>because they never fail.</em></h1>
-          <div class="byline">
-            <img class="avatar" src="/assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
-            <p><b>Bahar Rizqi Patria</b>, network engineer. I move networks onto MPLS, test fiber, and keep devices under watch. Now bringing AI into networking for my final project.</p>
-          </div>
-          <div class="hero-links">
-            <a href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener">read cv.pdf</a>
-            <a href="/blog" data-goto="blog">read the blog</a>
-            <a href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer">github</a>
-            <a href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer">linkedin</a>
-          </div>
-        </section>
-
-        <!-- NUMBERS -->
-        <div class="stats" role="list" aria-label="Numbers from my work">
-          <div class="stat" role="listitem"><div class="stat-num">17</div><div class="stat-label">station sites migrated to MPLS</div></div>
-          <div class="stat" role="listitem"><div class="stat-num">1,680</div><div class="stat-label">devices under monitoring</div></div>
-          <div class="stat" role="listitem"><div class="stat-num">36</div><div class="stat-label">core fiber links tested</div></div>
-          <div class="stat" role="listitem"><div class="stat-num">3.70</div><div class="stat-label">GPA at Polines, of 4.00</div></div>
+        <div class="letter">
+          <h1 class="sr-only">Bahar Rizqi Patria</h1>
+          <p>Hi there,</p>
+          <p>I'm <b>Bahar</b>, a network engineer behind the links you never notice, because they never fail.</p>
+          <p>At <a class="u" href="#experience">Weave</a> I moved 17 station sites onto MPLS, with cutovers inside the 00:00–04:00 window, and kept 1,680 devices under watch. Now I'm finishing Telecommunications Engineering at <a class="u" href="#education">Polines</a> and bringing AI into networks for my final project.</p>
         </div>
 
-        <!-- ABOUT -->
-        <section class="row" aria-labelledby="h-about">
-          <div><div class="label-in"><h2 class="label" id="h-about"><span>01 /</span> about</h2></div></div>
-          <div class="prose">
-            <p>I got into networking at SMK Negeri 1 Bukateja in 2020. That curiosity took me to Telkom Indonesia, Politeknik Negeri Semarang, and Weave, where I ran MPLS cutovers inside the 00:00–04:00 maintenance window.</p>
-            <p class="dim">Now I'm working on a final project that brings AI into computer networking. We'll see where the packets take me next.</p>
-          </div>
-        </section>
+        <hr>
 
-        <!-- ROUTE -->
-        <section class="row" id="route" aria-labelledby="h-route">
-          <div><div class="label-in"><h2 class="label" id="h-route"><span>02 /</span> route</h2></div></div>
-          <div>
-            <p class="cmd" aria-hidden="true">$ traceroute <b>bahar</b></p>
-            <ol class="hops" aria-label="Education and work, oldest first">
-              <li class="hop">
-                <div class="hop-main">
-                  <span class="hop-n">1</span>
-                  <img class="hop-logo" src="/assets/logo/smkn1-bukateja.webp" width="28" height="28" alt="" loading="lazy" decoding="async" />
-                  <span><span class="hop-name">SMK Negeri 1 Bukateja</span><span class="hop-role">Computer and Network Engineering</span></span>
-                  <span class="hop-when">2020–2023</span>
-                </div>
-              </li>
-              <li class="hop">
-                <button class="hop-main" type="button" aria-expanded="false">
-                  <span class="hop-n">2</span>
-                  <img class="hop-logo" src="/assets/logo/telkom.webp" width="28" height="28" alt="" loading="lazy" decoding="async" />
-                  <span><span class="hop-name">PT. Telkom Indonesia</span><span class="hop-role">Operations Support</span></span>
-                  <span class="hop-when">Jan–Jul 2022<span class="plus" aria-hidden="true">+</span></span>
-                </button>
-                <div class="hop-detail"><div>
-                  <ul><li>Managed daily Work Order distribution to field technicians for IndiHome new installations and dismantling.</li><li>Maintained office IT infrastructure, including operating system management and hardware upkeep.</li></ul>
-                </div></div>
-              </li>
-              <li class="hop">
-                <div class="hop-main">
-                  <span class="hop-n">3</span>
-                  <img class="hop-logo" src="/assets/logo/polines.webp" width="28" height="28" alt="" loading="lazy" decoding="async" />
-                  <span><span class="hop-name">Politeknik Negeri Semarang</span><span class="hop-role">D4 Telecommunications Engineering · GPA 3.70 / 4.00</span></span>
-                  <span class="hop-when">2023–now</span>
-                </div>
-              </li>
-              <li class="hop">
-                <button class="hop-main" type="button" aria-expanded="false">
-                  <span class="hop-n">4</span>
-                  <img class="hop-logo" src="/assets/logo/weave.webp" width="28" height="28" alt="" loading="lazy" decoding="async" />
-                  <span><span class="hop-name">PT. Integrasi Jaringan Ekosistem (Weave)</span><span class="hop-role">IP Network Engineer Support</span></span>
-                  <span class="hop-when">Feb–Sep 2026<span class="plus" aria-hidden="true">+</span></span>
-                </button>
-                <div class="hop-detail"><div>
-                  <ul><li>Migrated the Viberlink B2B network at 17 station sites (Jabodetabek, Bandung, Sukabumi, Cianjur, Serang, Purwokerto, Semarang, and Surabaya) from MikroTik CRS326/H3C to Huawei and Nokia MPLS, with cutovers during the 00:00–04:00 WIB maintenance window.</li><li>Trusted as the standby link PIC for the Grand Launching of Internet Rakyat at Surabaya Gubeng, keeping the connection stable throughout the event.</li><li>Built Proxmox VE based network monitoring (LibreNMS and Zabbix) for real-time monitoring of 1,680 devices.</li><li>Performed ATP, tracing, and validation of 36 inter-station core fiber optic links, and allocated FWA MPLS ports to connect IRA routers to gNBs.</li></ul>
-                  <div class="tags">MPLS · Huawei · Nokia · MikroTik · Proxmox VE · LibreNMS · Zabbix</div>
-                </div></div>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <!-- WORK -->
-        <section class="row" id="work" aria-labelledby="h-work">
-          <div><div class="label-in"><h2 class="label" id="h-work"><span>03 /</span> work</h2></div></div>
-          <div>
-            <article class="feature">
-              <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer" aria-label="Open louvre.my.id">
-                <img class="feature-img" src="/assets/projects/louvre-workspace-v5.webp" srcset="/assets/projects/louvre-workspace-v5-800.webp 800w, /assets/projects/louvre-workspace-v5.webp 1600w" sizes="(max-width: 760px) 100vw, 792px" width="1600" height="900" alt="Louvre: a personal workspace, one tool at a time. Pulse, Sport Louvre, Langit Jakarta, and Logo on louvre.my.id" decoding="async" />
-              </a>
-              <div class="feature-meta">
-                <h3>Louvre Workspace</h3>
-                <span class="meta-r">Nov 2026–now · Next.js, FastAPI, VPS</span>
-              </div>
-              <p>My personal workspace on a self-hosted VPS. Every project lives under one domain, behind one reverse proxy.</p>
-              <div class="feature-links">
-                <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>
-                <a href="https://github.com/bahawww/louvre-site" target="_blank" rel="noopener noreferrer">source</a>
-                <a href="/blog/one-server-one-domain" data-post="one-server-one-domain">write-up</a>
-              </div>
-            </article>
-            <div class="list">
-              <button class="list-item" type="button" data-post="langit-jakarta">
-                <span class="t">Langit Jakarta</span>
-                <span class="d">Air quality (ISPU) models for Jakarta. Started as a class assignment, now a service that retrains itself.</span>
-                <span class="r">2026 · ML</span>
+        <!-- EXPERIENCE -->
+        <section class="sec" id="experience" aria-labelledby="h-exp">
+          <h2 id="h-exp">Experience</h2>
+          <div class="rows">
+            <div class="hop">
+              <button class="r" type="button" aria-expanded="false">
+                <img class="ic" src="/assets/logo/weave.webp" width="14" height="14" alt="" decoding="async" />
+                <span class="n">Weave</span><span class="d">IP Network Engineer Support</span>
+                <span class="v">Feb – Sep 2026<span class="plus" aria-hidden="true">+</span></span>
               </button>
-              <button class="list-item" type="button" data-post="honest-football-models">
-                <span class="t">Sport Louvre</span>
-                <span class="d">Market value analysis of 2,418 players from Europe's top five leagues, with models kept honest.</span>
-                <span class="r">2026 · ML</span>
+              <div class="hop-detail"><div>
+                <ul><li>Migrated the Viberlink B2B network at 17 station sites (Jabodetabek, Bandung, Sukabumi, Cianjur, Serang, Purwokerto, Semarang, and Surabaya) from MikroTik CRS326/H3C to Huawei and Nokia MPLS, with cutovers during the 00:00–04:00 WIB maintenance window.</li><li>Trusted as the standby link PIC for the Grand Launching of Internet Rakyat at Surabaya Gubeng, keeping the connection stable throughout the event.</li><li>Built Proxmox VE based network monitoring (LibreNMS and Zabbix) for real-time monitoring of 1,680 devices.</li><li>Performed ATP, tracing, and validation of 36 inter-station core fiber optic links, and allocated FWA MPLS ports to connect IRA routers to gNBs.</li></ul>
+              </div></div>
+            </div>
+            <div class="hop">
+              <button class="r" type="button" aria-expanded="false">
+                <img class="ic" src="/assets/logo/telkom.webp" width="14" height="14" alt="" decoding="async" />
+                <span class="n">Telkom Indonesia</span><span class="d">Operations Support</span>
+                <span class="v">Jan – Jul 2022<span class="plus" aria-hidden="true">+</span></span>
               </button>
-              <div class="list-item">
-                <span class="t">Final project: AI × computer networks</span>
-                <span class="d">Bringing AI into network operations. In progress.</span>
-                <span class="r">2026 · thesis</span>
-              </div>
+              <div class="hop-detail"><div>
+                <ul><li>Managed daily Work Order distribution to field technicians for IndiHome new installations and dismantling.</li><li>Maintained office IT infrastructure, including operating system management and hardware upkeep.</li></ul>
+              </div></div>
             </div>
           </div>
         </section>
 
-        <!-- STACK -->
-        <section class="row" aria-labelledby="h-stack">
-          <div><div class="label-in"><h2 class="label" id="h-stack"><span>04 /</span> stack</h2></div></div>
-          <dl class="kv">
-            <dt>transport</dt><dd>MPLS, routing &amp; switching<small>Huawei, Nokia, MikroTik, Cisco</small></dd>
-            <dt>physical</dt><dd>Fiber optic<small>ATP, tracing, link validation</small></dd>
-            <dt>monitoring</dt><dd>LibreNMS, Zabbix<small>on Proxmox VE</small></dd>
-            <dt>software</dt><dd>Python, Next.js, FastAPI<small>self-hosted on a VPS</small></dd>
-          </dl>
+        <hr>
+
+        <!-- EDUCATION -->
+        <section class="sec" id="education" aria-labelledby="h-edu">
+          <h2 id="h-edu">Education</h2>
+          <div class="rows">
+            <div class="r"><img class="ic" src="/assets/logo/polines.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">Polines</span><span class="d">D4 Telecommunications Engineering, GPA 3.70</span><span class="v">2023 – Present</span></div>
+            <div class="r"><img class="ic" src="/assets/logo/smkn1-bukateja.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">SMK N 1 Bukateja</span><span class="d">Computer and Network Engineering</span><span class="v">2020 – 2023</span></div>
+          </div>
         </section>
+
+        <hr>
+
+        <!-- PROJECTS -->
+        <section class="sec" id="projects" aria-labelledby="h-proj">
+          <h2 id="h-proj">Projects</h2>
+          <div class="rows">
+            <a class="r" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer"><img class="ic" src="/favicon.svg" width="14" height="14" alt="" style="background:none" /><span class="n">Louvre</span><span class="d">All my apps on one server, one domain</span><span class="v">louvre.my.id</span></a>
+            <a class="r" href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9.5a2.5 2.5 0 0 1 .6-4.9A3.5 3.5 0 0 1 9.4 4a2.8 2.8 0 0 1 2.4 5.5z" fill="#7dd3fc"/><path d="M3 12h8" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg><span class="n">Langit Jakarta</span><span class="d">Air quality models that retrain themselves</span><span class="v">udara.louvre.my.id</span></a>
+            <a class="r" href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="#22c55e"/><path d="M7 4.2l2.4 1.7-.9 2.8h-3l-.9-2.8z" fill="#dcfce7"/></svg><span class="n">Sport Louvre</span><span class="d">Market value of 2,418 football players</span><span class="v">sport.louvre.my.id</span></a>
+            <div class="r"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><circle cx="3" cy="3.5" r="1.6" fill="#a78bfa"/><circle cx="11" cy="3.5" r="1.6" fill="#a78bfa"/><circle cx="7" cy="10.5" r="1.6" fill="#7c3aed"/><path d="M3 3.5h8M3 3.5l4 7 4-7" stroke="#a78bfa" stroke-width="1" fill="none"/></svg><span class="n">Final project</span><span class="d">AI for computer networks</span><span class="v">in progress</span></div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- WRITING -->
+        <section class="sec" id="writing" aria-labelledby="h-writing">
+          <h2 id="h-writing">Writing</h2>
+          <div class="rows">
+            <a class="r" href="/blog/honest-football-models" data-post="honest-football-models"><span class="n grow">What a football dataset taught me about honest models</span><span class="v">Nov 13</span></a>
+            <a class="r" href="/blog/one-server-one-domain" data-post="one-server-one-domain"><span class="n grow">One server, one domain: building Louvre</span><span class="v">Nov 12</span></a>
+            <a class="r" href="/blog/logo-from-memory" data-post="logo-from-memory"><span class="n grow">Designing a logo you can draw from memory</span><span class="v">Nov 11</span></a>
+            <a class="r" href="/blog/langit-jakarta" data-post="langit-jakarta"><span class="n grow">Langit Jakarta: from class assignment to a self-retraining service</span><span class="v">Oct 30</span></a>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- TOOLKIT -->
+        <section class="sec" id="toolkit" aria-labelledby="h-tools">
+          <h2 id="h-tools">Toolkit</h2>
+          <div class="rows">
+            <div class="r split"><span class="n">MPLS, routing &amp; switching</span><span class="v">Huawei, Nokia, MikroTik, Cisco</span></div>
+            <div class="r split"><span class="n">Fiber optic</span><span class="v">ATP, tracing, validation</span></div>
+            <div class="r split"><span class="n">Monitoring</span><span class="v">LibreNMS, Zabbix on Proxmox VE</span></div>
+            <div class="r split"><span class="n">Software</span><span class="v">Python, Next.js, FastAPI</span></div>
+          </div>
+        </section>
+
+        <hr>
 
         <!-- CERTIFICATIONS -->
-        <section class="row" aria-labelledby="h-certs">
-          <div><div class="label-in"><h2 class="label" id="h-certs"><span>05 /</span> certs</h2></div></div>
-          <dl class="kv">
-            <dt>2024–2026</dt><dd>Cisco CCNA, Cisco NetAcad<small>Introduction to Networks (2024) · Switching, Routing, and Wireless Essentials (2025) · Enterprise Networking, Security, and Automation (2026)</small></dd>
-            <dt>2025</dt><dd>BNSP: Radio Frequency Engineer<small>KKNI Level IV scheme</small></dd>
-            <dt>2023</dt><dd>BNSP: Networking Support<small>KKNI Level II scheme</small></dd>
-          </dl>
-        </section>
-
-        <!-- CONTACT -->
-        <section class="row" id="contact" aria-labelledby="h-contact">
-          <div><div class="label-in"><h2 class="label" id="h-contact"><span>06 /</span> contact</h2></div></div>
-          <div>
-            <a class="mail copy-email" href="mailto:careerbahar@gmail.com" title="Click to copy">careerbahar@gmail.com</a>
-            <p class="contact-note">Email is fastest. A DM on Instagram works too.</p>
-            <div class="contact-links">
-              <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">instagram</a>
-              <a href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer">linkedin</a>
-              <a href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer">github</a>
-            </div>
+        <section class="sec" id="certs" aria-labelledby="h-certs">
+          <h2 id="h-certs">Certifications</h2>
+          <div class="rows">
+            <div class="r"><img class="ic" src="/assets/logo/ccna.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">CCNA</span><span class="d">Cisco NetAcad, 3 courses</span><span class="v">2024 – 2026</span></div>
+            <div class="r"><img class="ic" src="/assets/logo/bnsp.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">BNSP</span><span class="d">Radio Frequency Engineer, KKNI IV</span><span class="v">2025</span></div>
+            <div class="r"><img class="ic" src="/assets/logo/bnsp.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">BNSP</span><span class="d">Networking Support, KKNI II</span><span class="v">2023</span></div>
           </div>
         </section>
+
+        <hr>
+
+        <!-- MORE -->
+        <section class="sec more" id="contact" aria-labelledby="h-more">
+          <h2 id="h-more">More</h2>
+          <p>My CV is <a href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener">here</a>, my code is on <a href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer">GitHub</a>, and I'm on <a href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer">LinkedIn</a> and <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">Instagram</a>. The fastest way to reach me is <a class="copy-email" href="mailto:careerbahar@gmail.com" title="Click to copy">careerbahar@gmail.com</a>.</p>
+        </section>
+        <div class="end"></div>
 
       </div>
     </main>
@@ -568,7 +437,11 @@
     <!-- ================= BLOG INDEX ================= -->
     <main class="view" id="view-blog">
       <div class="wrap">
-        <header class="blog-head">
+        <button class="back-btn" type="button" data-goto="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Home
+        </button>
+        <header class="blog-head" style="margin-top:14px">
           <h1>baharzqi blog</h1>
         </header>
         <div class="post-list">
@@ -765,10 +638,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
       </div>
     </main>
 
-    <footer class="foot">
-      <span>© 2026 Bahar Rizqi Patria</span>
-      <span>hand-written HTML · served by Vercel</span>
-    </footer>
+    <div class="edge" aria-hidden="true"></div>
 
     <script>
       (function () {
@@ -844,7 +714,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
         /* ----- traceroute hops: click a hop to open its details ----- */
-        document.querySelectorAll(".hop > button.hop-main").forEach(function (btn) {
+        document.querySelectorAll(".hop > button.r").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var open = btn.parentElement.classList.toggle("open");
             btn.setAttribute("aria-expanded", open ? "true" : "false");

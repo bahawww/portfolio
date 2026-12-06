@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · piyushraj.site</title>
+<style>
+  @font-face {
+    font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("../../assets/fonts/inter-latin-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Plex Mono"; font-style: normal; font-weight: 500; font-display: swap;
+    src: url("../../assets/fonts/plex-mono-latin-500.woff2") format("woff2");
+  }
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #fdfdfc;
+    --taste-tile: #f3f3f1;
+    --taste-ink: #21201c;
+    --taste-ink-soft: #63635e;
+    --taste-line: rgb(33 32 28 / .08);
+    --taste-hover: rgb(0 0 0 / .03);
+    --taste-underline: rgb(33 32 28 / .25);
+    --taste-accent: #b1035a;
+    --taste-sans: "Inter", system-ui, sans-serif;
+    --taste-mono: "Plex Mono", ui-monospace, monospace;
+    --taste-radius: 8px;
+    --taste-ease: cubic-bezier(.4, 0, .2, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · piyushraj.site
+Source:   https://www.piyushraj.site/ · captured 2026-12-07 from the user's Chrome at 1111 px (no headless access)
+Feels:    a quiet letter, not a page; one narrow column of sentences and one-line rows; almost no colour
+Rules:    - One size for nearly all text: Inter 500 at 15.5/26 (rows 15/24); hierarchy by ink #21201c vs #63635e, never by size
+          - Column 540 px set inside 700, left aligned; sections 48 px apart, each opened by a 0.8 px hairline at 8% ink
+          - Row = 14 px icon · name (ink) · 10 px · note (soft) · value pushed right (soft); rows 36 px apart, no borders
+          - Hover = 3% black fill, radius 8, bleeding 8 px past the column; links: underline 25% ink, offset 4, 200ms
+          - Colour only in tiny icons and one 600-weight word (#b1035a); everything else warm grey on #fdfdfc
+Swaps:    Geist Mono (clock) → IBM Plex Mono 500, already in this repo
+Avoid:    headings larger than body, cards, borders around rows, bold above 600, pure black or pure white
+Notes:    source.jpg is the reference: not committed, remove it before sharing. Values read with getComputedStyle;
+          hover fill and dotted underline read by eye from zoomed screenshots (≈).
+-->
+
+<template id="source" data-name="Source · piyushraj.site, first screen at 1111 px" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); font: 500 12px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; }
+  </style>
+  <img src="source.jpg" width="1111" height="818" alt="First screen of piyushraj.site">
+  <p>1111 × 818 screenshot from Chrome · https://www.piyushraj.site/ · reference only</p>
+</template>
+
+<template id="palette" data-name="Palette · warm paper, two inks, one magenta word" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 500 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; border-radius: 10px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+    .keys i { display: block; width: 14px; height: 14px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:86;background:#fdfdfc"></div><div style="flex:4;background:#f3f3f1"></div><div style="flex:5;background:#63635e"></div><div style="flex:4;background:#21201c"></div><div style="flex:1;background:#b1035a"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#fdfdfc"></i>#fdfdfc<div class="role">ground · 86%</div></div>
+      <div><i style="background:#f3f3f1"></i>#f3f3f1<div class="role">tile · avatar, dock pill</div></div>
+      <div><i style="background:#63635e"></i>#63635e<div class="role">ink soft · labels, notes, dates</div></div>
+      <div><i style="background:#21201c"></i>#21201c<div class="role">ink · names, first line</div></div>
+      <div><i style="background:rgb(33 32 28 / .08)"></i>#21201c / 8%<div class="role">hairline · section breaks</div></div>
+      <div><i style="background:rgb(0 0 0 / .03)"></i>#000 / 3%<div class="role">row hover fill ≈</div></div>
+      <div><i style="background:rgb(33 32 28 / .25)"></i>#21201c / 25%<div class="role">link underline</div></div>
+      <div><i style="background:#b1035a"></i>#b1035a<div class="role">one word, 600 weight</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Inter 500 for everything, a mono for the clock" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { padding: 28px; }
+    .head { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: end; }
+    .aa { font-size: 112px; line-height: .8; letter-spacing: -0.04em; font-weight: 500; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; font-weight: 500; }
+    .weights { margin-top: 22px; border-top: 1px solid var(--taste-line); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--taste-line); font-size: 20px; }
+    .weights span { font: 500 12px var(--taste-sans); color: var(--taste-ink-soft); }
+    .mono { font-family: var(--taste-mono); }
+    .name { margin-top: 14px; font-size: 13px; font-weight: 500; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="head"><div class="aa">Aa</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
+    <div class="weights">
+      <div style="font-weight:500">Keeps every link up <span>500 · all text: body, labels, rows</span></div>
+      <div style="font-weight:600">Keeps every link up <span>600 · one or two highlighted words</span></div>
+      <div class="mono" style="font-size:17px">04:12 <span>mono 500 · the clock only</span></div>
+    </div>
+    <div class="name">Inter (OFL, used by the source). Geist Mono → IBM Plex Mono.</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · almost one size" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 230px; align-items: baseline; gap: 24px; padding: 14px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 28px; }
+    .row:last-child { padding-bottom: 28px; }
+    .label { font: 500 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+  </style>
+  <div class="row"><span style="font: 500 15.5px/26px var(--taste-sans)">Good evening, whoever you are,</span><span class="label">greeting · 500 · 15.5/26 · 0 · ink</span></div>
+  <div class="row"><span style="font: 500 15.5px/26px var(--taste-sans); color: var(--taste-ink-soft)">I wire networks that nobody thinks about.</span><span class="label">body · 500 · 15.5/26 · 0 · soft</span></div>
+  <div class="row"><span style="font: 500 15px/24px var(--taste-sans)">Harbor <span style="color:var(--taste-ink-soft)">&nbsp;Fiber audits</span></span><span class="label">row · 500 · 15/24 · ink + soft</span></div>
+  <div class="row"><span style="font: 500 15px/22px var(--taste-sans); color: var(--taste-ink-soft)">Projects</span><span class="label">section label · 500 · 15/22 · soft</span></div>
+  <div class="row"><span style="font: 500 11.5px/17px var(--taste-mono); color: rgb(0 0 0 / .75)">04:12</span><span class="label">clock · mono 500 · 11.5/17</span></div>
+</template>
+
+<template id="signature" data-name="Signature · a letter, then one-line rows" data-w="700">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 500 15.5px/26px var(--taste-sans); }
+    .col { width: 540px; margin: 0 auto; padding: 48px 0 56px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .tile { width: 42px; height: 42px; border-radius: 10px; background: var(--taste-tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04); display: grid; place-items: center; }
+    p { margin: 0 0 20px; color: var(--taste-ink-soft); }
+    p.hi { color: var(--taste-ink); }
+    b { font-weight: 500; color: var(--taste-ink); }
+    .u { color: var(--taste-ink); text-decoration: underline dotted var(--taste-underline); text-underline-offset: 4px; }
+    hr { border: 0; border-top: .8px solid var(--taste-line); margin: 40px 0 48px; }
+    h3 { margin: 0 0 12px; font: 500 15px/22px var(--taste-sans); color: var(--taste-ink-soft); }
+    .rows { display: grid; gap: 12px; }
+    .r { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 24px; margin: 0 -8px; padding: 0 8px; border-radius: var(--taste-radius); transition: background-color .2s var(--taste-ease); cursor: pointer; }
+    .r:hover { background: var(--taste-hover); }
+    .r .n { color: var(--taste-ink); } .r .d { color: var(--taste-ink-soft); } .r .v { margin-left: auto; color: var(--taste-ink-soft); }
+    .ic { width: 14px; height: 14px; flex: none; margin-right: 6px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="col">
+    <div class="top">
+      <div class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#21201c" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M5 21c1.2-4 4-6 7-6s5.8 2 7 6"/></svg></div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#63635e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+    </div>
+    <p class="hi">Good evening, whoever you are,</p>
+    <p>I'm <b>Rana</b>, a field engineer who keeps the <span class="u">quiet</span> links running.</p>
+    <p>I spent two winters splicing fiber for <span class="u">Harbor</span>, mostly between midnight and dawn.</p>
+    <hr>
+    <h3>Work</h3>
+    <div class="rows">
+      <div class="r"><svg class="ic" viewBox="0 0 14 14"><rect x="1" y="3" width="12" height="8" rx="2" fill="#2563eb"/><rect x="3" y="5" width="3" height="4" fill="#bfdbfe"/></svg><span class="n">Harbor</span><span class="d">Fiber Engineer</span><span class="v">Mar 2025 – Present</span></div>
+      <div class="r"><svg class="ic" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#f97316"/><circle cx="7" cy="7" r="2.5" fill="#fed7aa"/></svg><span class="n">Relay</span><span class="d">Network Intern</span><span class="v">Jun – Aug 2024</span></div>
+    </div>
+  </div>
+</template>
+
+<template id="list-row" data-name="List row · rest, hover, focus" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-ground); font: 500 15px/24px var(--taste-sans); color: var(--taste-ink); }
+    .wrap { padding: 28px 36px; display: grid; gap: 18px; }
+    .lab { font-size: 12px; color: var(--taste-ink-soft); margin-bottom: -12px; }
+    a { display: flex; gap: 10px; align-items: center; margin: 0 -8px; padding: 0 8px; border-radius: var(--taste-radius); text-decoration: none; color: inherit; transition: background-color .2s var(--taste-ease); }
+    a:hover, a.is-hover { background: var(--taste-hover); }
+    a:focus-visible, a.is-focus { outline: 2px solid var(--taste-ink); outline-offset: 2px; }
+    .d, .v { color: var(--taste-ink-soft); } .v { margin-left: auto; }
+    i { width: 14px; height: 14px; border-radius: 3px; background: #7c3aed; margin-right: 6px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="wrap">
+    <div class="lab">rest</div><a href="#" onclick="return false"><i></i><span>Beacon</span><span class="d">Uptime pings by SMS</span><span class="v">beacon.example</span></a>
+    <div class="lab">hover</div><a class="is-hover" href="#" onclick="return false"><i></i><span>Beacon</span><span class="d">Uptime pings by SMS</span><span class="v">beacon.example</span></a>
+    <div class="lab">focus</div><a class="is-focus" href="#" onclick="return false"><i></i><span>Beacon</span><span class="d">Uptime pings by SMS</span><span class="v">beacon.example</span></a>
+  </div>
+</template>
+
+<template id="inline-link" data-name="Link · inline, rest and hover" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-ground); font: 500 15px/26px var(--taste-sans); color: var(--taste-ink-soft); }
+    p { margin: 0; padding: 28px 32px; }
+    a { color: rgb(33 32 28 / .8); text-decoration: underline var(--taste-underline); text-underline-offset: 4px; transition: color .2s var(--taste-ease), text-decoration-color .2s var(--taste-ease); }
+    a:hover, a.is-hover { color: var(--taste-ink); text-decoration-color: var(--taste-ink); }
+    a:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 2px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <p>The notes are on <a href="#" onclick="return false">the blog</a>, and the configs on <a class="is-hover" href="#" onclick="return false">GitHub</a> (hovered).</p>
+</template>
+
+<template id="avatar-tile" data-name="Avatar · drawn portrait on a raised tile" data-w="240">
+  <style>
+    :host { display: grid; place-items: center; background: var(--taste-ground); padding: 32px 0; }
+    .tile { width: 42px; height: 42px; border-radius: 10px; background: var(--taste-tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04); display: grid; place-items: center; transform: scale(2); }
+  </style>
+  <div class="tile" role="img" aria-label="A line-drawn head on a soft grey tile, shown at 2×"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#21201c" stroke-width="1.2" stroke-linecap="round"><path d="M8 8c0-3 2.5-5 5-5s5 2 5 5c0 3.3-2.2 6-5 6s-5-2.7-5-6z"/><path d="M8 7c2-.5 4-2 5-3.5 1 1.5 3 3 5 3.5" fill="#21201c"/><path d="M6 24c.8-4 3.6-7 7-7s6.2 3 7 7"/><path d="M11 17l2 3 2-3"/></svg></div>
+</template>
+
+<template id="motion" data-name="Motion · highlighted word sparks on hover" data-w="480" data-h="180">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); font: 500 15.5px/26px var(--taste-sans); color: var(--taste-ink-soft); }
+    p { margin: 0; padding: 64px 40px 0; }
+    .w { position: relative; font-weight: 600; color: var(--taste-ink); text-decoration: underline dotted var(--taste-underline); text-underline-offset: 4px; transition: color .25s var(--taste-ease); }
+    .w i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--taste-accent); left: 50%; top: 50%; opacity: 0; }
+    .on .w { color: var(--taste-accent); }
+    .on .w i { animation: spark .7s var(--taste-ease) forwards; }
+    .w i:nth-child(1) { --x: 26px; --y: -14px; } .w i:nth-child(2) { --x: 34px; --y: 2px; animation-delay: 40ms; } .w i:nth-child(3) { --x: 20px; --y: 14px; animation-delay: 80ms; }
+    @keyframes spark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.4); } }
+    .pause { position: absolute; right: 12px; bottom: 10px; font: 500 12px var(--taste-sans); background: none; border: 0; color: var(--taste-ink-soft); cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-ink); outline-offset: 2px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { .w i { display: none; } .w { transition: none; color: var(--taste-accent); } }
+  </style>
+  <p>I keep links up so that nothing has to <span class="w">wait<i></i><i></i><i></i></span>.</p>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const p = root.querySelector('p'), btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    let paused = false
+    const tick = () => { if (paused) return; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); setTimeout(() => p.classList.remove('on'), 1400) }
+    tick()
+    const id = setInterval(tick, 3000)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<template id="application" data-name="Application · status page for a home lab" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 500 15px/24px var(--taste-sans); }
+    .col { padding: 40px 40px 44px; }
+    p { margin: 0 0 18px; font-size: 15.5px; line-height: 26px; color: var(--taste-ink-soft); }
+    p b { font-weight: 500; color: var(--taste-ink); }
+    hr { border: 0; border-top: .8px solid var(--taste-line); margin: 28px 0 32px; }
+    h3 { margin: 0 0 12px; font: 500 15px/22px var(--taste-sans); color: var(--taste-ink-soft); }
+    .rows { display: grid; gap: 12px; }
+    .r { display: flex; gap: 10px; align-items: center; margin: 0 -8px; padding: 0 8px; border-radius: var(--taste-radius); transition: background-color .2s var(--taste-ease); }
+    .r:hover { background: var(--taste-hover); }
+    .d, .v { color: var(--taste-ink-soft); } .v { margin-left: auto; font-variant-numeric: tabular-nums; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #63635e; margin: 0 10px 0 4px; }
+    .dot.down { background: var(--taste-accent); }
+    .r.down .v { color: var(--taste-accent); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <div class="col">
+    <p>Everything at <b>home</b> is up, except one thing.</p>
+    <hr>
+    <h3>Services</h3>
+    <div class="rows">
+      <div class="r"><span class="dot"></span><span>Router</span><span class="d">edge, 3 uplinks</span><span class="v">41 days</span></div>
+      <div class="r"><span class="dot"></span><span>Hypervisor</span><span class="d">9 guests</span><span class="v">12 days</span></div>
+      <div class="r down"><span class="dot down"></span><span>Backup NAS</span><span class="d">no reply since 03:10</span><span class="v">down</span></div>
+    </div>
+  </div>
+</template>
+</body>
+</html>

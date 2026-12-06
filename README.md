@@ -10,25 +10,27 @@ Live: **https://baharzqi.vercel.app**
 
 | Bagian | Isi |
 |---|---|
-| Hero | Tagline sebagai judul, foto kecil, link CV, blog, GitHub, LinkedIn |
-| Angka | 17 site MPLS, 1,680 perangkat, 36 link fiber, IPK 3.70 |
-| 01 / about | Ringkasan perjalanan singkat |
-| 02 / route | Pendidikan dan kerja sebagai `traceroute`, urut dari hop 1 (SMK) ke hop 4 (Weave); klik hop untuk detail |
-| 03 / work | Louvre Workspace, Langit Jakarta, Sport Louvre, tugas akhir |
-| 04 / stack | Tabel skill per lapisan (transport, physical, monitoring, software) |
-| 05 / certs | CCNA (Cisco NetAcad) dan BNSP |
-| 06 / contact | Email besar (klik untuk menyalin), Instagram, LinkedIn, GitHub |
-| Blog | 4 artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
+| Atas | Foto kecil di tile (link ke home), tombol tema |
+| Surat pembuka | 3 paragraf pendek: sapaan, tagline, angka (17 site MPLS, 1,680 perangkat) |
+| Experience | Weave, Telkom Indonesia; klik baris untuk detail tugas |
+| Education | Polines, SMK N 1 Bukateja |
+| Projects | Louvre, Langit Jakarta, Sport Louvre, tugas akhir |
+| Writing | 4 artikel blog |
+| Toolkit | Skill per bidang |
+| Certifications | CCNA, BNSP |
+| More | CV, GitHub, LinkedIn, Instagram, email (klik untuk menyalin) |
 
 Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
 
-## Desain (v5, "network log")
+## Desain (v6, "quiet")
 
-- Font **IBM Plex Sans** (variable) untuk teks dan **IBM Plex Mono** untuk data (tanggal, angka, label). Di-host sendiri di `assets/fonts`.
-- Layout dua kolom: label section `01 / about` di kiri (sticky), konten di kanan. Di HP jadi satu kolom.
-- Satu warna aksen saja (`--accent`, hijau), hanya untuk fokus keyboard dan diagram blog.
-- Tanpa dock, tanpa blur fade, tanpa progress bar, tanpa tilt kartu, tanpa emoji. Navigasi berupa teks di bar atas.
-- Animasi hanya: buka/tutup hop, ganti tema (crossfade View Transitions API). Semua mati kalau *reduce motion* aktif.
+Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di header file itu).
+
+- Hampir semua teks satu ukuran: Inter 500, 15.5/26 (baris 15/24). Hierarki dari warna tinta (`#21201c` vs `#63635e`), bukan dari ukuran.
+- Satu kolom 540 px, rata kiri. Section dipisah garis tipis 0.8 px (8% tinta), jarak 48 px.
+- Satu baris per item: ikon 14 px, nama, keterangan, nilai di kanan. Hover = isi 3% hitam, radius 8.
+- Kertas hangat `#fdfdfc`; warna hanya di ikon kecil. Tanpa kartu, tanpa dock, tanpa animasi masuk.
+- `taste/` tidak ikut di-deploy (`.vercelignore`).
 
 ## Teknologi
 
@@ -54,8 +56,7 @@ favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
 assets/
   foto-bahar-light.webp foto profil (dipakai di kedua tema)
-  fonts/                IBM Plex Sans variable + Plex Mono 400/500 (woff2) + lisensi OFL;
-                        Inter hanya dipakai 404.html
+  fonts/                Inter variable + IBM Plex Mono 400/500 (blok kode) + lisensi OFL
   logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
   projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
   blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
@@ -76,13 +77,14 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 | Mau mengubah | Cari di `index.html` |
 |---|---|
 | Tagline, About | `<!-- HERO -->` dan `<!-- ABOUT -->` |
-| Pendidikan dan kerja | `<!-- ROUTE -->`, satu `<li class="hop">` per hop |
-| Angka | `<div class="stats"` |
-| Skills | `<!-- STACK -->` |
-| Proyek | `<!-- WORK -->` |
+| Pengalaman kerja | `<!-- EXPERIENCE -->`, satu `<div class="hop">` per tempat kerja |
+| Pendidikan | `<!-- EDUCATION -->` |
+| Skills | `<!-- TOOLKIT -->` |
+| Proyek | `<!-- PROJECTS -->` |
+| Daftar artikel di home | `<!-- WRITING -->` |
 | Sertifikasi | `<!-- CERTIFICATIONS -->` |
 | Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
-| Navigasi atas | `<header class="bar">` |
+| Bagian atas | `<header class="top">` |
 
 **Setiap selesai mengubah `index.html`, jalankan `python3 scripts/build-pages.py`** supaya halaman di `blog/` dan `sitemap.xml` ikut diperbarui, lalu commit semuanya.
 
@@ -92,7 +94,7 @@ Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` d
 
 ## Performa
 
-Muatan halaman utama, tanpa kompresi: HTML 77 KB, font 75 KB (Plex Sans 46 KB + Plex Mono 2 × 15 KB), sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
+Muatan halaman utama, tanpa kompresi: HTML 77 KB, font Inter 48 KB (+ Plex Mono 15 KB di artikel), sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
 
 ## Catatan
 
