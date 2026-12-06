@@ -4,95 +4,78 @@ Web portfolio pribadi **Bahar Rizqi Patria**, Network Engineer dan mahasiswa D4 
 
 Live: **https://baharzqi.vercel.app**
 
-![Louvre Workspace](assets/projects/louvre-workspace-v5.webp)
+Versi ini (branch `v4-scroll-story`) adalah scroll story 3D: satu kabel fiber menyambungkan lima diorama low-poly perjalanan karier, dan kamera bergerak mengikuti scroll. Versi desain sebelumnya disimpan di branch `v1-classic`, `v2-editorial`, dan `v3-personal`.
 
 ## Isi
 
 | Bagian | Isi |
 |---|---|
-| Hero | Nama, tagline, foto, tombol CV Review dan Personal Blog |
-| About | Ringkasan perjalanan singkat |
-| Work Experience | Weave dan Telkom Indonesia; klik baris untuk membuka detail tugas |
-| Education | Politeknik Negeri Semarang, SMK Negeri 1 Bukateja |
-| Skills | Jaringan, perangkat, monitoring, dan sistem |
-| Projects | Louvre Workspace (louvre.my.id) |
-| Certifications | CCNA (Cisco NetAcad) dan BNSP |
-| Contact | Instagram dan email (klik email untuk menyalin) |
-| Blog | 4 artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
-
-Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
+| Story | Scene 3D sticky dengan 6 kartu: intro, 2020 SMK Negeri 1 Bukateja, 2022 Telkom Indonesia, 2023 Politeknik Negeri Semarang, 2026 Weave (malam, saat cutover), sekarang (fajar di Jakarta) |
+| Things I made | Louvre Workspace, Langit Jakarta, Sport Louvre, logo Louvre |
+| Certified and equipped | CCNA, BNSP, dan perangkat yang dipakai |
+| Say hi | Email besar (klik untuk menyalin), LinkedIn, GitHub, Instagram |
+| Blog | `/blog` dan `/blog/<slug>`, 4 artikel |
 
 ## Teknologi
 
-- **Satu file `index.html`**: HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa build step, tanpa dependensi.
-- Font **Inter** variable di-host sendiri (`assets/fonts`, 48 KB, satu file untuk semua ketebalan); kode memakai monospace sistem.
-- Di-deploy di **Vercel** sebagai situs statis. Setiap push ke `main` otomatis deploy ke production.
+- **Next.js 16** (App Router) dan **React 19**. Semua halaman di-render statis saat build.
+- **Three.js** lewat **React Three Fiber 9**. Scene dibuat dari geometri dasar dengan garis tepi tinta, tanpa file model 3D.
+- Font **Plus Jakarta Sans** lewat `next/font/local` (27 KB).
+- **Vercel Analytics** lewat `@vercel/analytics`.
+- Gaya neo-brutal: beton, kuning safety, garis tepi tebal, bayangan keras, pita hazard sebagai pembatas section.
 
-## Fitur interaktif
+## Cara kerja scroll story
 
-- **Blur fade**: elemen muncul dengan blur 6px → jelas, berurutan 40ms, saat masuk layar.
-- **Motion blur** saat halaman pertama dibuka dan saat ganti tema (lingkaran menyebar dari tombol tema, memakai View Transitions API).
-- **Background jaringan** di canvas: node dan link bergerak pelan, menyala merah di dekat kursor. Diburamkan di area teks, dibatasi 26 node di HP, berhenti saat tab tidak aktif.
-- **Dock** di bawah: ikon merenggang halus di sekitar kursor, dengan tooltip.
-- **Tombol hover** gaya Magic UI, chevron di Work Experience, tilt 3D dan sorotan cahaya di kartu proyek.
-- **Blog** dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
-- **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
-
-Semua animasi dimatikan kalau pengunjung mengaktifkan *reduce motion*. Pilihan tema disimpan di browser pengunjung (`localStorage`) dan dipasang sebelum halaman tampil, jadi tidak berkedip.
+- `components/StoryStage.tsx`: panggung sticky setinggi layar. Scene 3D (sekitar 240 KB gzip) **baru dimuat setelah interaksi pertama** (scroll, sentuh, mouse, keyboard), supaya tampilan awal tetap cepat. Sebelum itu yang tampil gradien langit dan kartu intro.
+- `components/StoryCanvas.tsx`: posisi scroll di dalam `#story` diubah jadi angka 0 sampai 5. Kamera, warna langit, kabut, dan cahaya diinterpolasi antar babak. Pulsa cahaya di kabel ikut berhenti di babak yang sedang dibaca.
+- Render berhenti saat section story tidak terlihat. Animasi otomatis (LED, pulsa, lencana berputar) mati kalau pengunjung memakai *reduce motion*. Kalau WebGL tidak tersedia, gradien dan teks tetap tampil.
 
 ## Struktur
 
 ```
-index.html              seluruh halaman: konten, gaya, dan skrip (sumber utama)
-blog/                   salinan index.html per halaman blog, DIBUAT oleh scripts/build-pages.py
-scripts/build-pages.py  pembuat halaman blog statis dan sitemap.xml
-404.html                halaman tidak ditemukan
-robots.txt, sitemap.xml file SEO
-vercel.json             header cache (font 1 tahun, aset 7 hari) dan header keamanan dasar
-favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
-cv/                     CV PDF untuk tombol CV Review
-assets/
-  foto-bahar-light.webp foto profil (dipakai di kedua tema)
-  fonts/                Inter variable (woff2) + lisensi OFL
-  logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
-  projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
-  blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
+app/
+  layout.tsx            font, meta, skrip tema, top bar, footer, analytics
+  page.tsx              home: story, Things I made, sertifikasi, kontak
+  blog/page.tsx         daftar artikel
+  blog/[slug]/page.tsx  halaman artikel (statis, dari content/posts)
+  not-found.tsx, sitemap.ts, robots.ts
+  globals.css           semua gaya
+components/             StoryStage, StoryCanvas, Topbar, NavLinks, ThemeToggle, CopyEmail, Lightbox
+content/posts/          isi artikel (HTML) dan index.json (judul, tanggal, deskripsi)
+lib/                    posts.ts (baca artikel), highlight.ts (warna kode VS Code saat build)
+public/                 assets/, cv/, favicon
+vercel.json             framework Next.js dan header cache/keamanan
 ```
 
 ## Menjalankan lokal
 
-Tidak perlu install apa pun. Buka langsung atau pakai server statis:
-
 ```sh
-python3 -m http.server 8080    # lalu buka http://localhost:8080
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # versi produksi
 ```
-
-Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut termuat.
 
 ## Mengubah konten
 
-| Mau mengubah | Cari di `index.html` |
+| Mau mengubah | Tempat |
 |---|---|
-| Tagline, About | `<header class="hero` dan `<!-- ABOUT -->` |
-| Pengalaman kerja | `<!-- WORK EXPERIENCE -->`, satu `row-item` per tempat kerja |
-| Skills | `<div class="skills">` |
-| Proyek | `<div class="project-grid">` |
-| Sertifikasi | `<!-- CERTIFICATIONS -->` |
-| Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
-| Link dock | `<nav class="dock"` |
+| Kartu cerita | array `chapters` di `app/page.tsx` |
+| Diorama 3D | komponen `School`, `Office`, `Campus`, `NightShift`, `Jakarta` di `components/StoryCanvas.tsx` |
+| Proyek | array `things` di `app/page.tsx` |
+| Artikel baru | tambah `content/posts/<slug>.html` dan satu entri di `content/posts/index.json` |
+| Warna | blok `:root` di `app/globals.css` |
 
-**Setiap selesai mengubah `index.html`, jalankan `python3 scripts/build-pages.py`** supaya halaman di `blog/` dan `sitemap.xml` ikut diperbarui, lalu commit semuanya.
+Blok kode di artikel pakai `<pre class="code" data-lang="sh|ts|text">`. Warnanya diberikan otomatis saat build.
 
-Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` di daftar blog, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode pakai `<pre class="code" data-lang="sh|ts|text">`, warnanya diberi otomatis.
+**Ganti gambar = ganti nama file.** Aset di-cache 7 hari.
 
-**Ganti gambar = ganti nama file**, misalnya `louvre-workspace-v5.webp` → `-v5.webp`. Aset di-cache 7 hari, jadi menimpa file lama dengan nama yang sama bisa membuat pengunjung masih melihat versi lama.
+## Performa (diukur lokal, Lighthouse mobile)
 
-## Performa
-
-Muatan halaman utama sekitar 175 KB tanpa kompresi (10 request, satu domain): HTML 98 KB (sekitar 25 KB setelah kompresi Vercel), font 48 KB, sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
+- Home: Performance 100, Accessibility 100, SEO 100, CLS 0. JS awal sekitar 181 KB gzip (React dan Next.js).
+- Setelah interaksi pertama, chunk 3D sekitar 243 KB gzip dimuat. Dengan CPU diperlambat 4 kali dan render WebGL lewat software, total blokir sekitar 480 ms, task terpanjang sekitar 245 ms. Di perangkat dengan GPU biasanya lebih ringan.
 
 ## Catatan
 
-- Logo perusahaan, kampus, dan lembaga sertifikasi adalah milik masing-masing pemiliknya, dipakai hanya untuk menunjukkan riwayat kerja, pendidikan, dan sertifikasi.
-- Logo dan aset merek Louvre berasal dari [louvre-logo](https://github.com/bahawww/louvre-logo); screenshot proyek dari [louvre-site](https://github.com/bahawww/louvre-site) dan [langit-jakarta-ispu](https://github.com/bahawww/langit-jakarta-ispu).
+- Logo perusahaan, kampus, dan lembaga sertifikasi milik masing-masing pemiliknya, dipakai hanya untuk menunjukkan riwayat.
+- Diorama 3D adalah ilustrasi, bukan model bangunan asli.
 - CV PDF memuat nomor HP dan bisa diunduh publik dari situs.
