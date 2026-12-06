@@ -10,31 +10,33 @@ Live: **https://baharzqi.vercel.app**
 
 | Bagian | Isi |
 |---|---|
-| Hero | Nama, tagline, foto, tombol CV Review dan Personal Blog |
-| About | Ringkasan perjalanan singkat |
-| Work Experience | Weave dan Telkom Indonesia; klik baris untuk membuka detail tugas |
-| Education | Politeknik Negeri Semarang, SMK Negeri 1 Bukateja |
-| Skills | Jaringan, perangkat, monitoring, dan sistem |
-| Projects | Louvre Workspace (louvre.my.id) |
+| Hero | Tagline besar, intro singkat, foto, tombol CV dan email, lalu *fiber breakout* sebagai indeks halaman |
+| Selected work | Studi kasus migrasi MPLS di Weave (dengan tabel spesifikasi) dan Louvre Workspace |
+| Experience | Riwayat kerja dan pendidikan, plus daftar perangkat yang dipakai |
 | Certifications | CCNA (Cisco NetAcad) dan BNSP |
-| Contact | Instagram dan email (klik email untuk menyalin) |
+| Writing | Daftar artikel terbaru, diambil otomatis dari daftar blog |
+| Contact | Email besar (klik untuk menyalin), LinkedIn, GitHub, Instagram |
 | Blog | 4 artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
 
 Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
 
+Versi desain sebelumnya (v1, gaya minimal dengan dock) disimpan di branch `v1-classic`.
+
+## Desain
+
+Warna tiap section mengikuti kode warna serat optik TIA-598: biru (Selected work), oranye (Experience), hijau (Certifications), cokelat (Writing), abu (Contact). Di hero, satu kabel pecah menjadi lima strand berwarna yang masing-masing berakhir di link section tersebut. Strand digambar sekali saat halaman dibuka, dan menyala (ada pulsa cahaya berjalan) saat link-nya disorot.
+
 ## Teknologi
 
 - **Satu file `index.html`**: HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa build step, tanpa dependensi.
-- Font **Inter** variable di-host sendiri (`assets/fonts`, 48 KB, satu file untuk semua ketebalan); kode memakai monospace sistem.
+- Font di-host sendiri (`assets/fonts`): **Source Serif 4** untuk judul dan **IBM Plex Sans** untuk teks, masing-masing satu file variable (sekitar 50 KB); kode memakai monospace sistem.
 - Di-deploy di **Vercel** sebagai situs statis. Setiap push ke `main` otomatis deploy ke production.
 
 ## Fitur interaktif
 
-- **Blur fade**: elemen muncul dengan blur 6px → jelas, berurutan 40ms, saat masuk layar.
-- **Motion blur** saat halaman pertama dibuka dan saat ganti tema (lingkaran menyebar dari tombol tema, memakai View Transitions API).
-- **Background jaringan** di canvas: node dan link bergerak pelan, menyala merah di dekat kursor. Diburamkan di area teks, dibatasi 26 node di HP, berhenti saat tab tidak aktif.
-- **Dock** di bawah: ikon merenggang halus di sekitar kursor, dengan tooltip.
-- **Tombol hover** gaya Magic UI, chevron di Work Experience, tilt 3D dan sorotan cahaya di kartu proyek.
+- **Fiber breakout** di hero: digambar ulang lewat JS sesuai lebar layar, jadi garisnya tidak gepeng. Di HP berubah menjadi daftar biasa.
+- **Motion blur** saat ganti tema dan saat pindah halaman (View Transitions API).
+- **Garis progres baca** di bawah top bar, dan garis batas top bar muncul saat halaman di-scroll.
 - **Blog** dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
 - **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
 
@@ -53,7 +55,7 @@ favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
 assets/
   foto-bahar-light.webp foto profil (dipakai di kedua tema)
-  fonts/                Inter variable (woff2) + lisensi OFL
+  fonts/                Source Serif 4 + IBM Plex Sans variable (woff2) + lisensi OFL
   logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
   projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
   blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
@@ -73,13 +75,12 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 
 | Mau mengubah | Cari di `index.html` |
 |---|---|
-| Tagline, About | `<header class="hero` dan `<!-- ABOUT -->` |
-| Pengalaman kerja | `<!-- WORK EXPERIENCE -->`, satu `row-item` per tempat kerja |
-| Skills | `<div class="skills">` |
-| Proyek | `<div class="project-grid">` |
+| Tagline, intro | `<section class="hero` |
+| Studi kasus | `<!-- SELECTED WORK -->`, satu `<article class="case">` per studi kasus |
+| Pengalaman, pendidikan, perangkat | `<!-- EXPERIENCE AND EDUCATION -->` |
 | Sertifikasi | `<!-- CERTIFICATIONS -->` |
 | Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
-| Link dock | `<nav class="dock"` |
+| Warna dan font | blok `:root` di awal `<style>` |
 
 **Setiap selesai mengubah `index.html`, jalankan `python3 scripts/build-pages.py`** supaya halaman di `blog/` dan `sitemap.xml` ikut diperbarui, lalu commit semuanya.
 
@@ -89,7 +90,7 @@ Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` d
 
 ## Performa
 
-Muatan halaman utama sekitar 175 KB tanpa kompresi (10 request, satu domain): HTML 98 KB (sekitar 25 KB setelah kompresi Vercel), font 48 KB, sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
+Muatan halaman utama: HTML sekitar 84 KB (sekitar 20 KB setelah kompresi Vercel), dua font sekitar 97 KB, sisanya gambar WebP. Tanpa canvas animasi. Lighthouse mobile lokal: Performance 100, Accessibility 100, SEO 100. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
 
 ## Catatan
 
