@@ -10,15 +10,12 @@ Live: **https://baharzqi.vercel.app**
 
 | Bagian | Isi |
 |---|---|
-| Atas | Foto kecil di tile (link ke home), tombol tema |
+| Atas | Foto kecil di tile (link ke home) |
+| Dock (bawah) | Jam WIB (titik dua berkedip), tab Work · Blog · About & Contact, tombol tema. Tab aktif melebar dengan label, pill bergeser 380 ms |
 | Surat pembuka | 3 paragraf pendek: sapaan, tagline, angka (17 site MPLS, 1,680 perangkat) |
 | Experience | Weave, Telkom Indonesia; klik baris untuk detail tugas |
-| Education | Polines, SMK N 1 Bukateja |
+| About & Contact (`/about`) | Paragraf singkat, Education, Toolkit, Certifications, More (kontak) |
 | Projects | Louvre, Langit Jakarta, Sport Louvre, tugas akhir |
-| Writing | 4 artikel blog |
-| Toolkit | Skill per bidang |
-| Certifications | CCNA, BNSP |
-| More | CV, GitHub, LinkedIn, Instagram, email (klik untuk menyalin) |
 
 Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
 
@@ -29,7 +26,8 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
 - Hampir semua teks satu ukuran: Inter 500, 15.5/26 (baris 15/24). Hierarki dari warna tinta (`#21201c` vs `#63635e`), bukan dari ukuran.
 - Satu kolom 540 px, rata kiri. Section dipisah garis tipis 0.8 px (8% tinta), jarak 48 px.
 - Satu baris per item: ikon 14 px, nama, keterangan, nilai di kanan. Hover = isi 3% hitam, radius 8.
-- Kertas hangat `#fdfdfc`; warna hanya di ikon kecil. Tanpa kartu, tanpa dock, tanpa animasi masuk.
+- Kertas hangat `#fdfdfc`; warna hanya di ikon kecil. Tanpa kartu.
+- Animasi hanya di dock: masuk dengan blur 6 px + naik 8 px (700 ms), pill dan label tab (380 ms, `cubic-bezier(.32,.72,0,1)`).
 - `taste/` tidak ikut di-deploy (`.vercelignore`).
 
 ## Teknologi
@@ -47,7 +45,7 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
 
 ```
 index.html              seluruh halaman: konten, gaya, dan skrip (sumber utama)
-blog/                   salinan index.html per halaman blog, DIBUAT oleh scripts/build-pages.py
+about/, blog/           salinan index.html per halaman, DIBUAT oleh scripts/build-pages.py
 scripts/build-pages.py  pembuat halaman blog statis dan sitemap.xml
 404.html                halaman tidak ditemukan
 robots.txt, sitemap.xml file SEO
@@ -81,7 +79,8 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 | Pendidikan | `<!-- EDUCATION -->` |
 | Skills | `<!-- TOOLKIT -->` |
 | Proyek | `<!-- PROJECTS -->` |
-| Daftar artikel di home | `<!-- WRITING -->` |
+| Halaman About | `<!-- ABOUT -->` (`#view-about`) |
+| Dock | `<nav class="dock"` |
 | Sertifikasi | `<!-- CERTIFICATIONS -->` |
 | Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
 | Bagian atas | `<header class="top">` |
