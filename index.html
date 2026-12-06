@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -11,6 +19,7 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://baharzqi.vercel.app/" />
+    <link rel="canonical" href="https://baharzqi.vercel.app/" />
     <meta property="og:title" content="Bahar Rizqi Patria" />
     <meta property="og:description" content="Network Engineer behind the links you never notice, because they never fail." />
     <meta name="twitter:card" content="summary" />
@@ -360,7 +369,8 @@
       .codebox-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--code-bar); }
       .codebox-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
       .codebox-bar i:nth-child(1) { background: #ff5f57; } .codebox-bar i:nth-child(2) { background: #febc2e; } .codebox-bar i:nth-child(3) { background: #28c840; }
-      .codebox-bar span { margin-left: 8px; font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+      .codebox-bar span { margin-left: 8px; font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--c-label); }
+      .article-body pre.code:focus-visible { outline: 2px solid var(--c-kw); outline-offset: -2px; }
       .article-body pre.code {
         margin: 0; padding: 12px 0; overflow-x: auto; background: transparent; border: 0; border-radius: 0;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -372,12 +382,12 @@
         text-align: right; color: var(--c-ln); user-select: none;
       }
       :root {
-        --code-bg: #f8f8f8; --code-bar: #efefef; --c-text: #000000; --c-ln: #a0a0a0;
+        --code-bg: #f8f8f8; --code-bar: #efefef; --c-text: #000000; --c-ln: #6e6e6e; --c-label: #4a4a4a;
         --c-kw: #0000ff; --c-ctl: #af00db; --c-fn: #795e26; --c-str: #a31515; --c-num: #098658;
         --c-com: #008000; --c-var: #001080; --c-type: #267f99; --c-prompt: #098658; --c-flag: #0000ff; --c-punc: #000000;
       }
       html[data-theme="dark"] {
-        --code-bg: #1e1e1e; --code-bar: #252526; --c-text: #d4d4d4; --c-ln: #6e7681;
+        --code-bg: #1e1e1e; --code-bar: #252526; --c-text: #d4d4d4; --c-ln: #858585; --c-label: #b8b8b8;
         --c-kw: #569cd6; --c-ctl: #c586c0; --c-fn: #dcdcaa; --c-str: #ce9178; --c-num: #b5cea8;
         --c-com: #6a9955; --c-var: #9cdcfe; --c-type: #4ec9b0; --c-prompt: #4ec9b0; --c-flag: #569cd6; --c-punc: #d4d4d4;
       }
@@ -505,11 +515,11 @@
 
       /* motion blur intro on first load */
       @keyframes intro-blur {
-        from { filter: blur(18px); opacity: 0; }
+        from { filter: blur(8px); opacity: 0; }
         60% { opacity: 1; }
         to { filter: blur(0); opacity: 1; }
       }
-      @keyframes intro-blur-flat { from { filter: blur(14px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
+      @keyframes intro-blur-flat { from { filter: blur(6px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
       .js .view.active { animation: intro-blur 0.9s cubic-bezier(.2,.7,.2,1) both; }
       .js .dock { animation: intro-blur-flat 0.9s 0.25s cubic-bezier(.2,.7,.2,1) both; }
       .js #net-bg { animation: intro-blur-flat 1.4s ease-out both; }
@@ -576,6 +586,7 @@
         .dock-btn[data-tip]::after { display: none; }
       }
     </style>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -597,7 +608,7 @@
               <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span><span class="pb-text">Personal Blog</span><span class="pb-hover" aria-hidden="true">Personal Blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
             </div>
           </div>
-          <img class="avatar" src="assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
+          <img class="avatar" src="/assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
         </header>
 
         <!-- ABOUT -->
@@ -614,7 +625,7 @@
           <div class="row-list">
             <div class="row-item">
               <button class="row-main" type="button" aria-expanded="false">
-                <img class="logo-img" src="assets/logo/weave.webp" width="48" height="48" alt="Logo Weave" loading="lazy" decoding="async" />
+                <img class="logo-img" src="/assets/logo/weave.webp" width="48" height="48" alt="Logo Weave" loading="lazy" decoding="async" />
                 <span class="row-info">
                   <span class="row-name"><span>PT. Integrasi Jaringan Ekosistem (Weave)</span>
                     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -630,7 +641,7 @@
             </div>
             <div class="row-item">
               <button class="row-main" type="button" aria-expanded="false">
-                <img class="logo-img" src="assets/logo/telkom.webp" width="48" height="48" alt="Logo Telkom Indonesia" loading="lazy" decoding="async" />
+                <img class="logo-img" src="/assets/logo/telkom.webp" width="48" height="48" alt="Logo Telkom Indonesia" loading="lazy" decoding="async" />
                 <span class="row-info">
                   <span class="row-name"><span>PT. Telkom Indonesia</span>
                     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -652,7 +663,7 @@
           <h2 class="sec" id="h-edu">Education</h2>
           <div class="row-list">
             <div class="row-main row-static">
-              <img class="logo-img" src="assets/logo/polines.webp" width="48" height="48" alt="Logo Politeknik Negeri Semarang" loading="lazy" decoding="async" />
+              <img class="logo-img" src="/assets/logo/polines.webp" width="48" height="48" alt="Logo Politeknik Negeri Semarang" loading="lazy" decoding="async" />
               <span class="row-info">
                 <span class="row-name"><span>Politeknik Negeri Semarang</span></span>
                 <span class="row-role">Bachelor of Applied Science (D4), Telecommunications Engineering · GPA 3.70 / 4.00</span>
@@ -660,7 +671,7 @@
               <span class="row-date">Aug 2023 – Present</span>
             </div>
             <div class="row-main row-static">
-              <img class="logo-img" src="assets/logo/smkn1-bukateja.webp" width="48" height="48" alt="Logo SMK Negeri 1 Bukateja" loading="lazy" decoding="async" />
+              <img class="logo-img" src="/assets/logo/smkn1-bukateja.webp" width="48" height="48" alt="Logo SMK Negeri 1 Bukateja" loading="lazy" decoding="async" />
               <span class="row-info">
                 <span class="row-name"><span>SMK Negeri 1 Bukateja</span></span>
                 <span class="row-role">Computer and Network Engineering</span>
@@ -687,7 +698,7 @@
           </div>
           <div class="project-grid">
             <article class="project-card project-wide">
-              <img class="project-shot" src="assets/projects/louvre-workspace-v5.webp" srcset="assets/projects/louvre-workspace-v5-800.webp 800w, assets/projects/louvre-workspace-v5.webp 1600w" sizes="(max-width: 700px) 100vw, 624px" decoding="async" width="1600" height="900" alt="Louvre: a personal workspace, one tool at a time. Pulse, Sport Louvre, Langit Jakarta, and Logo on louvre.my.id" loading="lazy" decoding="async" />
+              <img class="project-shot" src="/assets/projects/louvre-workspace-v5.webp" srcset="/assets/projects/louvre-workspace-v5-800.webp 800w, /assets/projects/louvre-workspace-v5.webp 1600w" sizes="(max-width: 700px) 100vw, 624px" decoding="async" width="1600" height="900" alt="Louvre: a personal workspace, one tool at a time. Pulse, Sport Louvre, Langit Jakarta, and Logo on louvre.my.id" loading="lazy" decoding="async" />
               <div class="project-body">
                 <h3>Louvre Workspace</h3>
                 <div class="project-date">Nov 2026 – Present</div>
@@ -708,14 +719,14 @@
           </div>
           <div class="timeline">
             <article class="award">
-              <img class="logo-img" src="assets/logo/ccna.webp" width="48" height="48" alt="Logo CCNA" />
+              <img class="logo-img" src="/assets/logo/ccna.webp" width="48" height="48" alt="Logo CCNA" />
               <div class="award-date">2024 – 2026</div>
               <h3>Cisco Certified Network Associate (CCNA)</h3>
               <div class="award-org">Cisco NetAcad</div>
               <ul class="cert-list"><li><b>Enterprise Networking, Security, and Automation</b> (2026)</li><li><b>Switching, Routing, and Wireless Essentials</b> (2025)</li><li><b>Introduction to Networks</b> (2024)</li></ul>
             </article>
             <article class="award">
-              <img class="logo-img" src="assets/logo/bnsp.webp" width="48" height="48" alt="Logo BNSP" />
+              <img class="logo-img" src="/assets/logo/bnsp.webp" width="48" height="48" alt="Logo BNSP" />
               <div class="award-date">2023 – 2025</div>
               <h3>BNSP Professional Certification</h3>
               <div class="award-org">Indonesian Professional Certification Authority (BNSP)</div>
@@ -777,7 +788,7 @@
           </header>
           <div class="article-body">
 <p><a href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer">Sport Louvre</a> is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903 market value records since 2004, all from Transfermarkt.</p>
-<figure class="fig themed"><img class="only-dark" src="assets/blog/sport-dark.webp" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><img class="only-light" src="assets/blog/sport-light.webp" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/sport-dark.webp" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/sport-light.webp" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
 
 <p>The task required two models: a Decision Tree to classify each player's price trend (rising, stable, declining, or dropping sharply), and Linear Regression to predict the next market value. I built both, but I also compared them against a simple question: what if I just assumed nothing changes?</p>
 <h2>The baseline is humbling</h2>
@@ -807,7 +818,7 @@ No model (price stays)     12.5%</pre>
           </header>
           <div class="article-body">
 <p>By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a private server dashboard. Each one lived on its own subdomain, but there was no front door. Louvre is that front door, at <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>.</p>
-<figure class="fig"><img src="assets/blog/louvre-og.webp" alt="Louvre logo on a dark background" loading="lazy" width="1200" height="520" /><figcaption>The Louvre mark: one symbol for every app under the same domain.</figcaption></figure>
+<figure class="fig"><img src="/assets/blog/louvre-og.webp" alt="Louvre logo on a dark background" loading="lazy" width="1200" height="520" /><figcaption>The Louvre mark: one symbol for every app under the same domain.</figcaption></figure>
 
 <h2>Keep the landing page boring</h2>
 <p>The landing page is built with Astro as a fully static site. There is one CSS file, no JavaScript framework shipped to the browser, and only a few small inline scripts for the theme switch, the language switch, and animations. It is available in English and Indonesian, in light and dark themes.</p>
@@ -856,7 +867,7 @@ No model (price stays)     12.5%</pre>
           </header>
           <div class="article-body">
 <p>Once Louvre had a few apps, it needed a face. My one rule for the logo was simple: someone should be able to draw it from memory after seeing it once.</p>
-<figure class="fig"><img src="assets/blog/louvre-og.webp" alt="Louvre lockup" loading="lazy" width="1200" height="520" /><figcaption>Nine triangles and a name in Hanken Grotesk 700.</figcaption></figure>
+<figure class="fig"><img src="/assets/blog/louvre-og.webp" alt="Louvre lockup" loading="lazy" width="1200" height="520" /><figcaption>Nine triangles and a name in Hanken Grotesk 700.</figcaption></figure>
 
 <h2>Nine triangles</h2>
 <p>The symbol is a glass pyramid made of nine triangles in three rows: one, three, and five, with thin gaps between them. It reads as a pyramid from far away and as a grid of small pieces up close, which fits a collection of separate apps that make up one whole.</p>
@@ -864,11 +875,11 @@ No model (price stays)     12.5%</pre>
 <h2>No accent color</h2>
 <p>The palette is ink <code>#0D0D0D</code>, white, and three grays. There is no accent color on purpose. Every app under Louvre has its own colors, and a neutral brand stays out of their way.</p>
 <h2>Generated, not hand-exported</h2>
-<figure class="fig themed"><img class="only-dark" src="assets/blog/logo-export-dark.webp" alt="Louvre brand guide export panel" loading="lazy" width="1200" height="750" /><img class="only-light" src="assets/blog/logo-export-light.webp" alt="Louvre brand guide export panel" loading="lazy" width="1200" height="750" /><figcaption>The export panel on the brand guide: pick a version, size, and background, then download.</figcaption></figure>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/logo-export-dark.webp" alt="Louvre brand guide export panel" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/logo-export-light.webp" alt="Louvre brand guide export panel" loading="lazy" width="1200" height="750" /><figcaption>The export panel on the brand guide: pick a version, size, and background, then download.</figcaption></figure>
 
 <p>Instead of exporting files by hand from a design tool, every asset is built by Python scripts: the lockup SVG straight from the font, then PNG, WebP, JPG, and PDF versions, mockups on shirts, mugs, and business cards, the Open Graph image, and the downloadable zip kits. Change the source once and everything regenerates the same way.</p>
 
-<figure class="fig"><div class="fig-grid"><img src="assets/blog/mock-tshirt.webp" alt="Louvre on a t-shirt" loading="lazy" width="1200" height="900" /><img src="assets/blog/mock-card.webp" alt="Louvre business cards" loading="lazy" width="1200" height="900" /><img src="assets/blog/mock-mug.webp" alt="Louvre on a mug" loading="lazy" width="1200" height="900" /><img src="assets/blog/mock-icon.webp" alt="Louvre app icon" loading="lazy" width="1200" height="900" /></div><figcaption>Mockups generated from the same lockup file: a t-shirt, business cards, a mug, and an app icon.</figcaption></figure>
+<figure class="fig"><div class="fig-grid"><img src="/assets/blog/mock-tshirt.webp" alt="Louvre on a t-shirt" loading="lazy" width="1200" height="900" /><img src="/assets/blog/mock-card.webp" alt="Louvre business cards" loading="lazy" width="1200" height="900" /><img src="/assets/blog/mock-mug.webp" alt="Louvre on a mug" loading="lazy" width="1200" height="900" /><img src="/assets/blog/mock-icon.webp" alt="Louvre app icon" loading="lazy" width="1200" height="900" /></div><figcaption>Mockups generated from the same lockup file: a t-shirt, business cards, a mug, and an app icon.</figcaption></figure>
 <pre class="code" data-lang="sh">$ python3 src/lockup.py    # lockup SVG from the font
 $ python3 src/formats.py   # PNG, WebP, JPG, PDF
 $ python3 src/mockups.py   # mockups with the latest lockup
@@ -887,12 +898,12 @@ $ python3 src/kits.py      # downloadable .zip kits</pre>
           <div class="article-body">
 <p>It started as a college assignment called "From Data to an AI Solution". The first models were built in Orange Data Mining, using air quality index (ISPU) data from five monitoring stations in Jakarta, January 2024 to November 2025, published by the Jakarta Environment Agency on Satu Data Jakarta.</p>
 <p>I wanted to see what it would take to turn that notebook-style work into something that runs on its own. The result is <a href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer">Langit Jakarta</a>.</p>
-<figure class="fig themed"><img class="only-dark" src="assets/blog/udara-dark.webp" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><img class="only-light" src="assets/blog/udara-light.webp" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><figcaption>The model results page, in both themes.</figcaption></figure>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/udara-dark.webp" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/udara-light.webp" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><figcaption>The model results page, in both themes.</figcaption></figure>
 
 <h2>Three simple models, kept honest</h2>
 <p>The app classifies each day's air quality category from six pollutants using three plain scikit-learn models with no tuning: Decision Tree, Random Forest, and kNN. On the 626-row test set from the original assignment, the Decision Tree got 615 days right (98.24%), Random Forest 611 (97.60%), and kNN 575 (91.85%).</p>
 <p>While cleaning the data, I found 21 rows from one station in December 2024 whose labels did not match the official thresholds. Instead of deleting them, they are flagged as inconsistent so anyone can see them.</p>
-<figure class="fig"><div class="fig-grid"><img src="assets/blog/udara-ringkasan.webp" alt="Langit Jakarta summary page" loading="lazy" width="1200" height="900" /><img src="assets/blog/udara-simulator.webp" alt="Langit Jakarta simulator" loading="lazy" width="1200" height="900" /></div><figcaption>Left: the daily summary for all five stations. Right: the simulator, where you move pollutant sliders and watch the prediction change.</figcaption></figure>
+<figure class="fig"><div class="fig-grid"><img src="/assets/blog/udara-ringkasan.webp" alt="Langit Jakarta summary page" loading="lazy" width="1200" height="900" /><img src="/assets/blog/udara-simulator.webp" alt="Langit Jakarta simulator" loading="lazy" width="1200" height="900" /></div><figcaption>Left: the daily summary for all five stations. Right: the simulator, where you move pollutant sliders and watch the prediction change.</figcaption></figure>
 
 <h2>A service, not a script</h2>
 <figure class="fig"><svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Langit Jakarta architecture: Caddy routes to the API and web app; the API uses PostgreSQL and Redis; Celery worker and beat retrain models; a backup container dumps the database">
@@ -967,15 +978,12 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         root.classList.add("js");
         setTimeout(function () { root.classList.add("intro-done"); }, 1700);
 
-        /* ----- theme: follow system first, toggle overrides for this session ----- */
-        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          root.setAttribute("data-theme", "dark");
-        } else {
-          root.setAttribute("data-theme", "light");
-        }
+        /* ----- theme: saved choice wins, otherwise follow the system (set in <head>) ----- */
+        function saveTheme(t) { try { localStorage.setItem("theme", t); } catch (e) {} }
         var themeBtn = document.getElementById("theme-toggle");
         themeBtn.addEventListener("click", function () {
           var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          saveTheme(next);
           var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           if (reduce || !document.startViewTransition) { root.setAttribute("data-theme", next); return; }
           root.classList.add("vt-theme");
@@ -1000,12 +1008,14 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           return found;
         }
         function go(name, slug, fromHistory) {
-          var hash = name === "home" ? "" : name === "article" ? "#blog/" + slug : "#" + name;
-          if (!fromHistory && location.hash !== hash) history.pushState({ view: name, slug: slug || null }, "", hash || location.pathname);
+          var path = name === "home" ? "/" : name === "article" ? "/blog/" + slug : "/" + name;
+          if (!fromHistory && (location.pathname.replace(/\/$/, "") || "/") !== path) history.pushState({ view: name, slug: slug || null }, "", path);
           if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
           else document.title = "Bahar Rizqi Patria";
           var order = { home: 0, blog: 1, article: 2 };
           var cur = Object.keys(views).filter(function (k) { return document.getElementById(views[k]).classList.contains("active"); })[0] || "home";
+          if (cur === "blog" && name !== "blog") blogScroll = window.scrollY;
+          var targetY = (name === "blog" && cur === "article") ? blogScroll : 0;
           function apply() {
             Object.keys(views).forEach(function (k) {
               document.getElementById(views[k]).classList.toggle("active", k === name);
@@ -1013,7 +1023,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             document.querySelectorAll(".dock-btn[data-goto]").forEach(function (b) {
               b.classList.toggle("active", b.getAttribute("data-goto") === name || (name === "article" && b.getAttribute("data-goto") === "blog"));
             });
-            window.scrollTo(0, 0);
+            window.scrollTo(0, targetY);
             revealScan();
           }
           var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1027,7 +1037,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
               { duration: 240, easing: "ease-in", pseudoElement: "::view-transition-old(root)" });
           });
         }
-        var booted = false;
+        var booted = false, blogScroll = 0;
         document.querySelectorAll("[data-goto]").forEach(function (el) {
           el.addEventListener("click", function () {
             var target = el.getAttribute("data-goto");
@@ -1042,11 +1052,14 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         function route() {
           if (!(history.state && history.state.view === "article")) cameFromBlog = false;
           var h = location.hash.replace(/^#/, "");
-          if (h.indexOf("blog/") === 0 && showPost(h.slice(5))) go("article", h.slice(5), true);
-          else if (h === "blog") go("blog", null, true);
+          if (h === "blog" || h.indexOf("blog/") === 0) { history.replaceState(null, "", "/" + h); h = ""; }
+          var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").replace(/^\//, "");
+          if (path.indexOf("blog/") === 0 && showPost(path.slice(5))) go("article", path.slice(5), true);
+          else if (path === "blog") go("blog", null, true);
           else go("home", null, true);
         }
         window.addEventListener("popstate", route);
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
         /* ----- placeholder links: inert until real URLs are filled in ----- */
         document.querySelectorAll("[data-placeholder]").forEach(function (el) {
@@ -1113,6 +1126,8 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             var label = lang === "sh" ? "bash" : lang === "ts" ? "apps.ts" : "output";
             box.innerHTML = '<div class="codebox-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + label + "</span></div>";
             pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+            pre.setAttribute("tabindex", "0");
+            pre.setAttribute("aria-label", (lang === "sh" ? "Terminal commands" : lang === "ts" ? "Code: apps.ts" : "Output") + ", scrollable");
           });
         })();
 
