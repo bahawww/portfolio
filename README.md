@@ -48,7 +48,7 @@ vercel.json             header cache (font 1 tahun, aset 7 hari) dan header keam
 favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
 assets/
-  foto-bahar-*.webp     foto profil, versi tema terang dan gelap
+  foto-bahar-light.webp foto profil (dipakai di kedua tema)
   fonts/                Inter variable (woff2) + lisensi OFL
   logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
   projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
