@@ -11,7 +11,7 @@ Live: **https://baharzqi.vercel.app**
 | Bagian | Isi |
 |---|---|
 | Atas | Foto kecil di tile (link ke home) |
-| Dock (bawah) | Jam WIB (titik dua berkedip), tab Work · Blog · About & Contact, tombol tema. Tab aktif melebar dengan label, pill bergeser 380 ms |
+| Dock (bawah) | Jam WIB (titik dua berkedip), tab Work · Writing · About & Contact, tombol tema. Tab aktif melebar dengan label, pill bergeser 380 ms |
 | Surat pembuka | 3 paragraf pendek: sapaan, tagline, angka (17 site MPLS, 1,680 perangkat) |
 | Experience | Weave, Telkom Indonesia; klik baris untuk detail tugas |
 | About & Contact (`/about`) | Paragraf singkat, Education, Toolkit, Certifications, Links (CV, GitHub, LinkedIn, Instagram, email yang bisa disalin) |
@@ -31,7 +31,7 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
   - Nama "Bahar": huruf di dekat kursor naik maks 8 px (falloff Gauss, sigma 0.65 huruf) dan berwarna gradien fiber. Di HP: gelombang sekali saat disentuh.
   - Link Weave dan Polines: garis bawah titik-titik berubah jadi garis putus yang mengalir seperti paket data.
   - "17 station sites": peta Jawa kecil (SVG) dengan 8 kota, jalur backbone tergambar, titik muncul satu per satu. HP: tap untuk buka.
-  - Jam di dock: tooltip zona waktu dan selisih jam dengan pengunjung. Shortcut keyboard: W, B, A pindah tab; T ganti tema.
+  - Jam di dock: tooltip zona waktu dan selisih jam dengan pengunjung. Shortcut keyboard: 1, 2, 3 pindah tab; T ganti tema.
 - Hover halus (hanya di perangkat dengan mouse, kelas `html.hv`): satu latar abu tipis per daftar meluncur ke baris yang di-hover (340 ms); di dock ada pill hover tipis yang meluncur antar tab dan ikon naik 1 px. Di layar sentuh: latar muncul saat baris ditekan.
 - Masuk halaman dan pindah halaman: halaman lama memudar naik 6 px (160 ms), lalu blok halaman baru naik 10 px dari blur 4 px satu per satu (620 ms, jeda 55 ms). Keyframe mulai dari opacity .01 agar LCP tidak tertunda.
 - Blur progresif di bawah layar: 6 lapisan `backdrop-filter` (0.5 → 16 px) dengan mask bertingkat, ditambah gradasi tipis ke warna latar.
@@ -45,7 +45,7 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
 
 ## Fitur interaktif
 
-- **Blog** dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
+- **Writing** (dulu "Blog"; URL tetap `/blog` agar link lama tidak putus) dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
 - **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
 - Pilihan tema disimpan di browser pengunjung (`localStorage`) dan dipasang sebelum halaman tampil, jadi tidak berkedip.
 

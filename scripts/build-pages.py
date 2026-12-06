@@ -53,7 +53,7 @@ for m in re.finditer(r'<article class="post" data-slug="([^"]+)"[^>]*>(.*?)</art
     first_p = re.search(r'<div class="article-body">\s*<p>(.*?)</p>', body, re.S)
     posts.append((slug, title, date_iso, clip(text(first_p.group(1))) if first_p else title))
 
-write("blog/index.html", with_meta(src, "Blog | Bahar Rizqi Patria",
+write("blog/index.html", with_meta(src, "Writing | Bahar Rizqi Patria",
       "Notes on the things Bahar Rizqi Patria builds, from networks to the apps that run on them.", f"{SITE}/blog"))
 write("about/index.html", with_meta(src, "About & Contact | Bahar Rizqi Patria",
       "Education, toolkit, certifications and contact details of Bahar Rizqi Patria, network engineer.", f"{SITE}/about"))

@@ -679,7 +679,7 @@
           Home
         </button>
         <header class="blog-head" style="margin-top:14px">
-          <h1>baharzqi blog</h1>
+          <h1>Writing</h1>
         </header>
         <div class="post-list">
           <button class="post-item" type="button" data-post="honest-football-models">
@@ -707,7 +707,7 @@
       <div class="wrap">
         <button class="back-btn" type="button" data-goto="blog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          Back to blog
+          Back to writing
         </button>
         <article class="post" data-slug="honest-football-models" hidden>
           <header class="article-head">
@@ -881,15 +881,15 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
       <span class="dock-sheen" aria-hidden="true"></span>
       <span class="dock-hover" id="dock-hover" aria-hidden="true"></span>
       <span class="dock-pill" id="dock-pill" aria-hidden="true"></span>
-      <span class="clock" id="clock" tabindex="0" aria-describedby="clock-tip"><span id="clock-h">00</span><span class="colon">:</span><span id="clock-m">00</span><span class="clock-tip" id="clock-tip" role="tooltip"><span class="ct-1">Semarang · WIB, UTC+7</span><span class="ct-2" id="clock-diff"></span><span class="ct-3"><kbd>W</kbd><kbd>B</kbd><kbd>A</kbd> tabs · <kbd>T</kbd> theme</span></span></span>
+      <span class="clock" id="clock" tabindex="0" aria-describedby="clock-tip"><span id="clock-h">00</span><span class="colon">:</span><span id="clock-m">00</span><span class="clock-tip" id="clock-tip" role="tooltip"><span class="ct-1">Semarang · WIB, UTC+7</span><span class="ct-2" id="clock-diff"></span><span class="ct-3"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> tabs · <kbd>T</kbd> theme</span></span></span>
       <span class="dots" aria-hidden="true"></span>
       <button class="tab" type="button" data-goto="home" aria-label="Work">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.5 4A1.5 1.5 0 0 1 3 2.5h3.1c.4 0 .78.16 1.06.44l.9.9c.1.1.22.16.36.16H13A1.5 1.5 0 0 1 14.5 5.5v7A1.5 1.5 0 0 1 13 14H3a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
         <span class="lbl"><span>Work</span></span>
       </button>
-      <button class="tab" type="button" data-goto="blog" aria-label="Blog">
+      <button class="tab" type="button" data-goto="blog" aria-label="Writing">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.5 1.5h6.38c.4 0 .78.16 1.06.44l2.12 2.12c.28.28.44.66.44 1.06v8.38a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zM5 7.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm0 3a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5z"/></svg>
-        <span class="lbl"><span>Blog</span></span>
+        <span class="lbl"><span>Writing</span></span>
       </button>
       <button class="tab" type="button" data-goto="about" aria-label="About &amp; Contact">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle fill="currentColor" cx="8" cy="5" r="2.75"/><path fill="currentColor" d="M2.75 13.5c.5-2.6 2.7-4.25 5.25-4.25s4.75 1.65 5.25 4.25a.75.75 0 0 1-.74.9H3.49a.75.75 0 0 1-.74-.9z"/></svg>
@@ -1010,11 +1010,11 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           document.addEventListener("keydown", function (e) { if (e.key === "Escape") s.classList.remove("open"); });
         })();
 
-        /* ----- keyboard: W, B, A switch tabs; T switches the theme ----- */
+        /* ----- keyboard: 1, 2, 3 switch tabs; T switches the theme ----- */
         document.addEventListener("keydown", function (e) {
           if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
           var tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
-          var k = e.key.toLowerCase(), map = { w: "home", b: "blog", a: "about" };
+          var k = e.key.toLowerCase(), map = { "1": "home", "2": "blog", "3": "about" };
           if (map[k]) { go(map[k]); } else if (k === "t") { document.getElementById("theme-toggle").click(); }
         });
 
@@ -1124,7 +1124,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           var path = name === "home" ? "/" : name === "article" ? "/blog/" + slug : "/" + name;
           if (!fromHistory && (location.pathname.replace(/\/$/, "") || "/") !== path) history.pushState({ view: name, slug: slug || null }, "", path);
           if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
-          else if (name === "blog") document.title = "Blog | Bahar Rizqi Patria";
+          else if (name === "blog") document.title = "Writing | Bahar Rizqi Patria";
           else if (name === "about") document.title = "About & Contact | Bahar Rizqi Patria";
           else document.title = "Bahar Rizqi Patria";
           var cur = current();
