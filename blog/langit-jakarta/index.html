@@ -109,7 +109,7 @@
       /* the photo grows from 42 px to 160 px on hover, focus or tap; the layout does not move */
       .tile { position: relative; overflow: visible; background: none; box-shadow: none; z-index: 20; }
       .tile img {
-        position: absolute; top: 0; left: 0; width: 42px; height: 42px; border-radius: 10px;
+        position: absolute; top: 0; left: 0; width: 42px; height: 42px; max-width: none; border-radius: 10px;
         background: var(--tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04);
         transition: width .45s cubic-bezier(.32,.72,0,1), height .45s cubic-bezier(.32,.72,0,1),
           border-radius .45s cubic-bezier(.32,.72,0,1), box-shadow .45s cubic-bezier(.32,.72,0,1);
