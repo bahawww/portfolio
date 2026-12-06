@@ -33,6 +33,8 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
   - "17 station sites": peta Jawa kecil (SVG) dengan 8 kota, jalur backbone tergambar, titik muncul satu per satu. HP: tap untuk buka.
   - Jam di dock: tooltip zona waktu dan selisih jam dengan pengunjung. Shortcut keyboard: W, B, A pindah tab; T ganti tema.
 - Hover halus (hanya di perangkat dengan mouse, kelas `html.hv`): satu latar abu tipis per daftar meluncur ke baris yang di-hover (340 ms); di dock ada pill hover tipis yang meluncur antar tab dan ikon naik 1 px. Di layar sentuh: latar muncul saat baris ditekan.
+- Masuk halaman dan pindah halaman: halaman lama memudar naik 6 px (160 ms), lalu blok halaman baru naik 10 px dari blur 4 px satu per satu (620 ms, jeda 55 ms). Keyframe mulai dari opacity .01 agar LCP tidak tertunda.
+- Blur progresif di bawah layar: 6 lapisan `backdrop-filter` (0.5 → 16 px) dengan mask bertingkat, ditambah gradasi tipis ke warna latar.
 - Animasi di dock: masuk dengan blur 6 px + naik 8 px (700 ms), pill dan label tab (380 ms, `cubic-bezier(.32,.72,0,1)`).
 - `taste/` tidak ikut di-deploy (`.vercelignore`).
 

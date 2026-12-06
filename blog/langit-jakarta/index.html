@@ -334,8 +334,28 @@
       }
 
       /* soft fade at the bottom edge of the window */
-      .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 96px; pointer-events: none; z-index: 30;
-        background: linear-gradient(to bottom, transparent, var(--bg)); }
+      /* progressive blur: six stacked layers, each blurring a band a little more than the one above it */
+      .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; z-index: 30; }
+      .edge i { position: absolute; inset: 0;
+        -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b));
+        -webkit-mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e));
+        mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e)); }
+      .edge i:nth-child(1) { --b: .5px; --a: 0%;    --c: 16.6%; --d: 33.3%; --e: 50%; }
+      .edge i:nth-child(2) { --b: 1px;  --a: 16.6%; --c: 33.3%; --d: 50%;   --e: 66.6%; }
+      .edge i:nth-child(3) { --b: 2px;  --a: 33.3%; --c: 50%;   --d: 66.6%; --e: 83.3%; }
+      .edge i:nth-child(4) { --b: 4px;  --a: 50%;   --c: 66.6%; --d: 83.3%; --e: 100%; }
+      .edge i:nth-child(5) { --b: 8px;  --a: 66.6%; --c: 83.3%; --d: 100%;  --e: 101%; }
+      .edge i:nth-child(6) { --b: 16px; --a: 83.3%; --c: 100%;  --d: 100%;  --e: 101%; }
+      .edge::after { content: ""; position: absolute; inset: 0;
+        background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 35%, transparent) 55%, color-mix(in srgb, var(--bg) 85%, transparent) 100%); }
+
+      /* ---------- entering a page: blocks rise into place, one after another ---------- */
+      .ent { animation: ent .62s cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(var(--k, 0) * 55ms); }
+      /* starts at .01, not 0: Chrome does not count invisible text for LCP */
+      @keyframes ent { from { opacity: .01; transform: translateY(10px); filter: blur(4px); } }
+      .view.leave { opacity: 0; transform: translateY(-6px); filter: blur(2px);
+        transition: opacity .16s ease-in, transform .16s ease-in, filter .16s ease-in; }
+      @media (prefers-reduced-motion: reduce) { .ent { animation: none; } .view.leave { transition: none; } }
 
       .toast {
         position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 70;
@@ -833,7 +853,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
       </div>
     </main>
 
-    <div class="edge" aria-hidden="true"></div>
+    <div class="edge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <!-- ================= DOCK ================= -->
     <nav class="dock" id="dock" aria-label="Main navigation">
       <span class="dock-sheen" aria-hidden="true"></span>
@@ -1052,12 +1072,41 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           var cur = current();
           if (cur === "blog" && name !== "blog") blogScroll = window.scrollY;
           var targetY = (name === "blog" && cur === "article") ? blogScroll : 0;
-          Object.keys(views).forEach(function (k) {
-            document.getElementById(views[k]).classList.toggle("active", k === name);
-          });
-          root.setAttribute("data-view", name);
           setTab(name === "article" ? "blog" : name);
-          window.scrollTo(0, targetY);
+          function apply() {
+            Object.keys(views).forEach(function (k) {
+              var v = document.getElementById(views[k]);
+              v.classList.remove("leave");
+              v.classList.toggle("active", k === name);
+            });
+            root.setAttribute("data-view", name);
+            window.scrollTo({ top: targetY, behavior: "instant" });
+            enter(name, !booted);
+            booted = true;
+          }
+          clearTimeout(leaveT);
+          if (!booted || reduceMotion() || (cur === name && name !== "article")) { apply(); return; }
+          document.getElementById(views[cur]).classList.add("leave");
+          leaveT = setTimeout(apply, 160);
+        }
+        var booted = false, leaveT = 0;
+        var ENTER = {
+          home: "#view-home .letter > p, #view-home .sec, #view-home hr",
+          about: "#view-about .letter > p, #view-about .sec, #view-about hr",
+          blog: "#view-blog .back-btn, #view-blog .blog-head, #view-blog .post-item",
+          article: "#view-article .back-btn, #view-article .post:not([hidden]) .article-head, #view-article .post:not([hidden]) .article-body > *"
+        };
+        function enter(name, first) {
+          if (reduceMotion()) return;
+          var els = Array.prototype.slice.call(document.querySelectorAll(ENTER[name] || ""));
+          if (first && name !== "blog" && name !== "article") els.unshift(document.querySelector(".top"));
+          els.forEach(function (el, i) {
+            if (!el) return;
+            el.classList.remove("ent"); void el.offsetWidth;
+            el.style.setProperty("--k", Math.min(i, 9));
+            el.classList.add("ent");
+            el.addEventListener("animationend", function done(ev) { if (ev.target !== el) return; el.classList.remove("ent"); el.removeEventListener("animationend", done); });
+          });
         }
         document.querySelectorAll("[data-goto]").forEach(function (el) {
           el.addEventListener("click", function (e) {
@@ -1083,7 +1132,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           else {
             go("home", null, true);
             var t = h && document.getElementById(h);
-            if (t) t.scrollIntoView();
+            if (t) t.scrollIntoView({ behavior: "instant" });
           }
         }
         window.addEventListener("popstate", route);
