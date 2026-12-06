@@ -1,110 +1,111 @@
-# portfolio
+# baharzqi.vercel.app
 
-Web portfolio pribadi **Bahar Rizqi Patria**, Network Engineer dan mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang.
+Ini situs pribadi saya, Bahar Rizqi Patria. Saya mahasiswa D4 Teknik Telekomunikasi di Politeknik Negeri Semarang dan sebelumnya bekerja di sisi jaringan: migrasi MPLS di 17 site dan monitoring 1.680 perangkat di Weave. Situs ini tempat saya merangkum pekerjaan itu, proyek yang saya bangun, dan catatan yang saya tulis.
 
 Live: **https://baharzqi.vercel.app**
 
-![Louvre Workspace](assets/projects/louvre-workspace-v5.webp)
+## Isinya
 
-## Isi
+Ada tiga halaman, dipindah lewat dock di bawah layar.
 
-| Bagian | Isi |
+| Halaman | URL | Isi |
+|---|---|---|
+| Work | `/` | Surat pembuka singkat, Experience (klik baris untuk detail tugas), Projects |
+| Writing | `/blog` | Empat artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
+| About & Contact | `/about` | Education, Toolkit, Certifications, dan Links (CV, GitHub, LinkedIn, Instagram, email) |
+
+Konten ditulis dalam bahasa Inggris. Tema terang dan gelap mengikuti sistem, dan pilihan pengunjung disimpan di browser.
+
+## Kenapa tampilannya begini
+
+Situs ini sudah lewat enam versi, dan setiap versi masih ada di branch sendiri:
+
+| Branch | Arah |
 |---|---|
-| Atas | Foto kecil di tile (link ke home) |
-| Dock (bawah) | Jam WIB (titik dua berkedip), tab Work · Writing · About & Contact, tombol tema. Tab aktif melebar dengan label, pill bergeser 380 ms |
-| Surat pembuka | 3 paragraf pendek: sapaan, tagline, angka (17 site MPLS, 1,680 perangkat) |
-| Experience | Weave, Telkom Indonesia; klik baris untuk detail tugas |
-| About & Contact (`/about`) | Paragraf singkat, Education, Toolkit, Certifications, Links (CV, GitHub, LinkedIn, Instagram, email yang bisa disalin) |
-| Projects | Louvre, Langit Jakarta, Sport Louvre, tugas akhir |
+| `v1-classic`, `v1-classic-2026-12-07` | Satu kolom dengan dock, foto bulat, dan animasi blur |
+| `v2-editorial` | Gaya majalah |
+| `v3-personal` | Pembuka berbentuk chat |
+| `v4-scroll-story` | Next.js + Three.js, cerita 3D saat scroll |
+| `v5-network-log` | Riwayat ditulis sebagai `traceroute` |
+| `v6-quiet` → `main` | Satu kolom tenang, satu ukuran teks, baris satu garis (versi sekarang) |
 
-Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
+Versi sekarang saya bangun dari studi gaya yang tersimpan di `taste/piyushraj/` (nilai warna, tipografi, dan aturan desain ada di header file itu). Aturan utamanya:
 
-## Desain (v6, "quiet")
+- Hampir semua teks memakai Inter 500 di 15.5/26. Hierarki dibuat dengan warna tinta (`#21201c` dan `#63635e`), bukan dengan ukuran.
+- Satu kolom 540 px. Setiap section dibuka garis 0.8 px.
+- Satu item = satu baris: ikon 14 px, nama, keterangan, nilai di kanan.
+- Latar kertas hangat `#fdfdfc`. Warna hanya muncul di ikon kecil.
 
-Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di header file itu).
+Interaksinya sengaja kecil dan berhubungan dengan jaringan:
 
-- Hampir semua teks satu ukuran: Inter 500, 15.5/26 (baris 15/24). Hierarki dari warna tinta (`#21201c` vs `#63635e`), bukan dari ukuran.
-- Satu kolom 540 px, rata kiri. Section dipisah garis tipis 0.8 px (8% tinta), jarak 48 px.
-- Satu baris per item: ikon 14 px, nama, keterangan, nilai di kanan. Hover = isi 3% hitam, radius 8.
-- Kertas hangat `#fdfdfc`; warna hanya di ikon kecil. Tanpa kartu.
-- Interaksi hover (versi kita dari pola di piyushraj.site):
-  - Nama "Bahar": huruf di dekat kursor naik maks 8 px (falloff Gauss, sigma 0.65 huruf) dan berwarna gradien fiber. Di HP: gelombang sekali saat disentuh.
-  - Link Weave dan Polines: garis bawah titik-titik berubah jadi garis putus yang mengalir seperti paket data.
-  - "17 station sites": peta Jawa kecil (SVG) dengan 8 kota, jalur backbone tergambar, titik muncul satu per satu. HP: tap untuk buka.
-  - Jam di dock: tooltip zona waktu dan selisih jam dengan pengunjung. Shortcut keyboard: 1, 2, 3 pindah tab; T ganti tema.
-- Hover halus (hanya di perangkat dengan mouse, kelas `html.hv`): satu latar abu tipis per daftar meluncur ke baris yang di-hover (340 ms); di dock ada pill hover tipis yang meluncur antar tab dan ikon naik 1 px. Di layar sentuh: latar muncul saat baris ditekan.
-- Masuk halaman dan pindah halaman: halaman lama memudar naik 6 px (160 ms), lalu blok halaman baru naik 10 px dari blur 4 px satu per satu (620 ms, jeda 55 ms). Keyframe mulai dari opacity .01 agar LCP tidak tertunda.
-- Blur progresif di bawah layar: 6 lapisan `backdrop-filter` (0.5 → 16 px) dengan mask bertingkat, ditambah gradasi tipis ke warna latar.
-- Animasi di dock: masuk dengan blur 6 px + naik 8 px (700 ms), pill dan label tab (380 ms, `cubic-bezier(.32,.72,0,1)`).
-- `taste/` tidak ikut di-deploy (`.vercelignore`).
+- Nama "Bahar": huruf di dekat kursor naik dan berubah warna.
+- Link Weave dan Polines: garis bawah titik-titik mengalir seperti paket data saat di-hover.
+- "17 station sites": peta Jawa kecil dengan jalur backbone ke 8 kota.
+- Final project: terminal mini yang menjalankan `ping` ke tugas akhir saya.
+- Jam di dock menunjukkan waktu Semarang dan selisihnya dengan pengunjung. Shortcut: `1` `2` `3` untuk pindah halaman, `T` untuk tema.
+- Latar hover meluncur antar baris, ada blur progresif di bawah layar, dan blok halaman muncul satu per satu saat halaman dibuka.
+
+Semua animasi mati kalau pengunjung memakai pengaturan *reduce motion*.
 
 ## Teknologi
 
-- **Satu file `index.html`**: HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa build step, tanpa dependensi.
-- Di-deploy di **Vercel** sebagai situs statis. Setiap push ke `main` otomatis deploy ke production.
+Satu file `index.html` berisi HTML, CSS, dan JavaScript biasa. Tidak ada framework, build step, atau dependensi npm. Situs di-deploy sebagai situs statis di Vercel, dan setiap push ke `main` langsung masuk production.
 
-## Fitur interaktif
+Font di-host sendiri: Inter (variable, 48 KB) dan IBM Plex Mono untuk jam dan blok kode.
 
-- **Writing** (dulu "Blog"; URL tetap `/blog` agar link lama tidak putus) dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
-- **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
-- Pilihan tema disimpan di browser pengunjung (`localStorage`) dan dipasang sebelum halaman tampil, jadi tidak berkedip.
+Lighthouse mobile terakhir (diukur lokal): Performance 99 sampai 100, Accessibility 100, SEO 100, CLS 0.
 
 ## Struktur
 
 ```
-index.html              seluruh halaman: konten, gaya, dan skrip (sumber utama)
-about/, blog/           salinan index.html per halaman, DIBUAT oleh scripts/build-pages.py
-scripts/build-pages.py  pembuat halaman blog statis dan sitemap.xml
+index.html              seluruh situs: konten, gaya, dan skrip (sumber utama)
+about/, blog/           salinan index.html per halaman, dibuat oleh scripts/build-pages.py
+scripts/build-pages.py  membuat halaman statis per URL dan sitemap.xml
+taste/piyushraj/        studi gaya yang jadi dasar desain (tidak ikut deploy)
 404.html                halaman tidak ditemukan
-robots.txt, sitemap.xml file SEO
-vercel.json             header cache (font 1 tahun, aset 7 hari) dan header keamanan dasar
-favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
-cv/                     CV PDF untuk tombol CV Review
+vercel.json             header cache dan header keamanan dasar
+cv/                     CV dalam PDF
 assets/
-  foto-bahar-light.webp foto profil (dipakai di kedua tema)
-  fonts/                Inter variable + IBM Plex Mono 400/500 (blok kode) + lisensi OFL
+  fonts/                Inter, IBM Plex Mono, dan lisensi OFL
   logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
-  projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
-  blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
+  projects/             gambar proyek (1600 px dan 800 px)
+  blog/                 gambar artikel (1200 px dan versi 600 px untuk HP)
 ```
 
-## Menjalankan lokal
-
-Tidak perlu install apa pun. Buka langsung atau pakai server statis:
+## Menjalankan di lokal
 
 ```sh
-python3 -m http.server 8080    # lalu buka http://localhost:8080
+python3 -m http.server 8080
 ```
 
-Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut termuat.
+Lalu buka http://localhost:8080. Pakai server, bukan `file://`, supaya font, favicon, dan link `/cv/...` ikut termuat.
 
 ## Mengubah konten
 
-| Mau mengubah | Cari di `index.html` |
+| Yang diubah | Cari di `index.html` |
 |---|---|
-| Tagline, About | `<!-- HERO -->` dan `<!-- ABOUT -->` |
-| Pengalaman kerja | `<!-- EXPERIENCE -->`, satu `<div class="hop">` per tempat kerja |
-| Pendidikan | `<!-- EDUCATION -->` |
-| Skills | `<!-- TOOLKIT -->` |
+| Surat pembuka | `<!-- HERO -->` |
+| Pengalaman kerja | `<!-- EXPERIENCE -->`, satu `<div class="hop">` per tempat |
 | Proyek | `<!-- PROJECTS -->` |
-| Halaman About | `<!-- ABOUT -->` (`#view-about`) |
+| Pendidikan, toolkit, sertifikasi | `<!-- EDUCATION -->`, `<!-- TOOLKIT -->`, `<!-- CERTIFICATIONS -->` |
+| Links dan email | `<!-- LINKS -->` |
+| Daftar dan isi artikel | `#view-blog` dan `<article class="post" data-slug="...">` |
 | Dock | `<nav class="dock"` |
-| Sertifikasi | `<!-- CERTIFICATIONS -->` |
-| Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
-| Bagian atas | `<header class="top">` |
 
-**Setiap selesai mengubah `index.html`, jalankan `python3 scripts/build-pages.py`** supaya halaman di `blog/` dan `sitemap.xml` ikut diperbarui, lalu commit semuanya.
+Setelah mengubah `index.html`, jalankan:
 
-Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` di daftar blog, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode pakai `<pre class="code" data-lang="sh|ts|text">`, warnanya diberi otomatis.
+```sh
+python3 scripts/build-pages.py
+```
 
-**Ganti gambar = ganti nama file**, misalnya `louvre-workspace-v5.webp` → `-v5.webp`. Aset di-cache 7 hari, jadi menimpa file lama dengan nama yang sama bisa membuat pengunjung masih melihat versi lama.
+Script ini memperbarui halaman di `about/` dan `blog/` serta `sitemap.xml`. Commit semua hasilnya.
 
-## Performa
+Untuk artikel baru: tambah satu `post-item` dengan `data-post="<slug>"` di daftar Writing, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode ditulis dengan `<pre class="code" data-lang="sh|ts|text">`, dan warnanya diberi otomatis.
 
-Muatan halaman utama, tanpa kompresi: HTML 77 KB, font Inter 48 KB (+ Plex Mono 15 KB di artikel), sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"` dengan versi 600 px (`-600.webp`) lewat `srcset` untuk HP; gambar pertama tiap artikel dimuat langsung (`fetchpriority="high"`) di halaman artikelnya. Lighthouse mobile (lokal): Performance 99–100, Accessibility 100, SEO 100, CLS 0.
+Kalau mengganti gambar, pakai nama file baru. Aset di-cache 7 hari, jadi file dengan nama lama bisa tetap tampil versi lama di browser pengunjung.
 
 ## Catatan
 
-- Logo perusahaan, kampus, dan lembaga sertifikasi adalah milik masing-masing pemiliknya, dipakai hanya untuk menunjukkan riwayat kerja, pendidikan, dan sertifikasi.
-- Logo dan aset merek Louvre berasal dari [louvre-logo](https://github.com/bahawww/louvre-logo); screenshot proyek dari [louvre-site](https://github.com/bahawww/louvre-site) dan [langit-jakarta-ispu](https://github.com/bahawww/langit-jakarta-ispu).
-- CV PDF memuat nomor HP dan bisa diunduh publik dari situs.
+- Logo perusahaan, kampus, dan lembaga sertifikasi milik pemiliknya masing-masing. Logo hanya dipakai untuk menunjukkan riwayat kerja, pendidikan, dan sertifikasi.
+- Logo Louvre berasal dari [louvre-logo](https://github.com/bahawww/louvre-logo). Screenshot proyek berasal dari [louvre-site](https://github.com/bahawww/louvre-site) dan [langit-jakarta-ispu](https://github.com/bahawww/langit-jakarta-ispu).
+- CV PDF memuat nomor HP dan bisa diunduh siapa saja dari situs.
