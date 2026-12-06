@@ -10,7 +10,7 @@ Live: **https://baharzqi.vercel.app**
 
 | Bagian | Isi |
 |---|---|
-| Hero | Status `link up`, tagline sebagai judul, foto kecil, link CV, blog, GitHub, LinkedIn |
+| Hero | Tagline sebagai judul, foto kecil, link CV, blog, GitHub, LinkedIn |
 | Angka | 17 site MPLS, 1,680 perangkat, 36 link fiber, IPK 3.70 |
 | 01 / about | Ringkasan perjalanan singkat |
 | 02 / route | Pendidikan dan kerja sebagai `traceroute`, urut dari hop 1 (SMK) ke hop 4 (Weave); klik hop untuk detail |
@@ -26,7 +26,7 @@ Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengatu
 
 - Font **IBM Plex Sans** (variable) untuk teks dan **IBM Plex Mono** untuk data (tanggal, angka, label). Di-host sendiri di `assets/fonts`.
 - Layout dua kolom: label section `01 / about` di kiri (sticky), konten di kanan. Di HP jadi satu kolom.
-- Satu warna aksen saja: hijau `link up` (`--accent`), hanya untuk titik status, fokus keyboard, dan diagram blog.
+- Satu warna aksen saja (`--accent`, hijau), hanya untuk fokus keyboard dan diagram blog.
 - Tanpa dock, tanpa blur fade, tanpa progress bar, tanpa tilt kartu, tanpa emoji. Navigasi berupa teks di bar atas.
 - Animasi hanya: buka/tutup hop, ganti tema (crossfade View Transitions API). Semua mati kalau *reduce motion* aktif.
 
