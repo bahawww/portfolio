@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "honest-football-models",
+    "title": "What a football dataset taught me about honest models",
+    "date": "2026-11-13",
+    "description": "Sport Louvre is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903…"
+  },
+  {
+    "slug": "one-server-one-domain",
+    "title": "One server, one domain: building Louvre",
+    "date": "2026-11-12",
+    "description": "By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a…"
+  },
+  {
+    "slug": "logo-from-memory",
+    "title": "Designing a logo you can draw from memory",
+    "date": "2026-11-11",
+    "description": "Once Louvre had a few apps, it needed a face. My one rule for the logo was simple: someone should be able to draw it from memory after seeing it once."
+  },
+  {
+    "slug": "langit-jakarta",
+    "title": "Langit Jakarta: from class assignment to a self-retraining service",
+    "date": "2026-10-30",
+    "description": "It started as a college assignment called \"From Data to an AI Solution\". The first models were built in Orange Data Mining, using air quality index…"
+  }
+]
