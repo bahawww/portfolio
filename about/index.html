@@ -102,14 +102,15 @@
       .col { width: 100%; max-width: 580px; margin: 0 auto; padding: 0 20px; }
       .top { display: flex; justify-content: space-between; align-items: center; padding: 72px 0 40px; }
       .tile {
-        display: block; width: 42px; height: 42px; border-radius: 10px; overflow: hidden;
+        --t: 56px; --tr: 13px;
+        display: block; width: var(--t); height: var(--t); border-radius: var(--tr); overflow: hidden;
         background: var(--tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04);
       }
       .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      /* the photo grows from 42 px to 160 px on hover, focus or tap; the layout does not move */
+      /* the photo grows from 56 px (52 px on phones) to 160 px on hover, focus or tap; the layout does not move */
       .tile { position: relative; overflow: visible; background: none; box-shadow: none; z-index: 20; }
       .tile img {
-        position: absolute; top: 0; left: 0; width: 42px; height: 42px; max-width: none; border-radius: 10px;
+        position: absolute; top: 0; left: 0; width: var(--t); height: var(--t); max-width: none; border-radius: var(--tr);
         background: var(--tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04);
         transition: width .45s cubic-bezier(.32,.72,0,1), height .45s cubic-bezier(.32,.72,0,1),
           border-radius .45s cubic-bezier(.32,.72,0,1), box-shadow .45s cubic-bezier(.32,.72,0,1);
@@ -119,7 +120,7 @@
         box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 12px 32px -8px rgb(0 0 0 / .25);
       }
       .tile:focus-visible { outline: none; }
-      @media (hover: none) { .tile:hover img { width: 42px; height: 42px; border-radius: 10px; } .tile.big img { width: 160px; height: 160px; border-radius: 24px; } }
+      @media (hover: none) { .tile:hover img { width: var(--t); height: var(--t); border-radius: var(--tr); } .tile.big img { width: 160px; height: 160px; border-radius: 24px; } }
       .icon-moon { display: none; }
       html[data-theme="dark"] .icon-sun { display: none; }
       html[data-theme="dark"] .icon-moon { display: block; }
@@ -251,6 +252,7 @@
       @media (max-width: 520px) {
         body { font-size: 15px; line-height: 25px; }
         .top { padding: 40px 0 32px; }
+        .tile { --t: 52px; --tr: 12px; }
         .r { flex-wrap: wrap; row-gap: 0; padding-top: 2px; padding-bottom: 2px; }
         .r .d { order: 3; width: 100%; white-space: normal; padding-left: 30px; font-size: 14px; line-height: 21px; }
         .r .n.grow { flex: 1 1 0; white-space: normal; }
