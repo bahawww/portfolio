@@ -27,7 +27,12 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
 - Satu kolom 540 px, rata kiri. Section dipisah garis tipis 0.8 px (8% tinta), jarak 48 px.
 - Satu baris per item: ikon 14 px, nama, keterangan, nilai di kanan. Hover = isi 3% hitam, radius 8.
 - Kertas hangat `#fdfdfc`; warna hanya di ikon kecil. Tanpa kartu.
-- Animasi hanya di dock: masuk dengan blur 6 px + naik 8 px (700 ms), pill dan label tab (380 ms, `cubic-bezier(.32,.72,0,1)`).
+- Interaksi hover (versi kita dari pola di piyushraj.site):
+  - Nama "Bahar": huruf di dekat kursor naik maks 8 px (falloff Gauss, sigma 0.65 huruf) dan berwarna gradien fiber. Di HP: gelombang sekali saat disentuh.
+  - Link Weave dan Polines: garis bawah titik-titik berubah jadi garis putus yang mengalir seperti paket data.
+  - "17 station sites": peta Jawa kecil (SVG) dengan 8 kota, jalur backbone tergambar, titik muncul satu per satu. HP: tap untuk buka.
+  - Jam di dock: tooltip zona waktu dan selisih jam dengan pengunjung. Shortcut keyboard: W, B, A pindah tab; T ganti tema.
+- Animasi di dock: masuk dengan blur 6 px + naik 8 px (700 ms), pill dan label tab (380 ms, `cubic-bezier(.32,.72,0,1)`).
 - `taste/` tidak ikut di-deploy (`.vercelignore`).
 
 ## Teknologi
