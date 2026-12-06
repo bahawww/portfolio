@@ -57,8 +57,21 @@ write("blog/index.html", with_meta(src, "Blog | Bahar Rizqi Patria",
       "Notes on the things Bahar Rizqi Patria builds, from networks to the apps that run on them.", f"{SITE}/blog"))
 write("about/index.html", with_meta(src, "About & Contact | Bahar Rizqi Patria",
       "Education, toolkit, certifications and contact details of Bahar Rizqi Patria, network engineer.", f"{SITE}/about"))
+def eager_first_figure(page: str, slug: str) -> str:
+    """On an article page, the article's first figure is the LCP image: load it eagerly."""
+    m = re.search(r'<article class="post" data-slug="%s".*?</article>' % re.escape(slug), page, re.S)
+    if not m:
+        return page
+    art = m.group(0)
+    f = re.search(r'<figure class="fig.*?</figure>', art, re.S)
+    if not f:
+        return page
+    fig = f.group(0).replace(' loading="lazy"', ' fetchpriority="high"')
+    return page[: m.start()] + art.replace(f.group(0), fig, 1) + page[m.end():]
+
+
 for slug, title, _, desc in posts:
-    write(f"blog/{slug}/index.html", with_meta(src, f"{title} | Bahar Rizqi Patria", desc, f"{SITE}/blog/{slug}"))
+    write(f"blog/{slug}/index.html", eager_first_figure(with_meta(src, f"{title} | Bahar Rizqi Patria", desc, f"{SITE}/blog/{slug}"), slug))
 
 today = date.today().isoformat()
 urls = [(f"{SITE}/", today), (f"{SITE}/about", today), (f"{SITE}/blog", today)] + [(f"{SITE}/blog/{s}", d) for s, _, d, _ in posts]

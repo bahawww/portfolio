@@ -32,6 +32,7 @@ Diambil dari canvas taste di `taste/piyushraj/` (nilai di `:root`, aturan di hea
   - Link Weave dan Polines: garis bawah titik-titik berubah jadi garis putus yang mengalir seperti paket data.
   - "17 station sites": peta Jawa kecil (SVG) dengan 8 kota, jalur backbone tergambar, titik muncul satu per satu. HP: tap untuk buka.
   - Jam di dock: tooltip zona waktu dan selisih jam dengan pengunjung. Shortcut keyboard: W, B, A pindah tab; T ganti tema.
+- Hover halus (hanya di perangkat dengan mouse, kelas `html.hv`): satu latar abu tipis per daftar meluncur ke baris yang di-hover (340 ms); di dock ada pill hover tipis yang meluncur antar tab dan ikon naik 1 px. Di layar sentuh: latar muncul saat baris ditekan.
 - Animasi di dock: masuk dengan blur 6 px + naik 8 px (700 ms), pill dan label tab (380 ms, `cubic-bezier(.32,.72,0,1)`).
 - `taste/` tidak ikut di-deploy (`.vercelignore`).
 
@@ -98,7 +99,7 @@ Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` d
 
 ## Performa
 
-Muatan halaman utama, tanpa kompresi: HTML 77 KB, font Inter 48 KB (+ Plex Mono 15 KB di artikel), sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
+Muatan halaman utama, tanpa kompresi: HTML 77 KB, font Inter 48 KB (+ Plex Mono 15 KB di artikel), sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"` dengan versi 600 px (`-600.webp`) lewat `srcset` untuk HP; gambar pertama tiap artikel dimuat langsung (`fetchpriority="high"`) di halaman artikelnya. Lighthouse mobile (lokal): Performance 99–100, Accessibility 100, SEO 100, CLS 0.
 
 ## Catatan
 
