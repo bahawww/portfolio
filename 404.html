@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Bahar Rizqi Patria</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("/assets/fonts/inter-latin-var.woff2") format("woff2");
+      }
+      :root { --bg: #ffffff; --fg: #0a0a0a; --muted: #6b6b6b; --line: #e5e5e5; }
+      html[data-theme="dark"] { --bg: #0a0a0a; --fg: #fafafa; --muted: #a3a3a3; --line: #262626; }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; }
+      body {
+        display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--fg);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 420px; text-align: center; animation: in .5s cubic-bezier(.2,.7,.2,1) both; }
+      .code { font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); letter-spacing: .02em; }
+      h1 { font-size: 72px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 14px; }
+      p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+      a {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; min-height: 44px; padding: 10px 20px;
+        border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px;
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      a:hover { border-color: var(--muted); transform: translateY(-1px); }
+      a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+      a svg { width: 16px; height: 16px; }
+      @keyframes in { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } to { opacity: 1; filter: none; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { main { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code">HTTP 404 · no route to host</div>
+      <h1>404</h1>
+      <p>This page doesn't exist, or the link has moved. Every other link on the site still works.</p>
+      <a href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Back home
+      </a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>Langit Jakarta: from class assignment to a self-retraining service | Bahar Rizqi Patria</title>
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baharzqi.vercel.app/blog/langit-jakarta" />
+    <link rel="canonical" href="https://baharzqi.vercel.app/blog/langit-jakarta" />
+    <meta property="og:title" content="Langit Jakarta: from class assignment to a self-retraining service | Bahar Rizqi Patria" />
+    <meta property="og:description" content="It started as a college assignment called &quot;From Data to an AI Solution&quot;. The first models were built in Orange Data Mining, using air quality index…" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <meta name="description" content="It started as a college assignment called &quot;From Data to an AI Solution&quot;. The first models were built in Orange Data Mining, using air quality index…" />
+    <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("/assets/fonts/inter-latin-var.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto");
+        ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 107.06%;
+      }
+      :root {
+        --bg: #ffffff;
+        --fg: #0a0a0a;
+        --muted: #737373;
+        --faint: #a3a3a3;
+        --line: #e5e5e5;
+        --line-dashed: #d4d4d4;
+        --badge-bg: #171717;
+        --badge-fg: #fafafa;
+        --chip-bg: #f5f5f5;
+        --chip-fg: #404040;
+        --slot-bg: #f5f5f5;
+        --slot-line: #d4d4d4;
+        --dock-bg: rgba(255, 255, 255, 0.92);
+        --dock-line: #e5e5e5;
+        --link: #2563eb;
+        --accent: #ef4444;
+        --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+      }
+      html[data-theme="dark"] {
+        --bg: #0a0a0a;
+        --fg: #fafafa;
+        --muted: #a3a3a3;
+        --faint: #737373;
+        --line: #262626;
+        --line-dashed: #333333;
+        --badge-bg: #fafafa;
+        --badge-fg: #171717;
+        --chip-bg: #262626;
+        --chip-fg: #d4d4d4;
+        --slot-bg: #171717;
+        --slot-line: #333333;
+        --dock-bg: rgba(23, 23, 23, 0.92);
+        --dock-line: #333333;
+        --link: #60a5fa;
+        --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      a { color: inherit; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+
+      /* ---------- scroll progress ---------- */
+      #progress {
+        position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+        background: var(--accent); z-index: 60;
+      }
+
+      /* ---------- layout ---------- */
+      .wrap {
+        max-width: 672px;
+        margin: 0 auto;
+        padding: 88px 24px 180px;
+      }
+      section { margin-top: 56px; }
+      .reveal { opacity: 1; }
+      /* blur fade in (like Magic UI BlurFade) */
+      .js .bf {
+        opacity: 0; filter: blur(6px); transform: translateY(var(--bf-y, 6px));
+        transition: opacity 0.4s ease-out, filter 0.4s ease-out, transform 0.4s ease-out;
+        will-change: opacity, filter, transform;
+      }
+      .js .bf.in { opacity: 1; filter: blur(0); transform: translateY(calc(var(--bf-y, 6px) * -1)); }
+      .hero h1.bf, .hero .tagline.bf { --bf-y: 8px; }
+      .js .bf.bf-done { transition: transform .2s ease, box-shadow .25s ease, background .18s ease, color .18s ease, border-color .2s ease; will-change: auto; }
+
+      h2.sec {
+        font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
+        margin: 0 0 14px;
+      }
+      .ph { color: var(--faint); } /* placeholder text */
+
+      /* ---------- hero ---------- */
+      .hero { display: flex; gap: 24px; align-items: flex-start; }
+      .hero-text { flex: 1; min-width: 0; }
+      .hero h1 {
+        font-size: 56px; line-height: 1.05; font-weight: 700;
+        letter-spacing: -0.05em; margin: 0 0 12px;
+      }
+      .hero .tagline { font-size: 20px; line-height: 1.45; margin: 0; color: var(--fg); }
+      .avatar-slot {
+        flex: none; width: 112px; height: 112px; border-radius: 50%;
+        border: 2px dashed var(--slot-line); background: var(--slot-bg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; color: var(--faint);
+      }
+      .avatar-slot svg { width: 30px; height: 30px; }
+      .avatar-slot span { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .pill-btn {
+        position: relative; overflow: hidden; isolation: isolate;
+        display: inline-flex; align-items: center;
+        min-height: 44px; padding: 10px 22px 10px 36px;
+        border: 1px solid var(--line); border-radius: 999px;
+        font-weight: 600; font-size: 15px; text-decoration: none;
+        background: var(--bg);
+      }
+      .pill-btn .dot {
+        position: absolute; left: 20px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+        border-radius: 50%; background: var(--fg); z-index: -1;
+        transition: transform 0.4s cubic-bezier(.2,.7,.2,1);
+      }
+      .pill-btn .pb-text { display: inline-block; transition: transform 0.3s ease, opacity 0.3s ease; }
+      .pill-btn .pb-hover {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+        color: var(--bg); opacity: 0; transform: translateX(48px);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .pill-btn .pb-hover svg { width: 16px; height: 16px; }
+      .pill-btn:hover .dot, .pill-btn:focus-visible .dot { transform: scale(80); }
+      .pill-btn:hover .pb-text, .pill-btn:focus-visible .pb-text { transform: translateX(48px); opacity: 0; }
+      .pill-btn:hover .pb-hover, .pill-btn:focus-visible .pb-hover { transform: none; opacity: 1; }
+
+      /* ---------- about ---------- */
+      .about p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+      /* ---------- list rows (work / education) ---------- */
+      .row-list { display: flex; flex-direction: column; }
+      .row-item { border-radius: 10px; }
+      .row-main {
+        display: flex; align-items: center; gap: 14px; width: 100%;
+        padding: 10px 8px; text-align: left; border-radius: 10px;
+        text-decoration: none;
+      }
+      button.row-main { cursor: pointer; }
+      .logo-slot {
+        flex: none; width: 48px; height: 48px; border-radius: 50%;
+        border: 1px dashed var(--slot-line); background: var(--slot-bg);
+        display: flex; align-items: center; justify-content: center; color: var(--faint);
+      }
+      .logo-slot svg { width: 20px; height: 20px; }
+      .row-info { flex: 1; min-width: 0; }
+      .row-name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; line-height: 1.35; }
+      .row-name svg { width: 15px; height: 15px; color: var(--muted); flex: none; transition: transform 0.25s ease; }
+      .row-role { font-size: 13px; color: var(--muted); line-height: 1.4; }
+      .row-date { flex: none; font-size: 14px; color: var(--muted); white-space: nowrap; }
+      .row-detail {
+        max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+      }
+      .row-detail-inner { padding: 2px 8px 14px 70px; }
+      .row-detail p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+      .row-detail { opacity: 0; transition: max-height 0.35s ease, opacity 0.3s ease; }
+      .row-item.open .row-detail { max-height: 720px; opacity: 1; }
+      .row-name .chev { opacity: 0; transform: translateX(-4px); transition: opacity 0.2s ease, transform 0.25s ease; }
+      .row-main:hover .chev, .row-main:focus-visible .chev { opacity: 1; transform: translateX(0); }
+      .row-item.open .row-name .chev { opacity: 1; transform: rotate(90deg); }
+
+
+      .avatar {
+        flex: none; width: 112px; height: 112px; border-radius: 50%;
+        object-fit: cover; object-position: center; border: 1px solid var(--line);
+        background: var(--slot-bg);
+      }
+      .detail-list { margin: 0 0 10px; padding-left: 18px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+      .detail-list li { margin: 0 0 6px; }
+      .cert-list { margin: 8px 0 0; padding-left: 18px; font-size: 15px; color: var(--muted); line-height: 1.6; }
+      .cert-list li { margin: 0 0 4px; }
+      .cert-list b { color: var(--fg); font-weight: 600; }
+      .row-static { cursor: default; }
+
+      .logo-img {
+        flex: none; width: 48px; height: 48px; border-radius: 50%;
+        object-fit: cover; background: #fff; border: 1px solid var(--line);
+      }
+
+      /* ---------- skills ---------- */
+      .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+      .skill {
+        background: var(--badge-bg); color: var(--badge-fg);
+        font-size: 13px; font-weight: 600; line-height: 1;
+        padding: 7px 11px; border-radius: 7px;
+      }
+
+      /* ---------- centered section headers (projects / awards / contact) ---------- */
+      .center-head { text-align: center; margin-bottom: 40px; }
+      .center-head .tag {
+        display: inline-block; background: var(--badge-bg); color: var(--badge-fg);
+        font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 8px;
+      }
+      .center-head h2 {
+        font-size: 48px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.1;
+        margin: 14px 0 12px;
+      }
+      .center-head p { margin: 0 auto; max-width: 540px; font-size: 19px; color: var(--muted); line-height: 1.55; }
+
+      /* ---------- projects ---------- */
+      .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .project-card {
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        background: var(--bg); display: flex; flex-direction: column;
+        transition: box-shadow 0.25s ease;
+      }
+      .project-card:hover { box-shadow: var(--card-hover-shadow); }
+      .project-img {
+        aspect-ratio: 16 / 9; background: var(--slot-bg);
+        border-bottom: 1px solid var(--line);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 6px; color: var(--faint);
+      }
+      .project-img svg { width: 34px; height: 34px; }
+      .project-img span { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+      .project-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+      .project-body h3 { margin: 0; font-size: 16px; font-weight: 700; }
+      .project-date { font-size: 13px; color: var(--fg); }
+      .project-desc { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
+      .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+      .chip {
+        background: var(--chip-bg); color: var(--chip-fg);
+        font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; line-height: 1.3;
+      }
+      .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .mini-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--badge-bg); color: var(--badge-fg);
+        font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 7px;
+        min-height: 32px; text-decoration: none;
+      }
+      .mini-btn svg { width: 14px; height: 14px; }
+
+      .project-wide { grid-column: 1 / -1; }
+      .project-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--slot-bg); }
+
+      /* ---------- awards timeline ---------- */
+      .timeline { position: relative; margin-left: 24px; }
+      .timeline::before {
+        content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+        width: 1px; background: var(--line);
+      }
+      .award { position: relative; padding: 22px 0 22px 44px; border-bottom: 1px dashed var(--line-dashed); }
+      .award:last-child { border-bottom: 0; }
+      .award .logo-img { position: absolute; left: -24px; top: 18px; z-index: 1; }
+      .award .logo-slot { position: absolute; left: -24px; top: 18px; background: var(--bg); z-index: 1; }
+      .award-date { font-size: 13px; color: var(--muted); }
+      .award h3 { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.35; }
+      .award-org { font-size: 15px; color: var(--muted); }
+      .award p { margin: 6px 0 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
+      .award .card-actions { margin-top: 12px; }
+
+      /* ---------- contact ---------- */
+      .contact { margin-top: 110px; }
+      .contact p a { color: var(--link); text-decoration: none; font-weight: 500; }
+      .contact p a:hover { text-decoration: underline; }
+
+      /* ---------- blog (minimal, like the reference) ---------- */
+      .blog-head h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin: 0; }
+      .post-list { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+      .post-item { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; padding: 2px 0; cursor: pointer; }
+      .post-title { font-size: 15px; font-weight: 400; color: var(--fg); letter-spacing: -0.01em; transition: color .2s ease; }
+      .post-item:hover .post-title { color: var(--muted); }
+      .post-date { font-size: 12px; color: var(--muted); }
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+        font-size: 13px; font-weight: 500; color: var(--muted); padding: 6px 0;
+      }
+      .back-btn:hover { color: var(--fg); }
+      .back-btn svg { width: 15px; height: 15px; }
+      .article-head { margin-top: 14px; }
+      .article-head h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 4px; }
+      .article-body { margin-top: 28px; }
+      .article-body p { font-size: 14px; color: var(--muted); line-height: 1.75; margin: 0 0 18px; }
+      .article-body h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 36px 0 12px; color: var(--fg); }
+      .article-body a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+      .article-body a:hover { text-decoration-color: var(--fg); }
+      .article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 0.86em; background: var(--chip-bg); color: var(--fg); padding: 2px 6px; border-radius: 5px; }
+      .article-body ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+      .article-body li { margin-bottom: 6px; }
+      .article-body b { color: var(--fg); font-weight: 600; }
+
+
+      /* ---------- blog figures, diagrams, link cards ---------- */
+      .article-body .fig { margin: 6px 0 26px; }
+      .article-body .fig img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--slot-bg); cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+      .article-body .fig img:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.18); }
+      .article-body .fig figcaption { margin-top: 9px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
+      .fig.themed .only-light { display: none; }
+      html[data-theme="light"] .fig.themed .only-dark { display: none; }
+      html[data-theme="light"] .fig.themed .only-light { display: block; }
+      .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .fig-grid img { aspect-ratio: 4 / 3; object-fit: cover; }
+      .diagram { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--slot-bg); padding: 8px; }
+      .diagram .d-box { fill: var(--bg); stroke: var(--faint); stroke-width: 1; }
+      .diagram .d-accent { stroke: #ef4444; stroke-width: 1.4; }
+      .diagram .d-small { stroke-dasharray: 3 3; }
+      .diagram .d-zone { fill: none; stroke: var(--line-dashed); stroke-width: 1.2; stroke-dasharray: 6 5; }
+      .diagram .d-zone-label { font: 500 11px Inter, sans-serif; fill: var(--muted); }
+      .diagram .d-t { font: 600 13px Inter, sans-serif; fill: var(--fg); text-anchor: middle; }
+      .diagram .d-s { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--muted); text-anchor: middle; }
+      .diagram .d-line { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+      .diagram .d-dash { stroke-dasharray: 5 4; animation: dash-flow 1.2s linear infinite; }
+      .diagram .d-arrowhead { fill: var(--muted); }
+      @keyframes dash-flow { to { stroke-dashoffset: -18; } }
+      .link-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
+      .link-card {
+        display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+        text-decoration: none !important; color: var(--fg) !important; background: var(--bg);
+        transition: border-color .2s ease, transform .2s ease, background .2s ease;
+      }
+      .link-card:hover { border-color: var(--faint); transform: translateY(-2px); background: var(--slot-bg); }
+      .lc-icon { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--chip-bg); color: var(--fg); }
+      .lc-icon svg { width: 17px; height: 17px; }
+      .lc-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+      .lc-title { font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lc-host { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lc-arrow { flex: none; width: 15px; height: 15px; color: var(--muted); transition: transform .2s ease, color .2s ease; }
+      .link-card:hover .lc-arrow { transform: translate(2px, -2px); color: var(--fg); }
+      .lightbox {
+        position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 4vw;
+        background: rgba(0,0,0,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        opacity: 0; pointer-events: none; transition: opacity .25s ease; cursor: zoom-out;
+      }
+      .lightbox.open { opacity: 1; pointer-events: auto; }
+      .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.45); transform: scale(.96); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+      .lightbox.open img { transform: none; }
+      @media (max-width: 560px) { .link-cards, .fig-grid { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { .diagram .d-dash { animation: none; } }
+
+      /* code blocks with VS Code (Dark+ / Light+) colors */
+      .codebox { margin: 0 0 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--code-bg); }
+      .codebox-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--code-bar); }
+      .codebox-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .codebox-bar i:nth-child(1) { background: #ff5f57; } .codebox-bar i:nth-child(2) { background: #febc2e; } .codebox-bar i:nth-child(3) { background: #28c840; }
+      .codebox-bar span { margin-left: 8px; font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--c-label); }
+      .article-body pre.code:focus-visible { outline: 2px solid var(--c-kw); outline-offset: -2px; }
+      .article-body pre.code {
+        margin: 0; padding: 12px 0; overflow-x: auto; background: transparent; border: 0; border-radius: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 13.5px; line-height: 1.75; color: var(--c-text); counter-reset: ln;
+      }
+      pre.code .line { display: block; padding: 0 18px 0 0; min-height: 1.75em; white-space: pre; }
+      pre.code .line::before {
+        counter-increment: ln; content: counter(ln); display: inline-block; width: 44px; padding-right: 20px;
+        text-align: right; color: var(--c-ln); user-select: none;
+      }
+      :root {
+        --code-bg: #f8f8f8; --code-bar: #efefef; --c-text: #000000; --c-ln: #6e6e6e; --c-label: #4a4a4a;
+        --c-kw: #0000ff; --c-ctl: #af00db; --c-fn: #795e26; --c-str: #a31515; --c-num: #098658;
+        --c-com: #008000; --c-var: #001080; --c-type: #267f99; --c-prompt: #098658; --c-flag: #0000ff; --c-punc: #000000;
+      }
+      html[data-theme="dark"] {
+        --code-bg: #1e1e1e; --code-bar: #252526; --c-text: #d4d4d4; --c-ln: #858585; --c-label: #b8b8b8;
+        --c-kw: #569cd6; --c-ctl: #c586c0; --c-fn: #dcdcaa; --c-str: #ce9178; --c-num: #b5cea8;
+        --c-com: #6a9955; --c-var: #9cdcfe; --c-type: #4ec9b0; --c-prompt: #4ec9b0; --c-flag: #569cd6; --c-punc: #d4d4d4;
+      }
+      .tk-kw { color: var(--c-kw); } .tk-ctl { color: var(--c-ctl); } .tk-fn { color: var(--c-fn); }
+      .tk-str { color: var(--c-str); } .tk-num { color: var(--c-num); } .tk-com { color: var(--c-com); font-style: italic; }
+      .tk-var { color: var(--c-var); } .tk-type { color: var(--c-type); } .tk-prompt { color: var(--c-prompt); user-select: none; }
+      .tk-flag { color: var(--c-flag); }
+
+      .view { display: none; }
+      .view.active { display: block; }
+
+      /* ---------- floating dock ---------- */
+      .dock {
+        position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+        z-index: 50; display: flex; align-items: flex-end; gap: 2px;
+        background: var(--dock-bg); border: 1px solid var(--dock-line);
+        border-radius: 999px; padding: 5px 7px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        max-width: calc(100vw - 24px);
+      }
+      .dock { view-transition-name: dock; }
+      .vt-theme .dock { view-transition-name: none; }
+      ::view-transition-group(dock) { animation: none; }
+      ::view-transition-old(dock) { display: none; }
+      ::view-transition-new(dock) { animation: none; }
+      .dock-btn {
+        width: 36px; height: 36px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--fg); text-decoration: none; flex: none;
+        transition: transform 0.15s ease, background 0.2s ease;
+        transform-origin: bottom center;
+      }
+      .dock-btn svg { width: 17px; height: 17px; pointer-events: none; }
+      .dock-btn:hover { background: var(--slot-bg); }
+      .dock-btn { position: relative; }
+      .dock-btn[data-tip]::after {
+        content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%;
+        transform: translate(-50%, 4px); padding: 4px 9px; border-radius: 6px;
+        background: var(--badge-bg); color: var(--badge-fg); font-size: 12px; font-weight: 500;
+        white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .dock-btn[data-tip]:hover::after, .dock-btn[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+      .dock-btn.active { background: var(--slot-bg); }
+      .dock-sep { width: 1px; align-self: stretch; margin: 5px 3px; background: var(--line); flex: none; }
+      .icon-moon { display: none; }
+      html[data-theme="dark"] .icon-sun { display: none; }
+      html[data-theme="dark"] .icon-moon { display: block; }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 560px) {
+        .wrap { padding: 56px 20px 170px; }
+        .hero h1 { font-size: 40px; }
+        .hero .tagline { font-size: 17px; }
+        .avatar-slot, .avatar { width: 84px; height: 84px; }
+        .center-head h2 { font-size: 36px; }
+        .center-head p { font-size: 16px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .row-date { font-size: 12px; }
+        .row-detail-inner { padding-left: 8px; }
+        .blog-head h1 { font-size: 36px; }
+        .article-head h1 { font-size: 30px; }
+        .dock-btn { width: 42px; height: 42px; }
+        .dock-btn svg { width: 19px; height: 19px; }
+        .dock { padding: 6px 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .js .bf, .js .bf.in { opacity: 1; filter: none; transform: none; transition: none; }
+        * { transition-duration: 0.01ms !important; }
+      }
+
+      /* ---------- interactive extras ---------- */
+      #net-bg {
+        position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+        opacity: 0.6; filter: blur(1px);
+        -webkit-mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,.25) calc(50% - 360px), rgba(0,0,0,.25) calc(50% + 360px), #000 100%);
+        mask-image: linear-gradient(to right, #000 0, rgba(0,0,0,.25) calc(50% - 360px), rgba(0,0,0,.25) calc(50% + 360px), #000 100%);
+      }
+      .view { position: relative; z-index: 1; }
+      .wave { display: inline-block; transform-origin: 70% 70%; cursor: grab; }
+      .wave.go, .hero h1:hover .wave { animation: wave 1.6s ease-in-out; }
+      @keyframes wave {
+        0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(14deg); }
+        20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); }
+      }
+      .avatar { transition: transform 0.4s cubic-bezier(.2,.7,.2,1), box-shadow 0.4s ease; }
+      .avatar:hover { transform: rotate(-4deg) scale(1.06); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+      .stat {
+        border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        transition: border-color .2s ease, transform .2s ease;
+      }
+      .stat:hover { border-color: var(--faint); transform: translateY(-2px); }
+      .stat-num { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+      .skill { transition: transform .18s ease, background .18s ease, color .18s ease; cursor: default; }
+      .skill:hover { transform: translateY(-2px) scale(1.06); }
+
+      .project-card { position: relative; transform-style: preserve-3d; will-change: transform; }
+      .project-card::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.10), transparent 45%);
+        opacity: 0; transition: opacity .3s ease;
+      }
+      .project-card:hover::before { opacity: 1; }
+      .project-card .project-shot { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+      .project-card:hover .project-shot { transform: scale(1.03); }
+      .project-card { overflow: hidden; }
+
+      .copy-email { cursor: copy; }
+      .toast {
+        position: fixed; left: 50%; bottom: 76px; z-index: 70;
+        transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+        background: var(--badge-bg); color: var(--badge-fg); font-size: 13px; font-weight: 500;
+        padding: 8px 14px; border-radius: 999px; transition: opacity .25s ease, transform .25s ease;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+      /* motion blur intro on first load */
+      @keyframes intro-blur {
+        from { filter: blur(8px); opacity: 0; }
+        60% { opacity: 1; }
+        to { filter: blur(0); opacity: 1; }
+      }
+      @keyframes intro-blur-flat { from { filter: blur(6px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
+      .js .view.active { animation: intro-blur 0.9s cubic-bezier(.2,.7,.2,1) both; }
+      .js .dock { animation: intro-blur-flat 0.9s 0.25s cubic-bezier(.2,.7,.2,1) both; }
+      .js #net-bg { animation: intro-blur-flat 1.4s ease-out both; }
+      .js.intro-done .view.active, .js.intro-done .dock, .js.intro-done #net-bg { animation: none; }
+      @media (max-width: 560px) {
+        .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .stat-num { font-size: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #net-bg { display: none; }
+        .js .view.active, .js .dock { animation: none; }
+        .wave.go, .hero h1:hover .wave { animation: none; }
+      }
+
+      /* ---------- mobile polish ---------- */
+      html { -webkit-text-size-adjust: 100%; }
+      html, body { overflow-x: clip; }
+      a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      img { max-width: 100%; }
+      @media (max-width: 560px) {
+        .wrap { padding: 48px 18px calc(130px + env(safe-area-inset-bottom)); }
+        section { margin-top: 44px; }
+        .hero { gap: 14px; }
+        .hero h1 { font-size: 34px; letter-spacing: -0.04em; margin-bottom: 10px; }
+        .hero .tagline { font-size: 16px; }
+        .avatar, .avatar-slot { width: 76px; height: 76px; }
+        .hero-actions { gap: 8px; margin-top: 20px; }
+        .pill-btn { min-height: 40px; padding: 8px 13px 8px 26px; font-size: 13.5px; }
+        .pill-btn .dot { left: 12px; width: 6px; height: 6px; margin-top: -3px; }
+        .hero-actions { flex-wrap: nowrap; width: calc(100vw - 36px); }
+        .pill-btn { white-space: nowrap; }
+        .row-main { flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 10px 4px; }
+        .logo-img, .logo-slot { width: 40px; height: 40px; }
+        .row-info { flex: 1 1 calc(100% - 52px); }
+        .row-name { font-size: 14px; }
+        .row-role { font-size: 12.5px; }
+        .row-date { flex-basis: 100%; padding-left: 52px; font-size: 12px; margin-top: 2px; }
+        .row-detail-inner { padding: 4px 4px 12px 52px; }
+        .detail-list { font-size: 13.5px; }
+        .stats { gap: 8px; }
+        .stat { padding: 12px 10px 10px; }
+        .stat-num { font-size: 22px; }
+        .stat-label { font-size: 11px; }
+        .center-head { margin-bottom: 28px; }
+        .center-head h2 { font-size: 30px; }
+        .center-head p { font-size: 15px; }
+        .project-body { padding: 14px; }
+        .award { padding: 18px 0 18px 36px; }
+        .award h3 { font-size: 16px; }
+        .contact { margin-top: 80px; }
+        .article-head h1 { font-size: 21px; }
+        .article-body h2 { font-size: 19px; margin-top: 30px; }
+        .article-body pre.code { font-size: 12px; }
+        pre.code .line::before { width: 32px; padding-right: 12px; }
+        .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+      }
+      @media (max-width: 360px) {
+        .hero h1 { font-size: 30px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stats .stat:last-child { grid-column: 1 / -1; }
+      }
+      @media (hover: none) {
+        .project-card:hover .project-shot, .avatar:hover, .stat:hover, .skill:hover, .article-body .fig img:hover { transform: none; }
+        .dock-btn[data-tip]::after { display: none; }
+      }
+    </style>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    <canvas id="net-bg" aria-hidden="true"></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
+
+    <!-- ================= HOME ================= -->
+    <main class="view active" id="view-home">
+      <div class="wrap">
+
+        <!-- HERO -->
+        <header class="hero reveal">
+          <div class="hero-text">
+            <h1>Hi, I'm Bahar <span class="wave" aria-hidden="true">👋</span></h1>
+            <p class="tagline">Network Engineer behind the links you never notice, because they never fail.</p>
+            <div class="hero-actions">
+              <a class="pill-btn" href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener"><span class="dot"></span><span class="pb-text">CV Review</span><span class="pb-hover" aria-hidden="true">CV Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+              <button class="pill-btn" type="button" data-goto="blog"><span class="dot"></span><span class="pb-text">Personal Blog</span><span class="pb-hover" aria-hidden="true">Personal Blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </div>
+          <img class="avatar" src="/assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
+        </header>
+
+        <!-- ABOUT -->
+        <section class="reveal" aria-labelledby="h-about">
+          <h2 class="sec" id="h-about">About</h2>
+          <div class="about">
+            <p>I got into networking at SMK Negeri 1 Bukateja in 2020, and that curiosity led me to Telkom Indonesia, Politeknik Negeri Semarang, and Weave, where I migrated B2B networks to MPLS across 17 stations and monitored 1,680 devices. Now I'm working on a final project that brings AI into computer networking. We'll see where the packets take me next.</p>
+          </div>
+        </section>
+
+        <!-- WORK EXPERIENCE -->
+        <section class="reveal" aria-labelledby="h-work">
+          <h2 class="sec" id="h-work">Work Experience</h2>
+          <div class="row-list">
+            <div class="row-item">
+              <button class="row-main" type="button" aria-expanded="false">
+                <img class="logo-img" src="/assets/logo/weave.webp" width="48" height="48" alt="Logo Weave" loading="lazy" decoding="async" />
+                <span class="row-info">
+                  <span class="row-name"><span>PT. Integrasi Jaringan Ekosistem (Weave)</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </span>
+                  <span class="row-role">IP Network Engineer Support</span>
+                </span>
+                <span class="row-date">Feb 2026 – Sep 2026</span>
+              </button>
+              <div class="row-detail"><div class="row-detail-inner">
+                <ul class="detail-list"><li>Migrated the Viberlink B2B network at 17 station sites (Jabodetabek, Bandung, Sukabumi, Cianjur) from MikroTik CRS326/H3C to Huawei and Nokia MPLS, with cutovers during the 00:00–04:00 WIB maintenance window.</li><li>Trusted as the standby link PIC for the Grand Launching of Internet Rakyat at Surabaya Gubeng, keeping the connection stable throughout the event.</li><li>Built Proxmox VE based network monitoring (LibreNMS and Zabbix) for real-time monitoring of 1,680 devices.</li><li>Performed ATP, tracing, and validation of 36 inter-station core fiber optic links, and allocated FWA MPLS ports to connect IRA routers to gNBs.</li></ul>
+                <div class="chips"><span class="chip">MPLS</span><span class="chip">Huawei</span><span class="chip">Nokia</span><span class="chip">MikroTik</span><span class="chip">Proxmox VE</span><span class="chip">LibreNMS</span><span class="chip">Zabbix</span></div>
+              </div></div>
+            </div>
+            <div class="row-item">
+              <button class="row-main" type="button" aria-expanded="false">
+                <img class="logo-img" src="/assets/logo/telkom.webp" width="48" height="48" alt="Logo Telkom Indonesia" loading="lazy" decoding="async" />
+                <span class="row-info">
+                  <span class="row-name"><span>PT. Telkom Indonesia</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                  </span>
+                  <span class="row-role">Operations Support</span>
+                </span>
+                <span class="row-date">Jan 2022 – Jul 2022</span>
+              </button>
+              <div class="row-detail"><div class="row-detail-inner">
+                <ul class="detail-list"><li>Managed daily Work Order distribution to field technicians for IndiHome new installations and dismantling.</li><li>Maintained office IT infrastructure, including operating system management and hardware upkeep.</li></ul>
+                
+              </div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="reveal" aria-labelledby="h-edu">
+          <h2 class="sec" id="h-edu">Education</h2>
+          <div class="row-list">
+            <div class="row-main row-static">
+              <img class="logo-img" src="/assets/logo/polines.webp" width="48" height="48" alt="Logo Politeknik Negeri Semarang" loading="lazy" decoding="async" />
+              <span class="row-info">
+                <span class="row-name"><span>Politeknik Negeri Semarang</span></span>
+                <span class="row-role">Bachelor of Applied Science (D4), Telecommunications Engineering · GPA 3.70 / 4.00</span>
+              </span>
+              <span class="row-date">Aug 2023 – Present</span>
+            </div>
+            <div class="row-main row-static">
+              <img class="logo-img" src="/assets/logo/smkn1-bukateja.webp" width="48" height="48" alt="Logo SMK Negeri 1 Bukateja" loading="lazy" decoding="async" />
+              <span class="row-info">
+                <span class="row-name"><span>SMK Negeri 1 Bukateja</span></span>
+                <span class="row-role">Computer and Network Engineering</span>
+              </span>
+              <span class="row-date">Jul 2020 – May 2023</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="reveal" aria-labelledby="h-skills">
+          <h2 class="sec" id="h-skills">Skills</h2>
+          <div class="skills">
+            <span class="skill">MPLS</span><span class="skill">Routing &amp; Switching</span><span class="skill">Fiber Optic</span><span class="skill">MikroTik</span><span class="skill">Cisco</span><span class="skill">Huawei</span><span class="skill">Nokia</span><span class="skill">Proxmox VE</span><span class="skill">Zabbix</span>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="reveal" aria-labelledby="h-projects">
+          <div class="center-head">
+            <span class="tag">My Projects</span>
+            <h2 id="h-projects">Check out my latest work</h2>
+            <p>My recent works and projects that I've built in teams and individually. Feel free to check them out!</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card project-wide">
+              <img class="project-shot" src="/assets/projects/louvre-workspace-v5.webp" srcset="/assets/projects/louvre-workspace-v5-800.webp 800w, /assets/projects/louvre-workspace-v5.webp 1600w" sizes="(max-width: 700px) 100vw, 624px" decoding="async" width="1600" height="900" alt="Louvre: a personal workspace, one tool at a time. Pulse, Sport Louvre, Langit Jakarta, and Logo on louvre.my.id" loading="lazy" decoding="async" />
+              <div class="project-body">
+                <h3>Louvre Workspace</h3>
+                <div class="project-date">Nov 2026 – Present</div>
+                <p class="project-desc">My personal workspace on a self-hosted VPS that brings all my projects under one domain.</p>
+                <div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">VPS</span></div>
+                <div class="card-actions"><a class="mini-btn" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Website</a><a class="mini-btn" href="https://github.com/bahawww/louvre-site" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section class="reveal" aria-labelledby="h-awards">
+          <div class="center-head">
+            <span class="tag">Certifications</span>
+            <h2 id="h-awards">Training &amp; Certification</h2>
+            <p>I don't just configure networks, I make sure I understand them. These certifications cover the path from radio frequency to enterprise routing, and each one taught me something I still use in the field.</p>
+          </div>
+          <div class="timeline">
+            <article class="award">
+              <img class="logo-img" src="/assets/logo/ccna.webp" width="48" height="48" alt="Logo CCNA" />
+              <div class="award-date">2024 – 2026</div>
+              <h3>Cisco Certified Network Associate (CCNA)</h3>
+              <div class="award-org">Cisco NetAcad</div>
+              <ul class="cert-list"><li><b>Enterprise Networking, Security, and Automation</b> (2026)</li><li><b>Switching, Routing, and Wireless Essentials</b> (2025)</li><li><b>Introduction to Networks</b> (2024)</li></ul>
+            </article>
+            <article class="award">
+              <img class="logo-img" src="/assets/logo/bnsp.webp" width="48" height="48" alt="Logo BNSP" />
+              <div class="award-date">2023 – 2025</div>
+              <h3>BNSP Professional Certification</h3>
+              <div class="award-org">Indonesian Professional Certification Authority (BNSP)</div>
+              <ul class="cert-list"><li><b>Radio Frequency Engineer</b>, KKNI Level IV scheme (2025)</li><li><b>Networking Support</b>, KKNI Level II scheme (2023)</li></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact reveal" aria-labelledby="h-contact">
+          <div class="center-head" style="margin-bottom:0">
+            <span class="tag">Contact</span>
+            <h2 id="h-contact">Get in Touch</h2>
+            <p>Want to chat? Just shoot me a DM <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">on Instagram</a> or send an email to <a class="copy-email" href="mailto:careerbahar@gmail.com" title="Click to copy">careerbahar@gmail.com</a>, and I'll respond whenever I can. Would be glad to connect.</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ================= BLOG INDEX ================= -->
+    <main class="view" id="view-blog">
+      <div class="wrap">
+        <header class="blog-head">
+          <h1>baharzqi blog</h1>
+        </header>
+        <div class="post-list">
+          <button class="post-item" type="button" data-post="honest-football-models">
+            <span class="post-title">What a football dataset taught me about honest models</span>
+            <span class="post-date">2026-11-13</span>
+          </button>
+          <button class="post-item" type="button" data-post="one-server-one-domain">
+            <span class="post-title">One server, one domain: building Louvre</span>
+            <span class="post-date">2026-11-12</span>
+          </button>
+          <button class="post-item" type="button" data-post="logo-from-memory">
+            <span class="post-title">Designing a logo you can draw from memory</span>
+            <span class="post-date">2026-11-11</span>
+          </button>
+          <button class="post-item" type="button" data-post="langit-jakarta">
+            <span class="post-title">Langit Jakarta: from class assignment to a self-retraining service</span>
+            <span class="post-date">2026-10-30</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= BLOG ARTICLE ================= -->
+    <main class="view" id="view-article">
+      <div class="wrap">
+        <button class="back-btn" type="button" data-goto="blog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Back to blog
+        </button>
+        <article class="post" data-slug="honest-football-models" hidden>
+          <header class="article-head">
+            <h1>What a football dataset taught me about honest models</h1>
+            <span class="post-date" data-date="2026-11-13">2026-11-13</span>
+          </header>
+          <div class="article-body">
+<p><a href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer">Sport Louvre</a> is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903 market value records since 2004, all from Transfermarkt.</p>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/sport-dark.webp" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/sport-light.webp" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
+
+<p>The task required two models: a Decision Tree to classify each player's price trend (rising, stable, declining, or dropping sharply), and Linear Regression to predict the next market value. I built both, but I also compared them against a simple question: what if I just assumed nothing changes?</p>
+<h2>The baseline is humbling</h2>
+<p>All models were tested on 484 players (20%) that were never seen during training, split per player so the same person never appears in both sets.</p>
+<pre class="code" data-lang="text">Trend classification       Accuracy
+Decision Tree              85.1%
+No model (trend stays)     82.8%
+
+Next value prediction      Median error
+Linear Regression          13.6%
+No model (price stays)     12.5%</pre>
+<p>The Decision Tree only beats the no-model guess by a small margin, and Linear Regression does not beat it at all. I put this right on the dashboard instead of hiding it. The Simulator tab uses gradient boosting instead, because cross-validation favored it.</p>
+<h2>Watch for leakage</h2>
+<p>The dataset includes summary columns like a player's peak value. They look like great features, but they contain the answer. Using them would have produced impressive numbers that mean nothing, so they were left out. The dashboard even includes an example of what data leakage looks like.</p>
+<h2>Where it actually helps</h2>
+<p>The 12-month projection turned out to be the most useful part: 83% of players predicted to rise actually did, compared to 48% when picking at random. That is a result worth showing.</p>
+<p>The stack is FastAPI and scikit-learn on the backend, Next.js with ECharts on the frontend, all running in Docker Compose behind a Cloudflare Tunnel. The data has clear limits too: no performance, injury, or contract data, and it predicts Transfermarkt estimates, not real transfer fees.</p>
+          
+<h2>Links</h2>
+<div class="link-cards"><a class="link-card" href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span class="lc-text"><span class="lc-title">Sport Louvre</span><span class="lc-host">sport.louvre.my.id</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://github.com/bahawww/sport-louvre" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span class="lc-text"><span class="lc-title">sport-louvre</span><span class="lc-host">github.com/bahawww</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://github.com/salimt/football-datasets" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="lc-text"><span class="lc-title">football-datasets</span><span class="lc-host">github.com/salimt</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://scikit-learn.org/stable/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="lc-text"><span class="lc-title">scikit-learn</span><span class="lc-host">scikit-learn.org</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="post" data-slug="one-server-one-domain" hidden>
+          <header class="article-head">
+            <h1>One server, one domain: building Louvre</h1>
+            <span class="post-date" data-date="2026-11-12">2026-11-12</span>
+          </header>
+          <div class="article-body">
+<p>By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a private server dashboard. Each one lived on its own subdomain, but there was no front door. Louvre is that front door, at <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>.</p>
+<figure class="fig"><img src="/assets/blog/louvre-og.webp" alt="Louvre logo on a dark background" loading="lazy" width="1200" height="520" /><figcaption>The Louvre mark: one symbol for every app under the same domain.</figcaption></figure>
+
+<h2>Keep the landing page boring</h2>
+<p>The landing page is built with Astro as a fully static site. There is one CSS file, no JavaScript framework shipped to the browser, and only a few small inline scripts for the theme switch, the language switch, and animations. It is available in English and Indonesian, in light and dark themes.</p>
+<p>Every app on the page comes from a single data file. Adding a new app means adding one entry, and the menu, the collection panel, the footer, and the structured data all update on their own. The "Updated" date for each public repo is pulled from GitHub at build time, and if GitHub is unreachable the build still finishes, just without dates.</p>
+<pre class="code" data-lang="ts">{
+  id: 'example',
+  url: 'https://example.louvre.my.id/',
+  access: 'public',   // or 'login'
+  repo: 'repo-name',  // omit when the code is private
+}</pre>
+<h2>The network side</h2>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 230" role="img" aria-label="Traffic path from the browser through Cloudflare's edge and a tunnel to Caddy on the server">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrowhead"/></marker></defs>
+  <rect x="300" y="18" width="326" height="196" rx="14" class="d-zone"/>
+  <text x="314" y="40" class="d-zone-label">VPS behind NAT · no open inbound ports</text>
+  <g><rect x="14" y="96" width="100" height="44" rx="10" class="d-box"/><text x="64" y="123" class="d-t">Browser</text></g>
+  <g><rect x="150" y="88" width="120" height="60" rx="10" class="d-box d-accent"/><text x="210" y="114" class="d-t">Cloudflare edge</text><text x="210" y="132" class="d-s">HTTPS / TLS</text></g>
+  <g><rect x="318" y="96" width="110" height="44" rx="10" class="d-box"/><text x="373" y="123" class="d-t">cloudflared</text></g>
+  <g><rect x="462" y="88" width="148" height="60" rx="10" class="d-box"/><text x="536" y="114" class="d-t">Caddy</text><text x="536" y="132" class="d-s">127.0.0.1 only</text></g>
+  <g><rect x="462" y="168" width="68" height="32" rx="8" class="d-box d-small"/><text x="496" y="188" class="d-s">apps</text></g>
+  <g><rect x="542" y="168" width="68" height="32" rx="8" class="d-box d-small"/><text x="576" y="188" class="d-s">static</text></g>
+  <path d="M114 118H146" class="d-line" marker-end="url(#ar1)"/>
+  <path d="M270 118H314" class="d-line d-dash" marker-end="url(#ar1)"/>
+  <text x="292" y="108" class="d-s">tunnel</text>
+  <path d="M428 118H458" class="d-line" marker-end="url(#ar1)"/>
+  <path d="M520 148V164" class="d-line" marker-end="url(#ar1)"/><path d="M560 148V164" class="d-line" marker-end="url(#ar1)"/>
+</svg><figcaption>The path a request takes. The tunnel is opened from inside the server, so nothing has to listen on the public internet.</figcaption></figure>
+
+<p>This is the part I care about most as a network engineer. The server sits behind NAT, so nothing is exposed directly to the internet. Each app runs in Docker with Caddy in front of it, bound only to <code>127.0.0.1</code>. Public traffic arrives through a Cloudflare Tunnel, and HTTPS terminates at Cloudflare's edge. No new firewall rules, no open inbound ports.</p>
+<pre class="code" data-lang="sh">$ docker run --rm -p 8089:80 \
+    -v "$PWD/dist:/srv:ro" \
+    -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+    caddy:2-alpine</pre>
+<p>Caddy also sets the security headers. The Content Security Policy is strict: scripts and styles only load from the site itself. That means adding any third-party service is a deliberate change, not an accident.</p>
+<h2>What I learned</h2>
+<p>The site has no cookies and no trackers. Theme and language live in the visitor's own browser. Images are cached for a year, so replacing one means giving it a new file name instead of overwriting the old one. Small rules like that keep a self-hosted setup predictable, which is exactly what I want from infrastructure.</p>
+          
+<h2>Links</h2>
+<div class="link-cards"><a class="link-card" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span class="lc-text"><span class="lc-title">Louvre</span><span class="lc-host">louvre.my.id</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://github.com/bahawww/louvre-site" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span class="lc-text"><span class="lc-title">louvre-site</span><span class="lc-host">github.com/bahawww</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="lc-text"><span class="lc-title">Cloudflare Tunnel docs</span><span class="lc-host">developers.cloudflare.com</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://caddyserver.com/docs/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="lc-text"><span class="lc-title">Caddy web server</span><span class="lc-host">caddyserver.com</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="post" data-slug="logo-from-memory" hidden>
+          <header class="article-head">
+            <h1>Designing a logo you can draw from memory</h1>
+            <span class="post-date" data-date="2026-11-11">2026-11-11</span>
+          </header>
+          <div class="article-body">
+<p>Once Louvre had a few apps, it needed a face. My one rule for the logo was simple: someone should be able to draw it from memory after seeing it once.</p>
+<figure class="fig"><img src="/assets/blog/louvre-og.webp" alt="Louvre lockup" loading="lazy" width="1200" height="520" /><figcaption>Nine triangles and a name in Hanken Grotesk 700.</figcaption></figure>
+
+<h2>Nine triangles</h2>
+<p>The symbol is a glass pyramid made of nine triangles in three rows: one, three, and five, with thin gaps between them. It reads as a pyramid from far away and as a grid of small pieces up close, which fits a collection of separate apps that make up one whole.</p>
+<p>The name is always written <b>Louvre</b>, with a capital L and the rest in lowercase, set in Hanken Grotesk 700.</p>
+<h2>No accent color</h2>
+<p>The palette is ink <code>#0D0D0D</code>, white, and three grays. There is no accent color on purpose. Every app under Louvre has its own colors, and a neutral brand stays out of their way.</p>
+<h2>Generated, not hand-exported</h2>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/logo-export-dark.webp" alt="Louvre brand guide export panel" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/logo-export-light.webp" alt="Louvre brand guide export panel" loading="lazy" width="1200" height="750" /><figcaption>The export panel on the brand guide: pick a version, size, and background, then download.</figcaption></figure>
+
+<p>Instead of exporting files by hand from a design tool, every asset is built by Python scripts: the lockup SVG straight from the font, then PNG, WebP, JPG, and PDF versions, mockups on shirts, mugs, and business cards, the Open Graph image, and the downloadable zip kits. Change the source once and everything regenerates the same way.</p>
+
+<figure class="fig"><div class="fig-grid"><img src="/assets/blog/mock-tshirt.webp" alt="Louvre on a t-shirt" loading="lazy" width="1200" height="900" /><img src="/assets/blog/mock-card.webp" alt="Louvre business cards" loading="lazy" width="1200" height="900" /><img src="/assets/blog/mock-mug.webp" alt="Louvre on a mug" loading="lazy" width="1200" height="900" /><img src="/assets/blog/mock-icon.webp" alt="Louvre app icon" loading="lazy" width="1200" height="900" /></div><figcaption>Mockups generated from the same lockup file: a t-shirt, business cards, a mug, and an app icon.</figcaption></figure>
+<pre class="code" data-lang="sh">$ python3 src/lockup.py    # lockup SVG from the font
+$ python3 src/formats.py   # PNG, WebP, JPG, PDF
+$ python3 src/mockups.py   # mockups with the latest lockup
+$ python3 src/kits.py      # downloadable .zip kits</pre>
+<p>The brand guide, with safe space rules, minimum sizes, and things to avoid, lives at <a href="https://logo.louvre.my.id/" target="_blank" rel="noopener noreferrer">logo.louvre.my.id</a>. It is the same favicon you see on this site.</p>
+          
+<h2>Links</h2>
+<div class="link-cards"><a class="link-card" href="https://logo.louvre.my.id/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span class="lc-text"><span class="lc-title">Louvre brand guide</span><span class="lc-host">logo.louvre.my.id</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://github.com/bahawww/louvre-logo" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span class="lc-text"><span class="lc-title">louvre-logo</span><span class="lc-host">github.com/bahawww</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://fonts.google.com/specimen/Hanken+Grotesk" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="lc-text"><span class="lc-title">Hanken Grotesk</span><span class="lc-host">fonts.google.com</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+        <article class="post" data-slug="langit-jakarta" hidden>
+          <header class="article-head">
+            <h1>Langit Jakarta: from class assignment to a self-retraining service</h1>
+            <span class="post-date" data-date="2026-10-30">2026-10-30</span>
+          </header>
+          <div class="article-body">
+<p>It started as a college assignment called "From Data to an AI Solution". The first models were built in Orange Data Mining, using air quality index (ISPU) data from five monitoring stations in Jakarta, January 2024 to November 2025, published by the Jakarta Environment Agency on Satu Data Jakarta.</p>
+<p>I wanted to see what it would take to turn that notebook-style work into something that runs on its own. The result is <a href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer">Langit Jakarta</a>.</p>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/udara-dark.webp" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/udara-light.webp" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><figcaption>The model results page, in both themes.</figcaption></figure>
+
+<h2>Three simple models, kept honest</h2>
+<p>The app classifies each day's air quality category from six pollutants using three plain scikit-learn models with no tuning: Decision Tree, Random Forest, and kNN. On the 626-row test set from the original assignment, the Decision Tree got 615 days right (98.24%), Random Forest 611 (97.60%), and kNN 575 (91.85%).</p>
+<p>While cleaning the data, I found 21 rows from one station in December 2024 whose labels did not match the official thresholds. Instead of deleting them, they are flagged as inconsistent so anyone can see them.</p>
+<figure class="fig"><div class="fig-grid"><img src="/assets/blog/udara-ringkasan.webp" alt="Langit Jakarta summary page" loading="lazy" width="1200" height="900" /><img src="/assets/blog/udara-simulator.webp" alt="Langit Jakarta simulator" loading="lazy" width="1200" height="900" /></div><figcaption>Left: the daily summary for all five stations. Right: the simulator, where you move pollutant sliders and watch the prediction change.</figcaption></figure>
+
+<h2>A service, not a script</h2>
+<figure class="fig"><svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Langit Jakarta architecture: Caddy routes to the API and web app; the API uses PostgreSQL and Redis; Celery worker and beat retrain models; a backup container dumps the database">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrowhead"/></marker></defs>
+  <g><rect x="14" y="104" width="104" height="52" rx="10" class="d-box d-accent"/><text x="66" y="127" class="d-t">Caddy</text><text x="66" y="144" class="d-s">:8300 local</text></g>
+  <g><rect x="166" y="40" width="112" height="44" rx="10" class="d-box"/><text x="222" y="67" class="d-t">Next.js web</text></g>
+  <g><rect x="166" y="176" width="112" height="44" rx="10" class="d-box"/><text x="222" y="203" class="d-t">FastAPI</text></g>
+  <g><rect x="330" y="176" width="120" height="44" rx="10" class="d-box"/><text x="390" y="203" class="d-t">PostgreSQL 16</text></g>
+  <g><rect x="330" y="96" width="120" height="44" rx="10" class="d-box"/><text x="390" y="123" class="d-t">Redis queue</text></g>
+  <g><rect x="500" y="96" width="126" height="44" rx="10" class="d-box"/><text x="563" y="116" class="d-t">Celery worker</text><text x="563" y="131" class="d-s">trains models</text></g>
+  <g><rect x="500" y="24" width="126" height="44" rx="10" class="d-box"/><text x="563" y="44" class="d-t">Celery beat</text><text x="563" y="59" class="d-s">weekly + daily</text></g>
+  <g><rect x="500" y="176" width="126" height="44" rx="10" class="d-box d-small"/><text x="563" y="196" class="d-t">backup</text><text x="563" y="211" class="d-s">pg_dump 01:00</text></g>
+  <path d="M118 120C140 120 140 62 162 62" class="d-line" marker-end="url(#ar2)"/><text x="132" y="78" class="d-s">/*</text>
+  <path d="M118 140C140 140 140 198 162 198" class="d-line" marker-end="url(#ar2)"/><text x="134" y="186" class="d-s">/api</text>
+  <path d="M278 198H326" class="d-line" marker-end="url(#ar2)"/>
+  <path d="M278 188C304 160 304 130 326 120" class="d-line" marker-end="url(#ar2)"/>
+  <path d="M563 68V92" class="d-line" marker-end="url(#ar2)"/>
+  <path d="M500 118H454" class="d-line" marker-end="url(#ar2)"/>
+  <path d="M500 140C470 160 470 190 454 194" class="d-line d-dash" marker-end="url(#ar2)"/>
+  <path d="M500 204H454" class="d-line d-dash" marker-end="url(#ar2)"/>
+</svg><figcaption>Eight Docker Compose services. Only Caddy is published, and only on the loopback address.</figcaption></figure>
+
+<p>The stack runs as eight Docker Compose services: PostgreSQL, Redis, the FastAPI backend, a Celery worker and scheduler, the Next.js frontend, Caddy, and a backup container.</p>
+<ul>
+<li><b>Retraining:</b> new data triggers a retrain, with a weekly fallback every Sunday at 02:00 WIB.</li>
+<li><b>Champion and challenger:</b> a new model is promoted only if its macro F1 is at least as good as the current one on the same holdout. Every decision is logged.</li>
+<li><b>Rollback:</b> one button, with a two-step confirmation.</li>
+<li><b>Backups:</b> a daily database dump at 01:00 WIB, keeping the latest 14. The health check fails if no backup is newer than 26 hours.</li>
+</ul>
+<h2>Network design</h2>
+<pre class="code" data-lang="sh">$ deploy/build.sh
+$ docker compose -f deploy/compose.yaml up -d --no-build
+$ docker compose -f deploy/compose.yaml ps   # wait until all are healthy
+$ curl -sI https://udara.louvre.my.id/ | head -1</pre>
+<p>Only Caddy is published, and only on <code>127.0.0.1:8300</code>. The VPS is behind NAT, so public access goes through a Cloudflare Tunnel, and no firewall change was needed. The admin page sits behind its own login. For me this was the most satisfying part: a public app with zero open inbound ports.</p>
+          
+<h2>Links</h2>
+<div class="link-cards"><a class="link-card" href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span><span class="lc-text"><span class="lc-title">Langit Jakarta</span><span class="lc-host">udara.louvre.my.id</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://github.com/bahawww/langit-jakarta-ispu" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span class="lc-text"><span class="lc-title">langit-jakarta-ispu</span><span class="lc-host">github.com/bahawww</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a class="link-card" href="https://satudata.jakarta.go.id/open-data/detail?kategori=dataset&page_url=data-indeks-standar-pencemar-udara-ispu-di-provinsi-dki-jakarta" target="_blank" rel="noopener noreferrer"><span class="lc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="lc-text"><span class="lc-title">ISPU dataset on Satu Data Jakarta</span><span class="lc-host">satudata.jakarta.go.id</span></span><svg class="lc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- ================= FLOATING DOCK ================= -->
+    <nav class="dock" id="dock" aria-label="Main navigation">
+      <button class="dock-btn active" type="button" data-goto="home" aria-label="Home" data-tip="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg>
+      </button>
+      <button class="dock-btn" type="button" data-goto="blog" aria-label="Blog" data-tip="Blog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <a class="dock-btn" href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tip="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a class="dock-btn" href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tip="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="dock-btn" href="mailto:careerbahar@gmail.com" aria-label="Email" data-tip="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn" type="button" id="theme-toggle" aria-label="Toggle light/dark theme" data-tip="Theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+      </button>
+    </nav>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        setTimeout(function () { root.classList.add("intro-done"); }, 1700);
+
+        /* ----- theme: saved choice wins, otherwise follow the system (set in <head>) ----- */
+        function saveTheme(t) { try { localStorage.setItem("theme", t); } catch (e) {} }
+        var themeBtn = document.getElementById("theme-toggle");
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          saveTheme(next);
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduce || !document.startViewTransition) { root.setAttribute("data-theme", next); return; }
+          root.classList.add("vt-theme");
+          var vt = document.startViewTransition(function () { root.setAttribute("data-theme", next); });
+          vt.finished.then(function () { root.classList.remove("vt-theme"); }, function () { root.classList.remove("vt-theme"); });
+          vt.ready.then(function () {
+            var de = document.documentElement;
+            de.animate({ opacity: [0, 1], filter: ["blur(4px)", "blur(0px)"] },
+              { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+            de.animate({ opacity: [1, 0], filter: ["blur(0px)", "blur(3px)"] },
+              { duration: 300, easing: "ease-out", pseudoElement: "::view-transition-old(root)" });
+          });
+        });
+
+        /* ----- view switching (home / blog / article) ----- */
+        var views = { home: "view-home", blog: "view-blog", article: "view-article" };
+        function showPost(slug) {
+          var found = false;
+          document.querySelectorAll("#view-article .post").forEach(function (a) {
+            var on = a.getAttribute("data-slug") === slug; a.hidden = !on; if (on) found = true;
+          });
+          return found;
+        }
+        function go(name, slug, fromHistory) {
+          var path = name === "home" ? "/" : name === "article" ? "/blog/" + slug : "/" + name;
+          if (!fromHistory && (location.pathname.replace(/\/$/, "") || "/") !== path) history.pushState({ view: name, slug: slug || null }, "", path);
+          if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
+          else document.title = "Bahar Rizqi Patria";
+          var order = { home: 0, blog: 1, article: 2 };
+          var cur = Object.keys(views).filter(function (k) { return document.getElementById(views[k]).classList.contains("active"); })[0] || "home";
+          if (cur === "blog" && name !== "blog") blogScroll = window.scrollY;
+          var targetY = (name === "blog" && cur === "article") ? blogScroll : 0;
+          function apply() {
+            Object.keys(views).forEach(function (k) {
+              document.getElementById(views[k]).classList.toggle("active", k === name);
+            });
+            document.querySelectorAll(".dock-btn[data-goto]").forEach(function (b) {
+              b.classList.toggle("active", b.getAttribute("data-goto") === name || (name === "article" && b.getAttribute("data-goto") === "blog"));
+            });
+            window.scrollTo(0, targetY);
+            revealScan();
+          }
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!booted || cur === name || reduce || !document.startViewTransition) { apply(); booted = true; return; }
+          var dir = order[name] >= order[cur] ? 1 : -1;
+          document.startViewTransition(apply).ready.then(function () {
+            var de = document.documentElement;
+            de.animate({ opacity: [0, 1], filter: ["blur(4px)", "blur(0px)"], transform: ["translateY(" + (14 * dir) + "px)", "none"] },
+              { duration: 340, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+            de.animate({ opacity: [1, 0], filter: ["blur(0px)", "blur(3px)"], transform: ["none", "translateY(" + (-8 * dir) + "px)"] },
+              { duration: 240, easing: "ease-in", pseudoElement: "::view-transition-old(root)" });
+          });
+        }
+        var booted = false, blogScroll = 0;
+        document.querySelectorAll("[data-goto]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            var target = el.getAttribute("data-goto");
+            if (el.classList.contains("back-btn") && history.state && history.state.view === "article" && cameFromBlog) { history.back(); return; }
+            go(target);
+          });
+        });
+        document.querySelectorAll("[data-post]").forEach(function (el) {
+          el.addEventListener("click", function () { var sl = el.getAttribute("data-post"); if (showPost(sl)) { cameFromBlog = true; go("article", sl); } });
+        });
+        var cameFromBlog = false;
+        function route() {
+          if (!(history.state && history.state.view === "article")) cameFromBlog = false;
+          var h = location.hash.replace(/^#/, "");
+          if (h === "blog" || h.indexOf("blog/") === 0) { history.replaceState(null, "", "/" + h); h = ""; }
+          var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").replace(/^\//, "");
+          if (path.indexOf("blog/") === 0 && showPost(path.slice(5))) go("article", path.slice(5), true);
+          else if (path === "blog") go("blog", null, true);
+          else go("home", null, true);
+        }
+        window.addEventListener("popstate", route);
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+        /* ----- placeholder links: inert until real URLs are filled in ----- */
+        document.querySelectorAll("[data-placeholder]").forEach(function (el) {
+          el.addEventListener("click", function (e) { e.preventDefault(); });
+        });
+
+        /* ----- work experience accordion ----- */
+        document.querySelectorAll(".row-item > .row-main").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var item = btn.parentElement;
+            var open = item.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        });
+
+        /* ----- scroll progress bar ----- */
+        var bar = document.getElementById("progress");
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+
+        /* ----- syntax highlight (VS Code style) + terminal frames ----- */
+        (function () {
+          function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+          var RULES = {
+            ts: [[/\/\/.*$/, "com"], [/'[^']*'|"[^"]*"/, "str"], [/\b\d+(\.\d+)?\b/, "num"],
+                 [/\b(const|let|var|function|return|import|export|from|type|interface)\b/, "kw"],
+                 [/\b(if|else|for|while)\b/, "ctl"], [/[A-Za-z_$][\w$]*(?=\s*:)/, "var"], [/[A-Za-z_$][\w$]*(?=\s*\()/, "fn"]],
+            sh: [[/#.*$/, "com"], [/^\$ /, "prompt"], [/'[^']*'|"[^"]*"/, "str"], [/(^|\|\s*|\$ )[A-Za-z0-9_.\/-]+/, "fn"],
+                 [/\s--?[A-Za-z][\w-]*/, "flag"], [/\b\d+(:\d+)?\b/, "num"], [/\$[A-Z_]+|\$PWD/, "var"]],
+            text: [[/\b\d[\d,.]*%?/, "num"], [/^[A-Z][A-Za-z ]+?(?=\s{2,}[A-Z])/, "type"], [/\b(Accuracy|Median error)\b/, "type"], [/\(.*?\)/, "com"]]
+          };
+          function hl(line, rules) {
+            var out = "", rest = line, guard = 0;
+            while (rest.length && guard++ < 500) {
+              var best = null;
+              rules.forEach(function (r) {
+                var re = new RegExp(r[0].source, "m"), m = re.exec(rest);
+                if (m && m[0].length && (!best || m.index < best.i)) best = { i: m.index, t: m[0], c: r[1] };
+              });
+              if (!best) { out += esc(rest); break; }
+              out += esc(rest.slice(0, best.i));
+              var tok = best.t, lead = "";
+              if (best.c === "fn" && /^(\|\s*|\$ )/.test(tok)) { lead = tok.match(/^(\|\s*|\$ )/)[0]; tok = tok.slice(lead.length); out += lead === "$ " ? '<span class="tk-prompt">$ </span>' : esc(lead); }
+              out += '<span class="tk-' + best.c + '">' + esc(tok) + "</span>";
+              rest = rest.slice(best.i + best.t.length);
+              rules = rules.map(function (r) { return r[1] === "prompt" ? [/(?!)/, "prompt"] : r; });
+            }
+            return out;
+          }
+          document.querySelectorAll("pre.code").forEach(function (pre) {
+            var lang = pre.getAttribute("data-lang") || "text", rules = RULES[lang] || RULES.text;
+            var src = pre.textContent.replace(/\n$/, "");
+            pre.innerHTML = src.split("\n").map(function (l) {
+              var r = rules; if (lang === "sh" && !/^\$ /.test(l)) r = rules.filter(function (x) { return x[1] !== "fn"; });
+              return '<span class="line">' + hl(l, r) + "</span>";
+            }).join("");
+            var box = document.createElement("div"); box.className = "codebox";
+            var label = lang === "sh" ? "bash" : lang === "ts" ? "apps.ts" : "output";
+            box.innerHTML = '<div class="codebox-bar" aria-hidden="true"><i></i><i></i><i></i><span>' + label + "</span></div>";
+            pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+            pre.setAttribute("tabindex", "0");
+            pre.setAttribute("aria-label", (lang === "sh" ? "Terminal commands" : lang === "ts" ? "Code: apps.ts" : "Output") + ", scrollable");
+          });
+        })();
+
+
+        /* ----- image lightbox for blog figures ----- */
+        (function () {
+          var lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+          document.querySelectorAll(".article-body .fig img").forEach(function (img) {
+            img.addEventListener("click", function () { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); });
+          });
+          function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); }
+          lb.addEventListener("click", close);
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+        })();
+
+        /* ----- relative post dates: "November 12, 2026 (3w ago)" ----- */
+        document.querySelectorAll(".article-head .post-date[data-date]").forEach(function (el) {
+          var d = new Date(el.getAttribute("data-date") + "T00:00:00"), now = new Date(), days = Math.floor((now - d) / 864e5);
+          var rel = days < 1 ? "today" : days < 7 ? days + "d ago" : days < 30 ? Math.floor(days / 7) + "w ago" : days < 365 ? Math.floor(days / 30) + "mo ago" : Math.floor(days / 365) + "y ago";
+          el.textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + " (" + rel + ")";
+        });
+
+        /* ----- blur fade on enter, staggered 40ms like the reference ----- */
+        var BF = [".hero h1", ".hero .tagline", ".hero-actions", ".avatar", "h2.sec", ".about p",
+          ".row-list > .row-item", ".row-list > .row-static", ".skill", ".center-head", ".project-card",
+          ".award", ".blog-head", ".post-item", ".back-btn", ".article-head", ".article-body > *"];
+        document.querySelectorAll(BF.join(",")).forEach(function (el) { el.classList.add("bf"); });
+        var io = null;
+        if ("IntersectionObserver" in window) {
+          io = new IntersectionObserver(function (entries) {
+            var hits = entries.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
+            hits.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
+            hits.forEach(function (el, i) {
+              var dl = Math.min(i * 40, 900);
+              el.style.transitionDelay = dl + "ms";
+              el.classList.add("in");
+              setTimeout(function () { el.style.transitionDelay = ""; el.classList.add("bf-done"); }, dl + 450);
+              io.unobserve(el);
+            });
+          }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+        }
+        function revealScan() {
+          document.querySelectorAll(".bf:not(.in)").forEach(function (el) {
+            if (io) { io.observe(el); } else { el.classList.add("in"); }
+          });
+        }
+        revealScan();
+        route();
+
+
+        /* ----- interactive extras ----- */
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* waving hand on load and on tap */
+        var wave = document.querySelector(".wave");
+        if (wave) {
+          setTimeout(function () { wave.classList.add("go"); }, 600);
+          wave.addEventListener("animationend", function () { wave.classList.remove("go"); });
+          wave.addEventListener("click", function () { wave.classList.remove("go"); void wave.offsetWidth; wave.classList.add("go"); });
+        }
+
+        /* project card tilt + spotlight */
+        document.querySelectorAll(".project-card").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            var r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+            card.style.setProperty("--mx", (px * 100) + "%"); card.style.setProperty("--my", (py * 100) + "%");
+            if (!reduceMotion && e.pointerType === "mouse") {
+              card.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 4).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 5).toFixed(2) + "deg)";
+            }
+          });
+          card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+        });
+
+        /* copy email with toast */
+        var toast = document.getElementById("toast"), toastT;
+        function showToast(msg) {
+          toast.textContent = msg; toast.classList.add("show");
+          clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+        }
+        document.querySelectorAll(".copy-email").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            var mail = a.getAttribute("href").replace("mailto:", "");
+            if (navigator.clipboard && window.isSecureContext) {
+              e.preventDefault();
+              navigator.clipboard.writeText(mail).then(function () { showToast("Email copied to clipboard"); },
+                function () { location.href = "mailto:" + mail; });
+            }
+          });
+        });
+
+        /* network background: drifting nodes, links light up near the cursor */
+        (function () {
+          var cv = document.getElementById("net-bg");
+          if (!cv || reduceMotion) return;
+          var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2), W, H, nodes = [];
+          var mouse = { x: -9999, y: -9999 };
+          function size() {
+            W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            var small = W < 700 || !(window.matchMedia && matchMedia('(pointer: fine)').matches); var n = Math.round(Math.min(small ? 26 : 70, W * H / (small ? 16000 : 22000))); nodes = [];
+            for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+          }
+          size(); addEventListener("resize", size);
+          addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+          addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+          var LINK = 130, HOT = 170, running = true;
+          document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) requestAnimationFrame(tick); });
+          function tick() {
+            if (!running) return;
+            var dark = root.getAttribute("data-theme") === "dark", c = dark ? "255,255,255" : "10,10,10";
+            ctx.clearRect(0, 0, W, H);
+            for (var i = 0; i < nodes.length; i++) {
+              var a = nodes[i]; a.x += a.vx; a.y += a.vy;
+              if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+              var dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+              if (dm < HOT) { a.x += (a.x - mouse.x) / dm * 0.25; a.y += (a.y - mouse.y) / dm * 0.25; }
+              for (var j = i + 1; j < nodes.length; j++) {
+                var b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+                if (d < LINK) {
+                  var hot = Math.min(dm, Math.hypot(b.x - mouse.x, b.y - mouse.y)) < HOT;
+                  ctx.strokeStyle = hot ? "rgba(239,68,68," + (0.55 * (1 - d / LINK)) + ")" : "rgba(" + c + "," + (0.12 * (1 - d / LINK)) + ")";
+                  ctx.lineWidth = hot ? 1.2 : 0.8;
+                  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+              }
+              ctx.fillStyle = dm < HOT ? "rgba(239,68,68,.9)" : "rgba(" + c + ",.28)";
+              ctx.beginPath(); ctx.arc(a.x, a.y, dm < HOT ? 2.2 : 1.5, 0, 6.283); ctx.fill();
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        })();
+
+        /* ----- dock: icons spread apart around the cursor (smooth, no scaling) ----- */
+        var dock = document.getElementById("dock");
+        var dockBtns = Array.prototype.slice.call(dock.querySelectorAll(".dock-btn"));
+        var SPREAD = 8, RADIUS = 100, base = [], cur = dockBtns.map(function () { return 0; }), tgt = cur.slice(), raf = 0, hover = false, mx = 0;
+        function measure() {
+          var d = dock.getBoundingClientRect(), c = d.left + d.width / 2;
+          base = dockBtns.map(function (b, i) {
+            var r = b.getBoundingClientRect(); var off = r.left + r.width / 2 - c;
+            var shift = 0; for (var j = 0; j < dockBtns.length; j++) { var k = cur[j] * 2; if (j < i) shift += k; else if (j > i) shift -= k; }
+            return off - shift / 2;
+          });
+        }
+        function loop() {
+          var moving = false;
+          for (var i = 0; i < dockBtns.length; i++) {
+            var d = tgt[i] - cur[i];
+            if (Math.abs(d) > 0.05) { cur[i] += d * 0.16; moving = true; } else cur[i] = tgt[i];
+            dockBtns[i].style.marginLeft = dockBtns[i].style.marginRight = cur[i].toFixed(2) + "px";
+          }
+          raf = moving ? requestAnimationFrame(loop) : 0;
+        }
+        function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+        function update() {
+          var d = dock.getBoundingClientRect(), c = d.left + d.width / 2, x = mx - c;
+          for (var i = 0; i < dockBtns.length; i++) {
+            var dist = Math.abs(x - base[i]), k = hover ? Math.max(0, Math.cos(Math.min(dist / RADIUS, 1) * Math.PI / 2)) : 0;
+            tgt[i] = SPREAD * k;
+          }
+          kick();
+        }
+        if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
+          dock.addEventListener("mouseenter", function (e) { measure(); hover = true; mx = e.clientX; update(); });
+          dock.addEventListener("mousemove", function (e) { mx = e.clientX; update(); });
+          dock.addEventListener("mouseleave", function () { hover = false; update(); });
+        }
+      })();
+    </script>
+  </body>
+</html>

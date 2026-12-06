@@ -35,15 +35,19 @@ Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengatu
 - **Background jaringan** di canvas: node dan link bergerak pelan, menyala merah di dekat kursor. Diburamkan di area teks, dibatasi 26 node di HP, berhenti saat tab tidak aktif.
 - **Dock** di bawah: ikon merenggang halus di sekitar kursor, dengan tooltip.
 - **Tombol hover** gaya Magic UI, chevron di Work Experience, tilt 3D dan sorotan cahaya di kartu proyek.
-- **Blog SPA** dengan URL per artikel (`#blog/<slug>`) dan History API, jadi tombol back browser kembali ke menu sebelumnya.
+- **Blog** dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
 - **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
 
-Semua animasi dimatikan kalau pengunjung mengaktifkan *reduce motion*.
+Semua animasi dimatikan kalau pengunjung mengaktifkan *reduce motion*. Pilihan tema disimpan di browser pengunjung (`localStorage`) dan dipasang sebelum halaman tampil, jadi tidak berkedip.
 
 ## Struktur
 
 ```
-index.html              seluruh halaman: konten, gaya, dan skrip
+index.html              seluruh halaman: konten, gaya, dan skrip (sumber utama)
+blog/                   salinan index.html per halaman blog, DIBUAT oleh scripts/build-pages.py
+scripts/build-pages.py  pembuat halaman blog statis dan sitemap.xml
+404.html                halaman tidak ditemukan
+robots.txt, sitemap.xml file SEO
 vercel.json             header cache (font 1 tahun, aset 7 hari) dan header keamanan dasar
 favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
@@ -76,6 +80,8 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 | Sertifikasi | `<!-- CERTIFICATIONS -->` |
 | Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
 | Link dock | `<nav class="dock"` |
+
+**Setiap selesai mengubah `index.html`, jalankan `python3 scripts/build-pages.py`** supaya halaman di `blog/` dan `sitemap.xml` ikut diperbarui, lalu commit semuanya.
 
 Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` di daftar blog, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode pakai `<pre class="code" data-lang="sh|ts|text">`, warnanya diberi otomatis.
 
