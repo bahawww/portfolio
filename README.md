@@ -10,35 +10,36 @@ Live: **https://baharzqi.vercel.app**
 
 | Bagian | Isi |
 |---|---|
-| Hero | Nama, tagline, foto, tombol CV Review dan Personal Blog |
-| About | Ringkasan perjalanan singkat |
-| Work Experience | Weave dan Telkom Indonesia; klik baris untuk membuka detail tugas |
-| Education | Politeknik Negeri Semarang, SMK Negeri 1 Bukateja |
-| Skills | Jaringan, perangkat, monitoring, dan sistem |
-| Projects | Louvre Workspace (louvre.my.id) |
-| Certifications | CCNA (Cisco NetAcad) dan BNSP |
-| Contact | Instagram dan email (klik email untuk menyalin) |
+| Hero | Status `link up`, tagline sebagai judul, foto kecil, link CV, blog, GitHub, LinkedIn |
+| Angka | 17 site MPLS, 1,680 perangkat, 36 link fiber, IPK 3.70 |
+| 01 / about | Ringkasan perjalanan singkat |
+| 02 / route | Pendidikan dan kerja sebagai `traceroute`, urut dari hop 1 (SMK) ke hop 4 (Weave); klik hop untuk detail |
+| 03 / work | Louvre Workspace, Langit Jakarta, Sport Louvre, tugas akhir |
+| 04 / stack | Tabel skill per lapisan (transport, physical, monitoring, software) |
+| 05 / certs | CCNA (Cisco NetAcad) dan BNSP |
+| 06 / contact | Email besar (klik untuk menyalin), Instagram, LinkedIn, GitHub |
 | Blog | 4 artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
 
 Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
 
+## Desain (v5, "network log")
+
+- Font **IBM Plex Sans** (variable) untuk teks dan **IBM Plex Mono** untuk data (tanggal, angka, label). Di-host sendiri di `assets/fonts`.
+- Layout dua kolom: label section `01 / about` di kiri (sticky), konten di kanan. Di HP jadi satu kolom.
+- Satu warna aksen saja: hijau `link up` (`--accent`), hanya untuk titik status, fokus keyboard, dan diagram blog.
+- Tanpa dock, tanpa blur fade, tanpa progress bar, tanpa tilt kartu, tanpa emoji. Navigasi berupa teks di bar atas.
+- Animasi hanya: buka/tutup hop, ganti tema (crossfade View Transitions API). Semua mati kalau *reduce motion* aktif.
+
 ## Teknologi
 
 - **Satu file `index.html`**: HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa build step, tanpa dependensi.
-- Font **Inter** variable di-host sendiri (`assets/fonts`, 48 KB, satu file untuk semua ketebalan); kode memakai monospace sistem.
 - Di-deploy di **Vercel** sebagai situs statis. Setiap push ke `main` otomatis deploy ke production.
 
 ## Fitur interaktif
 
-- **Blur fade**: elemen muncul dengan blur 6px → jelas, berurutan 40ms, saat masuk layar.
-- **Motion blur** saat halaman pertama dibuka dan saat ganti tema (lingkaran menyebar dari tombol tema, memakai View Transitions API).
-- **Background jaringan** di canvas: node dan link bergerak pelan, menyala merah di dekat kursor. Diburamkan di area teks, dibatasi 26 node di HP, berhenti saat tab tidak aktif.
-- **Dock** di bawah: ikon merenggang halus di sekitar kursor, dengan tooltip.
-- **Tombol hover** gaya Magic UI, chevron di Work Experience, tilt 3D dan sorotan cahaya di kartu proyek.
 - **Blog** dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
 - **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
-
-Semua animasi dimatikan kalau pengunjung mengaktifkan *reduce motion*. Pilihan tema disimpan di browser pengunjung (`localStorage`) dan dipasang sebelum halaman tampil, jadi tidak berkedip.
+- Pilihan tema disimpan di browser pengunjung (`localStorage`) dan dipasang sebelum halaman tampil, jadi tidak berkedip.
 
 ## Struktur
 
@@ -53,7 +54,8 @@ favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
 assets/
   foto-bahar-light.webp foto profil (dipakai di kedua tema)
-  fonts/                Inter variable (woff2) + lisensi OFL
+  fonts/                IBM Plex Sans variable + Plex Mono 400/500 (woff2) + lisensi OFL;
+                        Inter hanya dipakai 404.html
   logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
   projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
   blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
@@ -73,13 +75,14 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 
 | Mau mengubah | Cari di `index.html` |
 |---|---|
-| Tagline, About | `<header class="hero` dan `<!-- ABOUT -->` |
-| Pengalaman kerja | `<!-- WORK EXPERIENCE -->`, satu `row-item` per tempat kerja |
-| Skills | `<div class="skills">` |
-| Proyek | `<div class="project-grid">` |
+| Tagline, About | `<!-- HERO -->` dan `<!-- ABOUT -->` |
+| Pendidikan dan kerja | `<!-- ROUTE -->`, satu `<li class="hop">` per hop |
+| Angka | `<div class="stats"` |
+| Skills | `<!-- STACK -->` |
+| Proyek | `<!-- WORK -->` |
 | Sertifikasi | `<!-- CERTIFICATIONS -->` |
 | Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
-| Link dock | `<nav class="dock"` |
+| Navigasi atas | `<header class="bar">` |
 
 **Setiap selesai mengubah `index.html`, jalankan `python3 scripts/build-pages.py`** supaya halaman di `blog/` dan `sitemap.xml` ikut diperbarui, lalu commit semuanya.
 
@@ -89,7 +92,7 @@ Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` d
 
 ## Performa
 
-Muatan halaman utama sekitar 175 KB tanpa kompresi (10 request, satu domain): HTML 98 KB (sekitar 25 KB setelah kompresi Vercel), font 48 KB, sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
+Muatan halaman utama, tanpa kompresi: HTML 77 KB, font 75 KB (Plex Sans 46 KB + Plex Mono 2 × 15 KB), sisanya gambar WebP. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
 
 ## Catatan
 
