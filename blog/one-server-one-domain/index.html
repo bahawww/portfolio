@@ -106,6 +106,20 @@
         background: var(--tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04);
       }
       .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      /* the photo grows from 42 px to 160 px on hover, focus or tap; the layout does not move */
+      .tile { position: relative; overflow: visible; background: none; box-shadow: none; z-index: 20; }
+      .tile img {
+        position: absolute; top: 0; left: 0; width: 42px; height: 42px; border-radius: 10px;
+        background: var(--tile); box-shadow: 0 1px 2px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .04);
+        transition: width .45s cubic-bezier(.32,.72,0,1), height .45s cubic-bezier(.32,.72,0,1),
+          border-radius .45s cubic-bezier(.32,.72,0,1), box-shadow .45s cubic-bezier(.32,.72,0,1);
+      }
+      .tile:hover img, .tile:focus-visible img, .tile.big img {
+        width: 160px; height: 160px; border-radius: 24px;
+        box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 12px 32px -8px rgb(0 0 0 / .25);
+      }
+      .tile:focus-visible { outline: none; }
+      @media (hover: none) { .tile:hover img { width: 42px; height: 42px; border-radius: 10px; } .tile.big img { width: 160px; height: 160px; border-radius: 24px; } }
       .icon-moon { display: none; }
       html[data-theme="dark"] .icon-sun { display: none; }
       html[data-theme="dark"] .icon-moon { display: block; }
@@ -732,6 +746,18 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
       (function () {
         var root = document.documentElement;
         root.classList.add("js");
+
+        /* ----- photo: on the home and about pages a tap grows it instead of navigating ----- */
+        var tile = document.querySelector(".tile");
+        tile.addEventListener("click", function (e) {
+          var v = root.getAttribute("data-view") || "home";
+          if (v === "home" || v === "about") {
+            if (window.matchMedia("(hover: none)").matches) { e.preventDefault(); e.stopImmediatePropagation(); tile.classList.toggle("big"); }
+            else if (v === "home") { e.preventDefault(); e.stopImmediatePropagation(); }
+          }
+        }, true);
+        document.addEventListener("click", function (e) { if (!tile.contains(e.target)) tile.classList.remove("big"); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") tile.classList.remove("big"); });
 
         /* ----- dock: active tab grows its label, the pill slides under it ----- */
         var dock = document.getElementById("dock"), pill = document.getElementById("dock-pill");
