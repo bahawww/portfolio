@@ -14,7 +14,7 @@ Live: **https://baharzqi.vercel.app**
 | Dock (bawah) | Jam WIB (titik dua berkedip), tab Work · Blog · About & Contact, tombol tema. Tab aktif melebar dengan label, pill bergeser 380 ms |
 | Surat pembuka | 3 paragraf pendek: sapaan, tagline, angka (17 site MPLS, 1,680 perangkat) |
 | Experience | Weave, Telkom Indonesia; klik baris untuk detail tugas |
-| About & Contact (`/about`) | Paragraf singkat, Education, Toolkit, Certifications, More (kontak) |
+| About & Contact (`/about`) | Paragraf singkat, Education, Toolkit, Certifications, Links (CV, GitHub, LinkedIn, Instagram, email yang bisa disalin) |
 | Projects | Louvre, Langit Jakarta, Sport Louvre, tugas akhir |
 
 Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
