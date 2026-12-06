@@ -7,6 +7,7 @@
         try { t = localStorage.getItem("theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", t);
+        if (/^\/blog(\/|$)/.test(location.pathname)) document.documentElement.setAttribute("data-view", "blog");
       })();
     </script>
     <meta charset="utf-8" />
@@ -108,6 +109,11 @@
       .icon-moon { display: none; }
       html[data-theme="dark"] .icon-sun { display: none; }
       html[data-theme="dark"] .icon-moon { display: block; }
+
+      /* blog and articles: no photo tile at the top */
+      html[data-view="blog"] .top, html[data-view="article"] .top { display: none; }
+      html[data-view="blog"] .wrap, html[data-view="article"] .wrap { padding-top: 72px; }
+      @media (max-width: 520px) { html[data-view="blog"] .wrap, html[data-view="article"] .wrap { padding-top: 40px; } }
 
       /* ---------- letter ---------- */
       .letter p { margin: 0 0 20px; color: var(--muted); }
@@ -803,6 +809,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           Object.keys(views).forEach(function (k) {
             document.getElementById(views[k]).classList.toggle("active", k === name);
           });
+          root.setAttribute("data-view", name);
           setTab(name === "article" ? "blog" : name);
           window.scrollTo(0, targetY);
         }
