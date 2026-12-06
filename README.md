@@ -1,111 +1,111 @@
 # baharzqi.vercel.app
 
-Ini situs pribadi saya, Bahar Rizqi Patria. Saya mahasiswa D4 Teknik Telekomunikasi di Politeknik Negeri Semarang dan sebelumnya bekerja di sisi jaringan: migrasi MPLS di 17 site dan monitoring 1.680 perangkat di Weave. Situs ini tempat saya merangkum pekerjaan itu, proyek yang saya bangun, dan catatan yang saya tulis.
+This is my personal site. I'm Bahar Rizqi Patria, a final-year Telecommunications Engineering student (D4) at Politeknik Negeri Semarang. Before that I worked on the network side at Weave, where I moved 17 station sites onto MPLS and kept 1,680 devices under monitoring. The site collects that work, the projects I build, and the notes I write about them.
 
 Live: **https://baharzqi.vercel.app**
 
-## Isinya
+## What's on it
 
-Ada tiga halaman, dipindah lewat dock di bawah layar.
+Three pages, switched from the dock at the bottom of the screen.
 
-| Halaman | URL | Isi |
+| Page | URL | Content |
 |---|---|---|
-| Work | `/` | Surat pembuka singkat, Experience (klik baris untuk detail tugas), Projects |
-| Writing | `/blog` | Empat artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
-| About & Contact | `/about` | Education, Toolkit, Certifications, dan Links (CV, GitHub, LinkedIn, Instagram, email) |
+| Work | `/` | A short intro, Experience (click a row for details), Projects |
+| Writing | `/blog` | Four posts about my projects: Louvre, Sport Louvre, the Louvre logo, Langit Jakarta |
+| About & Contact | `/about` | Education, Toolkit, Certifications, and Links (CV, GitHub, LinkedIn, Instagram, email) |
 
-Konten ditulis dalam bahasa Inggris. Tema terang dan gelap mengikuti sistem, dan pilihan pengunjung disimpan di browser.
+Light and dark themes follow the system setting, and a visitor's choice is saved in their browser.
 
-## Kenapa tampilannya begini
+## Why it looks like this
 
-Situs ini sudah lewat enam versi, dan setiap versi masih ada di branch sendiri:
+The site has gone through six versions. Each one still lives in its own branch:
 
-| Branch | Arah |
+| Branch | Direction |
 |---|---|
-| `v1-classic`, `v1-classic-2026-12-07` | Satu kolom dengan dock, foto bulat, dan animasi blur |
-| `v2-editorial` | Gaya majalah |
-| `v3-personal` | Pembuka berbentuk chat |
-| `v4-scroll-story` | Next.js + Three.js, cerita 3D saat scroll |
-| `v5-network-log` | Riwayat ditulis sebagai `traceroute` |
-| `v6-quiet` → `main` | Satu kolom tenang, satu ukuran teks, baris satu garis (versi sekarang) |
+| `v1-classic`, `v1-classic-2026-12-07` | One column with a dock, a round photo and blur-in animations |
+| `v2-editorial` | Magazine-style layout |
+| `v3-personal` | An intro written as a chat |
+| `v4-scroll-story` | Next.js + Three.js, a 3D story on scroll |
+| `v5-network-log` | My history written as a `traceroute` |
+| `v6-quiet` → `main` | One quiet column, one text size, one line per item (current) |
 
-Versi sekarang saya bangun dari studi gaya yang tersimpan di `taste/piyushraj/` (nilai warna, tipografi, dan aturan desain ada di header file itu). Aturan utamanya:
+The current version comes from a style study kept in `taste/piyushraj/` (colour, type and layout rules are in the header of that file). The main rules:
 
-- Hampir semua teks memakai Inter 500 di 15.5/26. Hierarki dibuat dengan warna tinta (`#21201c` dan `#63635e`), bukan dengan ukuran.
-- Satu kolom 540 px. Setiap section dibuka garis 0.8 px.
-- Satu item = satu baris: ikon 14 px, nama, keterangan, nilai di kanan.
-- Latar kertas hangat `#fdfdfc`. Warna hanya muncul di ikon kecil.
+- Almost all text is Inter 500 at 15.5/26. Hierarchy comes from ink colour (`#21201c` and `#63635e`), not from size.
+- One 540 px column. Each section opens with a 0.8 px rule.
+- One item per line: a 14 px icon, a name, a note, and a value on the right.
+- A warm paper background, `#fdfdfc`. Colour only appears in the small icons.
 
-Interaksinya sengaja kecil dan berhubungan dengan jaringan:
+The interactions are small and most of them are about networks:
 
-- Nama "Bahar": huruf di dekat kursor naik dan berubah warna.
-- Link Weave dan Polines: garis bawah titik-titik mengalir seperti paket data saat di-hover.
-- "17 station sites": peta Jawa kecil dengan jalur backbone ke 8 kota.
-- Final project: terminal mini yang menjalankan `ping` ke tugas akhir saya.
-- Jam di dock menunjukkan waktu Semarang dan selisihnya dengan pengunjung. Shortcut: `1` `2` `3` untuk pindah halaman, `T` untuk tema.
-- Latar hover meluncur antar baris, ada blur progresif di bawah layar, dan blok halaman muncul satu per satu saat halaman dibuka.
+- My name lifts letter by letter near the cursor and picks up a colour gradient.
+- The Weave and Polines links get a dotted underline that flows like packets on hover.
+- "17 station sites" opens a small map of Java with the backbone route through 8 cities.
+- The Final project row opens a mini terminal that pings my thesis.
+- The clock in the dock shows the time in Semarang and how far it is from the visitor. Keys `1` `2` `3` switch pages and `T` switches the theme.
+- The hover background glides between rows, the bottom edge has a progressive blur, and page blocks rise in one after another when a page opens.
 
-Semua animasi mati kalau pengunjung memakai pengaturan *reduce motion*.
+All motion is off for visitors who turn on *reduce motion*.
 
-## Teknologi
+## Stack
 
-Satu file `index.html` berisi HTML, CSS, dan JavaScript biasa. Tidak ada framework, build step, atau dependensi npm. Situs di-deploy sebagai situs statis di Vercel, dan setiap push ke `main` langsung masuk production.
+One `index.html` file with plain HTML, CSS and JavaScript. No framework, no build step, no npm dependencies. It is deployed as a static site on Vercel, and every push to `main` goes to production.
 
-Font di-host sendiri: Inter (variable, 48 KB) dan IBM Plex Mono untuk jam dan blok kode.
+Fonts are self-hosted: Inter (variable, 48 KB) and IBM Plex Mono for the clock and code blocks.
 
-Lighthouse mobile terakhir (diukur lokal): Performance 99 sampai 100, Accessibility 100, SEO 100, CLS 0.
+Last mobile Lighthouse run (local): Performance 99 to 100, Accessibility 100, SEO 100, CLS 0.
 
-## Struktur
+## Layout
 
 ```
-index.html              seluruh situs: konten, gaya, dan skrip (sumber utama)
-about/, blog/           salinan index.html per halaman, dibuat oleh scripts/build-pages.py
-scripts/build-pages.py  membuat halaman statis per URL dan sitemap.xml
-taste/piyushraj/        studi gaya yang jadi dasar desain (tidak ikut deploy)
-404.html                halaman tidak ditemukan
-vercel.json             header cache dan header keamanan dasar
-cv/                     CV dalam PDF
+index.html              the whole site: content, styles and scripts (the source of truth)
+about/, blog/           copies of index.html per page, made by scripts/build-pages.py
+scripts/build-pages.py  writes a static page per URL and sitemap.xml
+taste/piyushraj/        the style study behind the design (not deployed)
+404.html                not found page
+vercel.json             cache headers and basic security headers
+cv/                     my CV as a PDF
 assets/
-  fonts/                Inter, IBM Plex Mono, dan lisensi OFL
-  logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
-  projects/             gambar proyek (1600 px dan 800 px)
-  blog/                 gambar artikel (1200 px dan versi 600 px untuk HP)
+  fonts/                Inter, IBM Plex Mono and their OFL licences
+  logo/                 logos of workplaces, campus and certifications (WebP, 96 px)
+  projects/             project images (1600 px and 800 px)
+  blog/                 post images (1200 px, plus 600 px versions for phones)
 ```
 
-## Menjalankan di lokal
+## Running it locally
 
 ```sh
 python3 -m http.server 8080
 ```
 
-Lalu buka http://localhost:8080. Pakai server, bukan `file://`, supaya font, favicon, dan link `/cv/...` ikut termuat.
+Then open http://localhost:8080. Use a server, not `file://`, so fonts, the favicon and the `/cv/...` link load.
 
-## Mengubah konten
+## Editing content
 
-| Yang diubah | Cari di `index.html` |
+| To change | Look in `index.html` for |
 |---|---|
-| Surat pembuka | `<!-- HERO -->` |
-| Pengalaman kerja | `<!-- EXPERIENCE -->`, satu `<div class="hop">` per tempat |
-| Proyek | `<!-- PROJECTS -->` |
-| Pendidikan, toolkit, sertifikasi | `<!-- EDUCATION -->`, `<!-- TOOLKIT -->`, `<!-- CERTIFICATIONS -->` |
-| Links dan email | `<!-- LINKS -->` |
-| Daftar dan isi artikel | `#view-blog` dan `<article class="post" data-slug="...">` |
+| The intro | `<!-- HERO -->` |
+| Work experience | `<!-- EXPERIENCE -->`, one `<div class="hop">` per place |
+| Projects | `<!-- PROJECTS -->` |
+| Education, toolkit, certifications | `<!-- EDUCATION -->`, `<!-- TOOLKIT -->`, `<!-- CERTIFICATIONS -->` |
+| Links and email | `<!-- LINKS -->` |
+| Post list and posts | `#view-blog` and `<article class="post" data-slug="...">` |
 | Dock | `<nav class="dock"` |
 
-Setelah mengubah `index.html`, jalankan:
+After editing `index.html`, run:
 
 ```sh
 python3 scripts/build-pages.py
 ```
 
-Script ini memperbarui halaman di `about/` dan `blog/` serta `sitemap.xml`. Commit semua hasilnya.
+It refreshes the pages in `about/` and `blog/` and `sitemap.xml`. Commit everything it writes.
 
-Untuk artikel baru: tambah satu `post-item` dengan `data-post="<slug>"` di daftar Writing, lalu satu `<article class="post" data-slug="<slug>" hidden>` di `#view-article`. Blok kode ditulis dengan `<pre class="code" data-lang="sh|ts|text">`, dan warnanya diberi otomatis.
+To add a post, add a `post-item` with `data-post="<slug>"` to the Writing list, then an `<article class="post" data-slug="<slug>" hidden>` inside `#view-article`. Code blocks use `<pre class="code" data-lang="sh|ts|text">` and get their colours automatically.
 
-Kalau mengganti gambar, pakai nama file baru. Aset di-cache 7 hari, jadi file dengan nama lama bisa tetap tampil versi lama di browser pengunjung.
+When you replace an image, give it a new file name. Assets are cached for 7 days, so a file with the old name can keep showing the old version in visitors' browsers.
 
-## Catatan
+## Notes
 
-- Logo perusahaan, kampus, dan lembaga sertifikasi milik pemiliknya masing-masing. Logo hanya dipakai untuk menunjukkan riwayat kerja, pendidikan, dan sertifikasi.
-- Logo Louvre berasal dari [louvre-logo](https://github.com/bahawww/louvre-logo). Screenshot proyek berasal dari [louvre-site](https://github.com/bahawww/louvre-site) dan [langit-jakarta-ispu](https://github.com/bahawww/langit-jakarta-ispu).
-- CV PDF memuat nomor HP dan bisa diunduh siapa saja dari situs.
+- Company, campus and certification logos belong to their owners. They are used only to show my work history, education and certifications.
+- The Louvre logo comes from [louvre-logo](https://github.com/bahawww/louvre-logo). Project screenshots come from [louvre-site](https://github.com/bahawww/louvre-site) and [langit-jakarta-ispu](https://github.com/bahawww/langit-jakarta-ispu).
+- The CV PDF includes my phone number and anyone can download it from the site.
