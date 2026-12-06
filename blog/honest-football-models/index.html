@@ -15,8 +15,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>What a football dataset taught me about honest models | Bahar Rizqi Patria</title>
-    <meta name="theme-color" content="#111c24" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121419" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://baharzqi.vercel.app/blog/honest-football-models" />
     <link rel="canonical" href="https://baharzqi.vercel.app/blog/honest-football-models" />
@@ -25,256 +25,217 @@
     <meta name="twitter:card" content="summary" />
     <link rel="apple-touch-icon" href="/favicon.ico" />
     <meta name="description" content="Sport Louvre is a dashboard that analyzes the market value of football players from Europe&#x27;s top five leagues. The data covers 2,418 players and 47,903…" />
-    <link rel="preload" href="/assets/fonts/source-serif-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
-        font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
-        src: url("/assets/fonts/source-serif-latin-var.woff2") format("woff2");
+        font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap;
+        src: url("/assets/fonts/jakarta-sans-latin-var.woff2") format("woff2");
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
-        font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap;
-        src: url("/assets/fonts/plex-sans-latin-var.woff2") format("woff2");
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      @font-face {
-        font-family: "Serif Fallback"; src: local("Georgia"), local("Times New Roman");
-        ascent-override: 98%; descent-override: 32%; line-gap-override: 0%; size-adjust: 102%;
-      }
-      @font-face {
-        font-family: "Sans Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto");
-        ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; size-adjust: 100%;
+        font-family: "Jakarta Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto");
+        ascent-override: 96%; descent-override: 26%; line-gap-override: 0%; size-adjust: 104%;
       }
 
-      /* ---------- tokens: paper, ink, and the TIA-598 fiber color code ---------- */
+      /* ---------- tokens: a chat app, with Bahar's bubbles in blue ---------- */
       :root {
-        --paper: #f1f4f3; --paper-2: #e5ebea; --ink: #16232e; --graphite: #4f5c66; --rule: #c6d0d2;
-        --link: #2350c2;
-        --f-blue: #2b5fd9; --f-orange: #c96a12; --f-green: #23824a; --f-brown: #8b5a3a; --f-slate: #6b7b85;
-        --serif: "Source Serif 4", "Serif Fallback", Georgia, serif;
-        --sans: "IBM Plex Sans", "Sans Fallback", -apple-system, "Segoe UI", sans-serif;
+        --bg: #f5f6f8; --surface: #ffffff; --ink: #17191e; --muted: #5a606b; --line: #e1e4e9;
+        --accent: #2853e0; --me: #2853e0; --me-ink: #ffffff; --them: #e8eaee; --online: #1f9d55;
+        --font: "Plus Jakarta Sans", "Jakarta Fallback", -apple-system, "Segoe UI", sans-serif;
         --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-        --shell: 1120px; --text: 40rem;
+        --col: 42rem;
       }
       html[data-theme="dark"] {
-        --paper: #111c24; --paper-2: #182630; --ink: #e3e9eb; --graphite: #9aa8b1; --rule: #2a3b46;
-        --link: #93b3ff;
-        --f-blue: #7097ff; --f-orange: #f0994a; --f-green: #4cc27e; --f-brown: #c4916e; --f-slate: #9aaab4;
+        --bg: #121419; --surface: #1a1d23; --ink: #eceef2; --muted: #a0a6b1; --line: #2a2e37;
+        --accent: #8aa6ff; --me: #3b63f0; --me-ink: #ffffff; --them: #252931; --online: #3ccf7d;
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 80px; }
-      body {
-        margin: 0; background: var(--paper); color: var(--ink); overflow-x: clip;
-        font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-      }
+      html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 76px; }
+      body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
       a { color: inherit; }
-      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+      button, input, textarea { font: inherit; color: inherit; }
+      button { background: none; border: 0; cursor: pointer; padding: 0; }
       img { max-width: 100%; }
-      :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
-      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-      .shell { max-width: var(--shell); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+      .col { max-width: var(--col); margin: 0 auto; padding: 0 20px; }
       .view { display: none; }
       .view.active { display: block; }
 
       /* ---------- top bar ---------- */
-      .topbar {
-        position: sticky; top: 0; z-index: 50; background: var(--paper);
-        border-bottom: 1px solid transparent; transition: border-color .2s ease;
-        view-transition-name: topbar;
-      }
+      .topbar { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s ease; view-transition-name: topbar; }
       .vt-theme .topbar { view-transition-name: none; }
-      .topbar.scrolled { border-bottom-color: var(--rule); }
-      .topbar .shell { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-      .brand { font: 600 18px/1 var(--serif); text-decoration: none; letter-spacing: -0.005em; white-space: nowrap; }
-      .nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); font-size: 15px; }
-      .nav a, .nav button { text-decoration: none; color: var(--graphite); padding: 8px 0; transition: color .15s ease; }
-      .nav a:hover, .nav button:hover, .nav [aria-current="page"] { color: var(--ink); }
-      .theme-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--graphite) !important; }
-      .theme-btn:hover { background: var(--paper-2); }
+      .topbar.scrolled { border-bottom-color: var(--line); }
+      .topbar .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; max-width: 64rem; margin: 0 auto; padding: 0 20px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 16px; }
+      .brand img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--them); }
+      .nav { display: flex; align-items: center; gap: 4px; font-size: 15px; }
+      .nav a { text-decoration: none; color: var(--muted); padding: 8px 10px; border-radius: 999px; transition: color .15s ease, background .15s ease; }
+      .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); background: var(--them); }
+      .theme-btn { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--muted); margin-left: 4px; }
+      .theme-btn:hover { background: var(--them); color: var(--ink); }
       .theme-btn svg { width: 18px; height: 18px; }
       .icon-moon { display: none; }
       html[data-theme="dark"] .icon-sun { display: none; }
       html[data-theme="dark"] .icon-moon { display: block; }
-      #progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--f-blue); }
+      #progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--me); }
 
-      /* ---------- hero ---------- */
-      .hero { padding-top: clamp(48px, 9vw, 112px); }
-      .hero h1 { margin: 0; font-weight: 400; }
-      .h1-name { display: block; font: 500 16px/1.4 var(--sans); color: var(--graphite); margin-bottom: 18px; }
-      .h1-line {
-        display: block; max-width: 17ch; font: 500 clamp(40px, 6.4vw, 78px)/1.03 var(--serif);
-        letter-spacing: -0.022em; text-wrap: balance; font-variation-settings: "opsz" 60;
-      }
-      .intro { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; margin-top: clamp(32px, 5vw, 56px); max-width: 52rem; }
-      .intro p { margin: 0 0 18px; max-width: var(--text); font-size: 18px; color: var(--graphite); }
-      .intro p b { color: var(--ink); font-weight: 500; }
-      .avatar { width: 132px; height: 132px; border-radius: 4px; object-fit: cover; background: var(--paper-2); display: block; }
-      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
-        font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--rule); color: var(--ink);
-        transition: background .15s ease, border-color .15s ease;
-      }
-      .btn:hover { border-color: var(--ink); }
-      .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-      .btn.solid:hover { background: var(--f-blue); border-color: var(--f-blue); }
-      .btn svg { width: 16px; height: 16px; }
+      /* ---------- hero: the opening chat ---------- */
+      .hello { padding-top: clamp(40px, 8vw, 88px); }
+      .profile { display: flex; align-items: center; gap: 16px; }
+      .face { position: relative; flex: none; }
+      .face img { display: block; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; background: var(--them); }
+      .face::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 15px; height: 15px; border-radius: 50%; background: var(--online); border: 3px solid var(--bg); }
+      .profile h1 { margin: 0; font-size: clamp(26px, 4vw, 32px); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; }
+      .profile p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+      .day { text-align: center; font-size: 13px; color: var(--muted); margin: 36px 0 14px; }
+      .thread { display: flex; flex-direction: column; gap: 6px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .msg { margin: 0; max-width: min(30rem, 86%); padding: 11px 16px; border-radius: 22px; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+      .msg.me { align-self: flex-start; background: var(--me); color: var(--me-ink); border-bottom-left-radius: 8px; }
+      .msg.me + .msg.me { border-top-left-radius: 8px; }
+      .msg.them { align-self: flex-end; background: var(--them); color: var(--ink); border-bottom-right-radius: 8px; }
+      .msg.big { font-size: clamp(22px, 3.4vw, 28px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; padding: 14px 20px; }
+      .msg b { font-weight: 700; }
+      .thread { position: relative; }
+      .typing { position: absolute; left: 0; top: 0; display: none; gap: 5px; padding: 15px 18px; border-radius: 22px; border-bottom-left-radius: 8px; background: var(--them); }
+      .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite ease-in-out; }
+      .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+      @keyframes blink { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+      .js .thread.playing .msg.me, .js .thread.playing .replies { visibility: hidden; }
+      .js .thread .msg.pop { animation: bubble .32s cubic-bezier(.3,1.3,.5,1); transform-origin: left bottom; }
+      .js .thread .msg.them.pop { transform-origin: right bottom; }
+      @keyframes bubble { from { opacity: 0; transform: scale(.85) translateY(6px); } to { opacity: 1; transform: none; } }
+      .replies { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+      .reply { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--me); color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; transition: background .15s ease, color .15s ease; }
+      html[data-theme="light"] .reply { color: var(--me); }
+      .reply:hover { background: var(--me); color: var(--me-ink) !important; }
 
-      /* ---------- fiber breakout: the hero's signature, doubles as the index ---------- */
-      .breakout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); margin-top: clamp(48px, 7vw, 88px); }
-      .breakout svg { display: block; width: 100%; height: 280px; overflow: visible; }
-      .sheath { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
-      .boot { fill: var(--ink); }
-      .strand { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; transition: stroke-width .2s ease; }
-      .pulse { fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-dasharray: .05 1.05; stroke-dashoffset: .05; opacity: 0; }
-      .breakout svg .on .strand { stroke-width: 5; }
-      .breakout svg .on .pulse { opacity: .9; animation: travel .9s linear infinite; }
-      @keyframes travel { from { stroke-dashoffset: .05; } to { stroke-dashoffset: -1.05; } }
-      .ports { list-style: none; margin: 0; padding: 0; }
-      .ports li { height: 56px; display: flex; align-items: center; }
-      .ports a {
-        display: flex; align-items: center; gap: 14px; width: 100%; height: 44px; text-decoration: none;
-        font: 500 20px/1 var(--serif); color: var(--ink);
-      }
-      .ports .jack { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--c); background: var(--paper); transition: background .2s ease; }
-      .ports a:hover .jack, .ports a:focus-visible .jack { background: var(--c); }
-      .ports .hint { margin-left: auto; font: 400 14px/1 var(--sans); color: var(--graphite); }
-      .js .sheath { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .55s cubic-bezier(.5,0,.2,1) .15s forwards; }
-      .js .strand { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .8s cubic-bezier(.3,0,.2,1) forwards; animation-delay: calc(.6s + var(--i) * 70ms); }
-      .js .boot { opacity: 0; animation: appear .2s ease .62s forwards; }
-      .js .ports .jack { transform: scale(0); animation: pop .3s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay: calc(1.25s + var(--i) * 70ms); }
-      @keyframes draw { to { stroke-dashoffset: 0; } }
-      @keyframes appear { to { opacity: 1; } }
-      @keyframes pop { to { transform: scale(1); } }
+      /* ---------- section headings ---------- */
+      .sec { padding-top: clamp(80px, 12vw, 128px); }
+      .sec h2 { margin: 0 0 8px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 750; letter-spacing: -0.025em; line-height: 1.15; }
+      .sec .lede { margin: 0 0 28px; color: var(--muted); max-width: 36rem; }
 
-      /* ---------- sections: each one keeps its strand color down the left edge ---------- */
-      .sec { position: relative; padding: clamp(72px, 10vw, 128px) 0 0; }
-      .sec > .shell { position: relative; }
-      .sec-head { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(28px, 4vw, 44px); }
-      .sec-head::before { content: ""; flex: none; width: 36px; height: 3px; border-radius: 2px; background: var(--c); }
-      .sec-head h2 { margin: 0; font: 500 clamp(28px, 3.4vw, 38px)/1.15 var(--serif); letter-spacing: -0.015em; }
-      .sec-note { margin: -16px 0 36px; color: var(--graphite); max-width: var(--text); }
+      /* ---------- story: a sideways timeline you can drag ---------- */
+      .story-wrap { position: relative; }
+      .story { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px max(20px, calc((100vw - var(--col)) / 2 + 20px)) 24px; scrollbar-width: none; cursor: grab; }
+      .story::-webkit-scrollbar { display: none; }
+      .story.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+      .chapter { flex: none; width: min(320px, 82vw); scroll-snap-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 22px; display: flex; flex-direction: column; }
+      .chapter.now { border-style: dashed; border-width: 1.5px; background: transparent; }
+      .chapter .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+      .chapter .year { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+      .chapter img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+      .chapter h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+      .chapter .role { margin: 2px 0 12px; font-size: 14px; color: var(--muted); }
+      .chapter p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+      .chapter p b { color: var(--ink); font-weight: 700; }
+      .story-nav { display: flex; gap: 8px; justify-content: flex-end; margin-top: -4px; }
+      .story-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); background: var(--surface); }
+      .story-nav button:hover { color: var(--ink); border-color: var(--muted); }
+      .story-nav svg { width: 18px; height: 18px; }
 
-      /* ---------- case studies ---------- */
-      .case { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); padding-bottom: clamp(48px, 7vw, 80px); }
-      .case + .case { border-top: 1px solid var(--rule); padding-top: clamp(48px, 7vw, 80px); }
-      .case h3 { margin: 0 0 6px; font: 500 clamp(24px, 2.6vw, 30px)/1.2 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
-      .case .where { margin: 0 0 22px; font-size: 15px; color: var(--graphite); }
-      .case p { margin: 0 0 16px; max-width: var(--text); }
-      .case .tools { font-size: 15px; color: var(--graphite); margin-top: 22px; }
-      .case .tools b { color: var(--ink); font-weight: 500; }
-      .spec { margin: 0; border-top: 2px solid var(--ink); align-self: start; }
-      .spec > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); }
-      .spec dt { font-size: 15px; color: var(--graphite); }
-      .spec dd { margin: 0; text-align: right; font: 600 22px/1.2 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
-      .spec dd small { display: block; font: 400 13px/1.4 var(--sans); color: var(--graphite); margin-top: 2px; }
-      .spec-cap { font-size: 13px; color: var(--graphite); margin: 10px 0 0; }
-      .case-media { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper-2); align-self: start; }
-      .case-media img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-      .case-media:hover img { transform: scale(1.02); }
-      .case .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      /* ---------- things I made: a pinned-up wall ---------- */
+      .made { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+      .thing { display: block; text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px 10px 16px; text-decoration: none; transform: rotate(var(--r, 0deg)); transition: transform .25s cubic-bezier(.3,1.3,.5,1), box-shadow .25s ease; cursor: pointer; }
+      .thing:nth-child(1) { --r: -1.2deg; } .thing:nth-child(2) { --r: 1deg; } .thing:nth-child(3) { --r: .8deg; } .thing:nth-child(4) { --r: -.9deg; }
+      .thing:hover, .thing:focus-visible { transform: rotate(0deg) translateY(-4px); box-shadow: 0 14px 30px -12px rgba(15, 20, 35, .25); }
+      .thing .shot { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--them); }
+      .thing .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .thing .only-dark { display: none !important; }
+      html[data-theme="dark"] .thing .only-dark { display: block !important; }
+      html[data-theme="dark"] .thing .only-light { display: none !important; }
+      .thing h3 { margin: 14px 6px 4px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+      .thing p { margin: 0 6px; font-size: 15px; color: var(--muted); line-height: 1.5; }
+      .thing .go { display: inline-block; margin: 10px 6px 0; font-size: 14px; font-weight: 600; color: var(--accent); }
 
-      /* ---------- experience and education: a real timeline ---------- */
-      .path { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); }
-      .path h3 { margin: 0 0 8px; font: 500 15px/1.4 var(--sans); color: var(--graphite); }
-      .stop { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--rule); }
-      .stop img { width: 40px; height: 40px; border-radius: 6px; background: #fff; object-fit: contain; }
-      .stop .when { display: block; font-size: 14px; color: var(--graphite); font-variant-numeric: tabular-nums; }
-      .stop .org { display: block; font: 600 19px/1.3 var(--serif); margin: 2px 0; }
-      .stop .role { display: block; font-size: 15px; color: var(--graphite); }
-      .stop ul { margin: 10px 0 0; padding-left: 18px; font-size: 15px; color: var(--graphite); }
-      .stop li { margin-bottom: 4px; }
-      .toolkit { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); max-width: 52rem; }
-      .toolkit h3 { margin: 0 0 6px; font: 500 15px/1.4 var(--sans); color: var(--graphite); }
-      .toolkit p { margin: 0; font: 500 20px/1.55 var(--serif); }
+      /* ---------- certifications and tools ---------- */
+      .certs { display: grid; gap: 12px; }
+      .cert { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+      .cert img { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+      .cert h3 { margin: 0; font-size: 17px; font-weight: 700; }
+      .cert .by { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+      .cert ul { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+      .cert li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+      .cert li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+      .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding: 0; list-style: none; }
+      .tools li { padding: 7px 14px; border-radius: 999px; background: var(--them); font-size: 15px; font-weight: 500; }
 
-      /* ---------- certifications ---------- */
-      .certs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); }
-      .cert { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; border-top: 2px solid var(--ink); padding-top: 20px; }
-      .cert img { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; background: #fff; }
-      .cert h3 { margin: 0; font: 600 21px/1.25 var(--serif); }
-      .cert .by { margin: 4px 0 14px; font-size: 15px; color: var(--graphite); }
-      .cert ul { list-style: none; margin: 0; padding: 0; }
-      .cert li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 15px; }
-      .cert li span:last-child { color: var(--graphite); font-variant-numeric: tabular-nums; }
+      /* ---------- contact: write the first message ---------- */
+      .compose { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 18px; }
+      .compose .thread { margin-bottom: 14px; }
+      .compose form { display: flex; align-items: flex-end; gap: 10px; border: 1px solid var(--line); border-radius: 22px; padding: 6px 6px 6px 16px; background: var(--bg); }
+      .compose form:focus-within { border-color: var(--me); }
+      .compose textarea { flex: 1; min-height: 28px; max-height: 160px; resize: none; border: 0; outline: 0; background: transparent; padding: 7px 0; line-height: 1.45; font-size: 16px; }
+      .compose textarea::placeholder { color: var(--muted); }
+      .send { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--me); color: var(--me-ink); display: grid; place-items: center; transition: transform .15s ease; }
+      .send:hover { transform: scale(1.06); }
+      .send svg { width: 18px; height: 18px; }
+      .compose .hint { margin: 10px 4px 0; font-size: 13px; color: var(--muted); }
+      .compose .err { color: #c0362c; }
+      html[data-theme="dark"] .compose .err { color: #ff8a80; }
+      .elsewhere { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 15px; }
+      .elsewhere a, .elsewhere button { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+      .elsewhere a:hover, .elsewhere button:hover { color: var(--ink); }
+      .foot { margin-top: clamp(80px, 12vw, 120px); border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
 
-      /* ---------- writing list (home and blog) ---------- */
-      .posts { border-top: 1px solid var(--rule); }
-      .post-item {
-        display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 24px; align-items: baseline; width: 100%;
-        text-align: left; padding: 20px 0; border-bottom: 1px solid var(--rule); cursor: pointer;
-      }
-      .post-item .post-date { order: -1; font-size: 14px; color: var(--graphite); font-variant-numeric: tabular-nums; }
-      .post-item .post-title { font: 500 clamp(19px, 2vw, 23px)/1.3 var(--serif); letter-spacing: -0.005em; transition: color .15s ease; }
-      .post-item:hover .post-title { color: var(--link); }
-      .more { margin-top: 24px; }
-
-      /* ---------- contact ---------- */
-      .contact { padding-bottom: clamp(72px, 10vw, 120px); }
-      .contact p { max-width: var(--text); color: var(--graphite); margin: 0 0 28px; }
-      .mail { display: inline-block; font: 500 clamp(28px, 5vw, 56px)/1.1 var(--serif); letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; text-decoration-color: var(--f-slate); word-break: break-word; }
-      .mail:hover { text-decoration-color: var(--ink); }
-      .elsewhere { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 32px; font-size: 16px; }
-      .elsewhere a { color: var(--graphite); text-underline-offset: 3px; }
-      .elsewhere a:hover { color: var(--ink); }
-      .foot { border-top: 1px solid var(--rule); padding: 22px 0 40px; font-size: 14px; color: var(--graphite); }
+      .toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 14px; padding: 10px 16px; border-radius: 999px; transition: opacity .2s ease, transform .2s ease; }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
       /* ---------- blog and articles ---------- */
       .wrap { max-width: 46rem; margin: 0 auto; padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 32px) 120px; }
-      .blog-head h1 { margin: 0 0 36px; font: 500 clamp(36px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -0.02em; }
+      .blog-head h1 { margin: 0 0 36px; font: 500 clamp(36px, 5vw, 56px)/1.05 var(--font); letter-spacing: -0.02em; }
       #view-blog .wrap { max-width: 52rem; }
-      .back-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: var(--graphite); }
+      .back-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: var(--muted); }
       .back-btn:hover { color: var(--ink); }
       .back-btn svg { width: 16px; height: 16px; }
-      .article-head { margin-top: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
-      .article-head h1 { margin: 0 0 12px; font: 500 clamp(32px, 4.6vw, 48px)/1.12 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
-      .article-head .post-date { font-size: 15px; color: var(--graphite); }
+      .article-head { margin-top: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+      .article-head h1 { margin: 0 0 12px; font: 500 clamp(32px, 4.6vw, 48px)/1.12 var(--font); letter-spacing: -0.02em; text-wrap: balance; }
+      .article-head .post-date { font-size: 15px; color: var(--muted); }
       .article-body { margin-top: 32px; }
       .article-body p, .article-body ul { font-size: 18px; line-height: 1.7; margin: 0 0 20px; }
       .article-body ul { padding-left: 22px; }
       .article-body li { margin-bottom: 8px; }
-      .article-body h2 { font: 600 clamp(24px, 2.6vw, 28px)/1.25 var(--serif); letter-spacing: -0.01em; margin: 48px 0 14px; }
-      .article-body a { color: var(--link); text-underline-offset: 3px; }
+      .article-body h2 { font: 600 clamp(24px, 2.6vw, 28px)/1.25 var(--font); letter-spacing: -0.01em; margin: 48px 0 14px; }
+      .article-body a { color: var(--accent); text-underline-offset: 3px; }
       .article-body b { font-weight: 600; }
-      .article-body code { font-family: var(--mono); font-size: .84em; background: var(--paper-2); padding: 2px 6px; border-radius: 4px; }
+      .article-body code { font-family: var(--mono); font-size: .84em; background: var(--them); padding: 2px 6px; border-radius: 4px; }
       .article-body .fig { margin: 8px 0 32px; }
-      .article-body .fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper-2); cursor: zoom-in; }
-      .article-body .fig figcaption { margin-top: 10px; font-size: 14px; color: var(--graphite); line-height: 1.5; }
+      .article-body .fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: var(--them); cursor: zoom-in; }
+      .article-body .fig figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
       .fig.themed .only-light { display: none; }
       html[data-theme="light"] .fig.themed .only-dark { display: none; }
       html[data-theme="light"] .fig.themed .only-light { display: block; }
       .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .fig-grid img { aspect-ratio: 4 / 3; object-fit: cover; }
-      .diagram { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-2); padding: 8px; }
-      .diagram .d-box { fill: var(--paper); stroke: var(--f-slate); stroke-width: 1; }
-      .diagram .d-accent { stroke: var(--f-blue); stroke-width: 1.6; }
+      .diagram { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--them); padding: 8px; }
+      .diagram .d-box { fill: var(--bg); stroke: var(--muted); stroke-width: 1; }
+      .diagram .d-accent { stroke: var(--accent); stroke-width: 1.6; }
       .diagram .d-small { stroke-dasharray: 3 3; }
-      .diagram .d-zone { fill: none; stroke: var(--rule); stroke-width: 1.2; stroke-dasharray: 6 5; }
-      .diagram .d-zone-label { font: 500 11px var(--sans); fill: var(--graphite); }
-      .diagram .d-t { font: 600 13px var(--sans); fill: var(--ink); text-anchor: middle; }
-      .diagram .d-s { font: 400 11px var(--mono); fill: var(--graphite); text-anchor: middle; }
-      .diagram .d-line { fill: none; stroke: var(--graphite); stroke-width: 1.3; }
+      .diagram .d-zone { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 6 5; }
+      .diagram .d-zone-label { font: 500 11px var(--font); fill: var(--muted); }
+      .diagram .d-t { font: 600 13px var(--font); fill: var(--ink); text-anchor: middle; }
+      .diagram .d-s { font: 400 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+      .diagram .d-line { fill: none; stroke: var(--muted); stroke-width: 1.3; }
       .diagram .d-dash { stroke-dasharray: 5 4; animation: dash-flow 1.2s linear infinite; }
-      .diagram .d-arrowhead { fill: var(--graphite); }
+      .diagram .d-arrowhead { fill: var(--muted); }
       @keyframes dash-flow { to { stroke-dashoffset: -18; } }
       .link-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
-      .link-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 6px; text-decoration: none !important; color: var(--ink) !important; transition: border-color .15s ease; }
+      .link-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none !important; color: var(--ink) !important; transition: border-color .15s ease; }
       .link-card:hover { border-color: var(--ink); }
-      .lc-icon { flex: none; width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; background: var(--paper-2); }
+      .lc-icon { flex: none; width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; background: var(--them); }
       .lc-icon svg { width: 17px; height: 17px; }
       .lc-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
       .lc-title { font-size: 15px; font-weight: 500; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .lc-host { font-size: 13px; color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .lc-arrow { flex: none; width: 15px; height: 15px; color: var(--graphite); }
+      .lc-host { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lc-arrow { flex: none; width: 15px; height: 15px; color: var(--muted); }
       .lightbox { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 4vw; background: rgba(10,18,24,.7); opacity: 0; pointer-events: none; transition: opacity .2s ease; cursor: zoom-out; }
       .lightbox.open { opacity: 1; pointer-events: auto; }
       .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 6px; }
 
       /* code blocks with VS Code (Dark+ / Light+) colors */
-      .codebox { margin: 0 0 24px; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: var(--code-bg); }
-      .codebox-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--rule); background: var(--code-bar); }
+      .codebox { margin: 0 0 24px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--code-bg); }
+      .codebox-bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--code-bar); }
       .codebox-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
       .codebox-bar i:nth-child(1) { background: #ff5f57; } .codebox-bar i:nth-child(2) { background: #febc2e; } .codebox-bar i:nth-child(3) { background: #28c840; }
       .codebox-bar span { margin-left: 8px; font: 500 12px var(--mono); color: var(--c-label); }
@@ -297,37 +258,32 @@
       .tk-var { color: var(--c-var); } .tk-type { color: var(--c-type); } .tk-prompt { color: var(--c-prompt); user-select: none; }
       .tk-flag { color: var(--c-flag); }
 
-      .toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 14px; padding: 10px 16px; border-radius: 999px; transition: opacity .2s ease, transform .2s ease; }
-      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- blog list ---------- */
+      .posts { display: grid; gap: 10px; }
+      .post-item { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+      .post-item:hover { border-color: var(--muted); transform: translateY(-2px); }
+      .post-item .post-date { order: -1; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .post-item .post-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
+      #view-blog .wrap { max-width: var(--col); }
+      .blog-head h1, .article-head h1 { font-weight: 750 !important; letter-spacing: -0.03em !important; }
+      .article-body h2 { font-weight: 750 !important; letter-spacing: -0.02em !important; }
 
       /* ---------- responsive ---------- */
-      @media (max-width: 860px) {
-        .case, .path, .certs { grid-template-columns: 1fr; }
-        .case-media { order: -1; }
-      }
-      @media (max-width: 720px) {
+      @media (max-width: 640px) {
         body { font-size: 16px; }
-        .nav .nav-work { display: none; }
-        .intro { grid-template-columns: 1fr; gap: 0; }
-        .avatar { width: 96px; height: 96px; order: -1; margin-bottom: 24px; }
-        .intro p { font-size: 17px; }
-        .breakout { grid-template-columns: 1fr; }
-        .breakout svg { display: none; }
-        .ports li { height: auto; border-top: 1px solid var(--rule); }
-        .ports li:last-child { border-bottom: 1px solid var(--rule); }
-        .ports a { height: 56px; font-size: 19px; }
-        .sec-note { margin-left: 0; }
-        .post-item { grid-template-columns: 1fr; gap: 4px; }
-        .article-body p, .article-body ul { font-size: 17px; }
+        .nav .wide { display: none; }
+        .made { grid-template-columns: 1fr; }
+        .msg { font-size: 16px; }
         .link-cards, .fig-grid { grid-template-columns: 1fr; }
+        .article-body p, .article-body ul { font-size: 17px; }
       }
-      @media (max-width: 380px) { .nav { gap: 12px; } .brand { font-size: 16px; } }
+      @media (max-width: 380px) { .brand span { display: none; } }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .js .sheath, .js .strand, .js .boot, .js .ports .jack { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
-        .breakout svg .on .pulse { animation: none; opacity: 0; }
-        .diagram .d-dash { animation: none; }
-        .case-media:hover img { transform: none; }
+        .js .thread .msg.pop { animation: none; }
+        .typing i, .diagram .d-dash { animation: none; }
+        .thing, .thing:hover { transform: none; transition: none; }
       }
     </style>
     <script defer src="/_vercel/insights/script.js"></script>
@@ -337,10 +293,11 @@
     <div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
 
     <header class="topbar" id="topbar">
-      <div class="shell">
-        <a class="brand" href="/" data-goto="home">Bahar Rizqi Patria</a>
+      <div class="bar">
+        <a class="brand" href="/" data-goto="home"><img src="/assets/foto-bahar-light.webp" width="30" height="30" alt="" /><span>Bahar</span></a>
         <nav class="nav" aria-label="Main navigation">
-          <a class="nav-work" href="/#work" data-jump="work">Work</a>
+          <a class="wide" href="/#story" data-jump="story">Story</a>
+          <a class="wide" href="/#made" data-jump="made">Made</a>
           <a href="/blog" data-goto="blog">Writing</a>
           <a href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener">CV</a>
           <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark theme">
@@ -355,192 +312,163 @@
     <!-- ================= HOME ================= -->
     <main class="view active" id="view-home">
 
-      <section class="hero shell" aria-labelledby="h-hero">
-        <h1 id="h-hero">
-          <span class="h1-name">Bahar Rizqi Patria, IP network engineer</span>
-          <span class="h1-line">Network Engineer behind the links you never notice, because they never fail.</span>
-        </h1>
-        <div class="intro">
+      <!-- HELLO: the opening chat -->
+      <section class="hello col" aria-labelledby="h-hello">
+        <div class="profile">
+          <div class="face"><img src="/assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" /></div>
           <div>
-            <p>I got into networking at SMK Negeri 1 Bukateja in 2020. That curiosity took me to Telkom Indonesia, then to Politeknik Negeri Semarang, then to Weave, where I helped move a B2B network onto MPLS across <b>17 stations</b> and kept watch over <b>1,680 devices</b>.</p>
-            <p>Right now I'm working on a final project that brings AI into computer networking.</p>
-            <div class="actions">
-              <a class="btn solid" href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener">Read my CV</a>
-              <a class="btn" href="mailto:careerbahar@gmail.com">Email me</a>
-            </div>
+            <h1 id="h-hello">Bahar Rizqi Patria</h1>
+            <p>IP network engineer, telecom student</p>
           </div>
-          <img class="avatar" src="/assets/foto-bahar-light.webp" width="240" height="240" fetchpriority="high" decoding="async" alt="Photo of Bahar Rizqi Patria" />
         </div>
-
-        <div class="breakout">
-          <svg viewBox="0 0 600 280" aria-hidden="true" id="breakout-svg">
-            <path class="sheath" pathLength="1" d="M0 140 H190" />
-            <rect class="boot" x="186" y="128" width="26" height="24" rx="3" />
-            <g data-port="work" style="--c: var(--f-blue); --i: 0"><path class="strand" pathLength="1" d="M212 140 C320 140 330 28 440 28 H600" /><path class="pulse" pathLength="1" d="M212 140 C320 140 330 28 440 28 H600" /></g>
-            <g data-port="path" style="--c: var(--f-orange); --i: 1"><path class="strand" pathLength="1" d="M212 140 C320 140 330 84 440 84 H600" /><path class="pulse" pathLength="1" d="M212 140 C320 140 330 84 440 84 H600" /></g>
-            <g data-port="certs" style="--c: var(--f-green); --i: 2"><path class="strand" pathLength="1" d="M212 140 H600" /><path class="pulse" pathLength="1" d="M212 140 H600" /></g>
-            <g data-port="writing" style="--c: var(--f-brown); --i: 3"><path class="strand" pathLength="1" d="M212 140 C320 140 330 196 440 196 H600" /><path class="pulse" pathLength="1" d="M212 140 C320 140 330 196 440 196 H600" /></g>
-            <g data-port="contact" style="--c: var(--f-slate); --i: 4"><path class="strand" pathLength="1" d="M212 140 C320 140 330 252 440 252 H600" /><path class="pulse" pathLength="1" d="M212 140 C320 140 330 252 440 252 H600" /></g>
-          </svg>
-          <nav aria-label="Sections on this page">
-            <ul class="ports">
-              <li><a href="/#work" data-jump="work" data-port="work" style="--c: var(--f-blue); --i: 0"><span class="jack" aria-hidden="true"></span>Selected work<span class="hint">2</span></a></li>
-              <li><a href="/#path" data-jump="path" data-port="path" style="--c: var(--f-orange); --i: 1"><span class="jack" aria-hidden="true"></span>Experience<span class="hint">since 2020</span></a></li>
-              <li><a href="/#certs" data-jump="certs" data-port="certs" style="--c: var(--f-green); --i: 2"><span class="jack" aria-hidden="true"></span>Certifications<span class="hint">CCNA, BNSP</span></a></li>
-              <li><a href="/#writing" data-jump="writing" data-port="writing" style="--c: var(--f-brown); --i: 3"><span class="jack" aria-hidden="true"></span>Writing<span class="hint">4 posts</span></a></li>
-              <li><a href="/#contact" data-jump="contact" data-port="contact" style="--c: var(--f-slate); --i: 4"><span class="jack" aria-hidden="true"></span>Contact</a></li>
-            </ul>
-          </nav>
-        </div>
-      </section>
-
-      <!-- SELECTED WORK -->
-      <section class="sec" id="work" style="--c: var(--f-blue)" aria-labelledby="h-work">
-        <div class="shell">
-          <div class="sec-head"><h2 id="h-work">Selected work</h2></div>
-
-          <article class="case">
-            <div>
-              <h3>Moving Viberlink's B2B network onto MPLS</h3>
-              <p class="where">Weave (PT Integrasi Jaringan Ekosistem), IP Network Engineer Support, Feb to Sep 2026</p>
-              <p>Viberlink's B2B customers ran on MikroTik CRS326 and H3C switches spread across station sites in Jabodetabek, Bandung, Sukabumi, and Cianjur. We moved them to Huawei and Nokia MPLS, one site at a time, with every cutover done inside the 00:00 to 04:00 WIB maintenance window so customers never felt it.</p>
-              <p>Alongside the migration I ran ATP, tracing, and validation on the core fiber between stations, allocated FWA MPLS ports to connect IRA routers to gNBs, and built a monitoring stack on Proxmox VE with LibreNMS and Zabbix. I was also trusted as the standby link PIC for the Grand Launching of Internet Rakyat at Surabaya Gubeng.</p>
-              <p class="tools"><b>Tools:</b> MPLS, Huawei, Nokia, MikroTik, Proxmox VE, LibreNMS, Zabbix</p>
-            </div>
-            <div>
-              <dl class="spec">
-                <div><dt>Station sites migrated</dt><dd>17</dd></div>
-                <div><dt>Devices monitored</dt><dd>1,680</dd></div>
-                <div><dt>Core fiber links validated</dt><dd>36</dd></div>
-                <div><dt>Cutover window</dt><dd>00:00 to 04:00<small>WIB, every site</small></dd></div>
-                <div><dt>Platform</dt><dd>Huawei, Nokia<small>from MikroTik and H3C</small></dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="case">
-            <div>
-              <h3>Louvre Workspace</h3>
-              <p class="where">Personal project, Nov 2026 to now</p>
-              <p>My personal workspace on a self-hosted VPS that brings all my projects under one domain.</p>
-              <p class="tools"><b>Built with:</b> Next.js, FastAPI, React, a VPS</p>
-              <div class="links">
-                <a class="btn" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">Visit louvre.my.id</a>
-                <a class="btn" href="https://github.com/bahawww/louvre-site" target="_blank" rel="noopener noreferrer">View the source</a>
-              </div>
-            </div>
-            <a class="case-media" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-              <img src="/assets/projects/louvre-workspace-v5.webp" srcset="/assets/projects/louvre-workspace-v5-800.webp 800w, /assets/projects/louvre-workspace-v5.webp 1600w" sizes="(max-width: 860px) 100vw, 460px" width="1600" height="900" alt="" loading="lazy" decoding="async" />
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE AND EDUCATION -->
-      <section class="sec" id="path" style="--c: var(--f-orange)" aria-labelledby="h-path">
-        <div class="shell">
-          <div class="sec-head"><h2 id="h-path">Experience</h2></div>
-          <div class="path">
-            <div>
-              <h3>Work</h3>
-              <div class="stop">
-                <img src="/assets/logo/weave.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div>
-                  <span class="when">Feb 2026 to Sep 2026</span>
-                  <span class="org">Weave</span>
-                  <span class="role">IP Network Engineer Support</span>
-                </div>
-              </div>
-              <div class="stop">
-                <img src="/assets/logo/telkom.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div>
-                  <span class="when">Jan 2022 to Jul 2022</span>
-                  <span class="org">Telkom Indonesia</span>
-                  <span class="role">Operations Support</span>
-                  <ul><li>Distributed daily work orders to field technicians for IndiHome installs and dismantling.</li><li>Kept the office IT running, from operating systems to hardware.</li></ul>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3>Education</h3>
-              <div class="stop">
-                <img src="/assets/logo/polines.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div>
-                  <span class="when">Aug 2023 to now</span>
-                  <span class="org">Politeknik Negeri Semarang</span>
-                  <span class="role">D4 Telecommunications Engineering, GPA 3.70 of 4.00</span>
-                </div>
-              </div>
-              <div class="stop">
-                <img src="/assets/logo/smkn1-bukateja.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div>
-                  <span class="when">Jul 2020 to May 2023</span>
-                  <span class="org">SMK Negeri 1 Bukateja</span>
-                  <span class="role">Computer and Network Engineering</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="toolkit">
-            <h3>What I work with</h3>
-            <p>MPLS, routing and switching, fiber optic, MikroTik, Cisco, Huawei, Nokia, Proxmox VE, Zabbix</p>
+        <p class="day" aria-hidden="true">Today 00:14</p>
+        <div class="thread playing" id="hello-thread" aria-live="polite">
+          <p class="msg me big">Hi, I'm Bahar 👋</p>
+          <p class="msg me">I'm the network engineer behind the links you never notice, because they never fail.</p>
+          <p class="msg me">This year I helped move a B2B network onto MPLS across <b>17 stations</b>. Most of it happened between midnight and 4 a.m., when nobody was using it.</p>
+          <p class="msg me">Right now I'm writing my final project on bringing AI into computer networking.</p>
+          <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="replies" id="replies">
+            <a class="reply" href="/#story" data-jump="story" data-say="How did you get into networking?">How did you get here?</a>
+            <a class="reply" href="/#made" data-jump="made" data-say="What have you built?">What have you built?</a>
+            <a class="reply" href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener">Can I see your CV?</a>
+            <a class="reply" href="/#contact" data-jump="contact" data-say="Let's talk!">Let's talk</a>
           </div>
         </div>
       </section>
 
-      <!-- CERTIFICATIONS -->
-      <section class="sec" id="certs" style="--c: var(--f-green)" aria-labelledby="h-certs">
-        <div class="shell">
-          <div class="sec-head"><h2 id="h-certs">Certifications</h2></div>
-          <div class="certs">
-            <article class="cert">
-              <img src="/assets/logo/ccna.webp" width="48" height="48" alt="" loading="lazy" decoding="async" />
-              <div>
-                <h3>Cisco Certified Network Associate</h3>
-                <p class="by">Cisco NetAcad</p>
-                <ul>
-                  <li><span>Enterprise Networking, Security, and Automation</span><span>2026</span></li>
-                  <li><span>Switching, Routing, and Wireless Essentials</span><span>2025</span></li>
-                  <li><span>Introduction to Networks</span><span>2024</span></li>
-                </ul>
-              </div>
+      <!-- STORY -->
+      <section class="sec" id="story" aria-labelledby="h-story">
+        <div class="col">
+          <h2 id="h-story">How I got here</h2>
+          <p class="lede">From a vocational school in Purbalingga to night cutovers across Jabodetabek and West Java. Drag sideways to follow along.</p>
+        </div>
+        <div class="story-wrap">
+          <div class="story" id="story-track" tabindex="0" aria-label="Timeline, scroll sideways">
+            <article class="chapter">
+              <div class="top"><span class="year">2020</span><img src="/assets/logo/smkn1-bukateja.webp" width="40" height="40" alt="" loading="lazy" /></div>
+              <h3>SMK Negeri 1 Bukateja</h3>
+              <p class="role">Computer and Network Engineering</p>
+              <p>Where it started: three years of computer and network engineering, from 2020 to 2023.</p>
             </article>
-            <article class="cert">
-              <img src="/assets/logo/bnsp.webp" width="48" height="48" alt="" loading="lazy" decoding="async" />
-              <div>
-                <h3>BNSP Professional Certification</h3>
-                <p class="by">Indonesian Professional Certification Authority</p>
-                <ul>
-                  <li><span>Radio Frequency Engineer, KKNI Level IV</span><span>2025</span></li>
-                  <li><span>Networking Support, KKNI Level II</span><span>2023</span></li>
-                </ul>
-              </div>
+            <article class="chapter">
+              <div class="top"><span class="year">2022</span><img src="/assets/logo/telkom.webp" width="40" height="40" alt="" loading="lazy" /></div>
+              <h3>Telkom Indonesia</h3>
+              <p class="role">Operations Support, Jan to Jul 2022</p>
+              <p>My first job. Every day I sent IndiHome install and dismantle work orders to field technicians, and kept the office IT running.</p>
+            </article>
+            <article class="chapter">
+              <div class="top"><span class="year">2023</span><img src="/assets/logo/polines.webp" width="40" height="40" alt="" loading="lazy" /></div>
+              <h3>Politeknik Negeri Semarang</h3>
+              <p class="role">D4 Telecommunications Engineering</p>
+              <p>GPA <b>3.70</b> so far. Picked up the CCNA track and two BNSP certifications along the way.</p>
+            </article>
+            <article class="chapter">
+              <div class="top"><span class="year">2026</span><img src="/assets/logo/weave.webp" width="40" height="40" alt="" loading="lazy" /></div>
+              <h3>Weave</h3>
+              <p class="role">IP Network Engineer Support, Feb to Sep 2026</p>
+              <p>Moved Viberlink's B2B network from MikroTik and H3C to Huawei and Nokia MPLS at <b>17 stations</b>, every cutover inside 00:00 to 04:00 WIB. Monitored <b>1,680 devices</b>, validated <b>36</b> core fiber links, and stood by as link PIC for the Internet Rakyat launch in Surabaya.</p>
+            </article>
+            <article class="chapter now">
+              <div class="top"><span class="year">Now</span></div>
+              <h3>Final project and Louvre</h3>
+              <p class="role">In progress</p>
+              <p>Writing my final project on AI in computer networking, and building Louvre, a self-hosted home for everything I make.</p>
             </article>
           </div>
         </div>
+        <div class="col story-nav">
+          <button type="button" data-dir="-1" aria-label="Previous chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
       </section>
 
-      <!-- WRITING -->
-      <section class="sec" id="writing" style="--c: var(--f-brown)" aria-labelledby="h-writing">
-        <div class="shell">
-          <div class="sec-head"><h2 id="h-writing">Writing</h2></div>
-          <p class="sec-note">Notes on the things I build, from networks to the apps that run on them.</p>
-          <div class="posts" id="home-posts"></div>
-          <div class="more"><button class="btn" type="button" data-goto="blog">See all posts</button></div>
+      <!-- THINGS I MADE -->
+      <section class="sec col" id="made" aria-labelledby="h-made">
+        <h2 id="h-made">Things I made</h2>
+        <p class="lede">Side projects that run on my own server. Each one has a write-up.</p>
+        <div class="made">
+          <a class="thing" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">
+            <span class="shot"><img src="/assets/projects/louvre-workspace-v5-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async" /></span>
+            <h3>Louvre Workspace</h3>
+            <p>My personal workspace on a self-hosted VPS that brings all my projects under one domain.</p>
+            <span class="go">Visit louvre.my.id</span>
+          </a>
+          <button class="thing" type="button" data-post="langit-jakarta">
+            <span class="shot"><img class="only-light" src="/assets/blog/udara-light.webp" alt="" loading="lazy" decoding="async" /><img class="only-dark" src="/assets/blog/udara-dark.webp" alt="" loading="lazy" decoding="async" /></span>
+            <h3>Langit Jakarta</h3>
+            <p>Jakarta air quality, from a class assignment to a service that retrains itself.</p>
+            <span class="go">Read the story</span>
+          </button>
+          <button class="thing" type="button" data-post="honest-football-models">
+            <span class="shot"><img class="only-light" src="/assets/blog/sport-light.webp" alt="" loading="lazy" decoding="async" /><img class="only-dark" src="/assets/blog/sport-dark.webp" alt="" loading="lazy" decoding="async" /></span>
+            <h3>Sport Louvre</h3>
+            <p>What a football dataset taught me about honest models.</p>
+            <span class="go">Read the story</span>
+          </button>
+          <button class="thing" type="button" data-post="logo-from-memory">
+            <span class="shot"><img class="only-light" src="/assets/blog/logo-export-light.webp" alt="" loading="lazy" decoding="async" /><img class="only-dark" src="/assets/blog/logo-export-dark.webp" alt="" loading="lazy" decoding="async" /></span>
+            <h3>The Louvre logo</h3>
+            <p>Designing a logo you can draw from memory.</p>
+            <span class="go">Read the story</span>
+          </button>
         </div>
+      </section>
+
+      <!-- CERTIFICATIONS AND TOOLS -->
+      <section class="sec col" id="certs" aria-labelledby="h-certs">
+        <h2 id="h-certs">Certified and equipped</h2>
+        <p class="lede">The paper that backs up the field work, and the gear I reach for.</p>
+        <div class="certs">
+          <article class="cert">
+            <img src="/assets/logo/ccna.webp" width="44" height="44" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3>Cisco Certified Network Associate</h3>
+              <p class="by">Cisco NetAcad</p>
+              <ul>
+                <li><span>Enterprise Networking, Security, and Automation</span><span>2026</span></li>
+                <li><span>Switching, Routing, and Wireless Essentials</span><span>2025</span></li>
+                <li><span>Introduction to Networks</span><span>2024</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="cert">
+            <img src="/assets/logo/bnsp.webp" width="44" height="44" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3>BNSP Professional Certification</h3>
+              <p class="by">Indonesian Professional Certification Authority</p>
+              <ul>
+                <li><span>Radio Frequency Engineer, KKNI Level IV</span><span>2025</span></li>
+                <li><span>Networking Support, KKNI Level II</span><span>2023</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <ul class="tools" aria-label="Tools">
+          <li>MPLS</li><li>Routing and switching</li><li>Fiber optic</li><li>MikroTik</li><li>Cisco</li><li>Huawei</li><li>Nokia</li><li>Proxmox VE</li><li>Zabbix</li>
+        </ul>
       </section>
 
       <!-- CONTACT -->
-      <section class="sec contact" id="contact" style="--c: var(--f-slate)" aria-labelledby="h-contact">
-        <div class="shell">
-          <div class="sec-head"><h2 id="h-contact">Contact</h2></div>
-          <p>Want to talk about a network, a role, or a project? Email is the fastest way to reach me. Click the address to copy it.</p>
-          <a class="mail copy-email" href="mailto:careerbahar@gmail.com">careerbahar@gmail.com</a>
-          <div class="elsewhere">
-            <a href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <section class="sec col" id="contact" aria-labelledby="h-contact">
+        <h2 id="h-contact">Say hi</h2>
+        <p class="lede">A network problem, a role, or just a hello. Email is the fastest way to reach me.</p>
+        <div class="compose">
+          <div class="thread" id="contact-thread">
+            <p class="msg me">Got something on your mind? Type it below and hit send. It opens in your email app, addressed to me.</p>
           </div>
+          <form id="compose-form" novalidate>
+            <label class="sr-only" for="compose-text">Your message to Bahar</label>
+            <textarea id="compose-text" rows="1" placeholder="Hi Bahar, I'd like to talk about…"></textarea>
+            <button class="send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+          </form>
+          <p class="hint" id="compose-hint">Or write to careerbahar@gmail.com directly.</p>
+        </div>
+        <div class="elsewhere">
+          <button type="button" class="copy-email" data-mail="careerbahar@gmail.com">Copy my email</button>
+          <a href="https://www.linkedin.com/in/careerbahar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/bahawww" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/baharzqi" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </section>
     </main>
@@ -746,8 +674,9 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
     </main>
 
 
+
     <footer class="foot">
-      <div class="shell">© 2026 Bahar Rizqi Patria. Built by hand, served from Vercel.</div>
+      <div class="col">© 2026 Bahar Rizqi Patria. Made by hand in Indonesia, served from Vercel.</div>
     </footer>
 
     <script>
@@ -755,10 +684,12 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         var root = document.documentElement;
         root.classList.add("js");
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function $(s, c) { return (c || document).querySelector(s); }
+        function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
 
         /* ----- theme: saved choice wins, otherwise follow the system (set in <head>) ----- */
         function saveTheme(t) { try { localStorage.setItem("theme", t); } catch (e) {} }
-        document.getElementById("theme-toggle").addEventListener("click", function () {
+        $("#theme-toggle").addEventListener("click", function () {
           var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
           saveTheme(next);
           if (reduce || !document.startViewTransition) { root.setAttribute("data-theme", next); return; }
@@ -773,17 +704,11 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           });
         });
 
-        /* ----- home writing list mirrors the blog index ----- */
-        var homePosts = document.getElementById("home-posts");
-        document.querySelectorAll("#view-blog .post-item").forEach(function (b) { homePosts.appendChild(b.cloneNode(true)); });
-
         /* ----- view switching (home / blog / article) ----- */
         var views = { home: "view-home", blog: "view-blog", article: "view-article" };
         function showPost(slug) {
           var found = false;
-          document.querySelectorAll("#view-article .post").forEach(function (a) {
-            var on = a.getAttribute("data-slug") === slug; a.hidden = !on; if (on) found = true;
-          });
+          $$("#view-article .post").forEach(function (a) { var on = a.getAttribute("data-slug") === slug; a.hidden = !on; if (on) found = true; });
           return found;
         }
         function current() {
@@ -792,7 +717,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         function go(name, slug, fromHistory, jump) {
           var path = name === "home" ? "/" : name === "article" ? "/blog/" + slug : "/" + name;
           if (!fromHistory && (location.pathname.replace(/\/$/, "") || "/") !== path) history.pushState({ view: name, slug: slug || null }, "", path);
-          if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
+          if (name === "article") document.title = ($('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
           else if (name === "blog") document.title = "Blog | Bahar Rizqi Patria";
           else document.title = "Bahar Rizqi Patria";
           var order = { home: 0, blog: 1, article: 2 }, cur = current();
@@ -800,7 +725,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           var targetY = order[name] < order[cur] ? (scrolls[name] || 0) : 0;
           function apply() {
             Object.keys(views).forEach(function (k) { document.getElementById(views[k]).classList.toggle("active", k === name); });
-            document.querySelectorAll(".nav [data-goto]").forEach(function (b) {
+            $$(".nav a[data-goto]").forEach(function (b) {
               var on = b.getAttribute("data-goto") === name || (name === "article" && b.getAttribute("data-goto") === "blog");
               if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
             });
@@ -817,29 +742,26 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
               { duration: 240, easing: "ease-in", pseudoElement: "::view-transition-old(root)" });
           });
         }
-        var booted = false, scrolls = {}, cameFromBlog = false;
-        document.querySelectorAll("[data-goto]").forEach(function (el) {
+        var booted = false, scrolls = {}, cameFromSite = false;
+        function jumpTo(id) {
+          if (current() === "home") { document.getElementById(id).scrollIntoView({ behavior: reduce ? "instant" : "smooth" }); history.replaceState(history.state, "", "/#" + id); }
+          else go("home", null, false, id);
+        }
+        $$("[data-goto]").forEach(function (el) {
           el.addEventListener("click", function (e) {
             e.preventDefault();
-            if (el.classList.contains("back-btn") && history.state && history.state.view === "article" && cameFromBlog) { history.back(); return; }
+            if (el.classList.contains("back-btn") && history.state && history.state.view === "article" && cameFromSite) { history.back(); return; }
             go(el.getAttribute("data-goto"));
           });
         });
-        document.querySelectorAll("[data-jump]").forEach(function (el) {
-          el.addEventListener("click", function (e) {
-            var id = el.getAttribute("data-jump");
-            if (current() === "home") { e.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); history.replaceState(history.state, "", "/#" + id); return; }
-            e.preventDefault(); go("home", null, false, id);
-          });
+        $$("[data-jump]:not([data-say])").forEach(function (el) {
+          el.addEventListener("click", function (e) { e.preventDefault(); jumpTo(el.getAttribute("data-jump")); });
         });
-        document.querySelectorAll("[data-post]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            var sl = el.getAttribute("data-post");
-            if (showPost(sl)) { cameFromBlog = true; go("article", sl); }
-          });
+        $$("[data-post]").forEach(function (el) {
+          el.addEventListener("click", function () { var sl = el.getAttribute("data-post"); if (showPost(sl)) { cameFromSite = true; go("article", sl); } });
         });
         function route() {
-          if (!(history.state && history.state.view === "article")) cameFromBlog = false;
+          if (!(history.state && history.state.view === "article")) cameFromSite = false;
           var h = location.hash.replace(/^#/, "");
           if (h === "blog" || h.indexOf("blog/") === 0) { history.replaceState(null, "", "/" + h); h = ""; }
           var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").replace(/^\//, "");
@@ -851,7 +773,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
         /* ----- top bar rule + reading progress ----- */
-        var bar = document.getElementById("progress"), topbar = document.getElementById("topbar");
+        var bar = $("#progress"), topbar = $("#topbar");
         function onScroll() {
           var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
           bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
@@ -859,44 +781,98 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         }
         window.addEventListener("scroll", onScroll, { passive: true });
 
-        /* ----- fiber breakout: pointing at a port lights its strand ----- */
-        var svg = document.getElementById("breakout-svg");
-        function layoutBreakout() {
-          var w = Math.round(svg.clientWidth); if (!w) return;
-          var fan = Math.min(190, w * 0.3), split = fan + 22, bend = Math.min(w - 20, split + Math.max(160, (w - split) * 0.45));
-          svg.setAttribute("viewBox", "0 0 " + w + " 280");
-          svg.querySelector(".sheath").setAttribute("d", "M0 140 H" + fan);
-          var boot = svg.querySelector(".boot"); boot.setAttribute("x", fan - 4);
-          var ys = { work: 28, path: 84, certs: 140, writing: 196, contact: 252 };
-          svg.querySelectorAll("g[data-port]").forEach(function (g) {
-            var y = ys[g.getAttribute("data-port")], mid = (split + bend) / 2;
-            var d = y === 140 ? "M" + split + " 140 H" + w : "M" + split + " 140 C" + mid + " 140 " + mid + " " + y + " " + bend + " " + y + " H" + w;
-            g.querySelectorAll("path").forEach(function (p) { p.setAttribute("d", d); });
-          });
+        /* ----- chat helpers ----- */
+        function bubble(thread, text, who, before) {
+          var p = document.createElement("p");
+          p.className = "msg " + who + " pop"; p.textContent = text;
+          thread.insertBefore(p, before || null);
+          return p;
         }
-        layoutBreakout();
-        if ("ResizeObserver" in window) new ResizeObserver(layoutBreakout).observe(svg);
-        document.querySelectorAll(".ports a").forEach(function (a) {
-          var g = svg.querySelector('g[data-port="' + a.getAttribute("data-port") + '"]');
-          function on() { g.classList.add("on"); }
-          function off() { g.classList.remove("on"); }
-          a.addEventListener("mouseenter", on); a.addEventListener("mouseleave", off);
-          a.addEventListener("focus", on); a.addEventListener("blur", off);
+
+        /* ----- the opening chat types itself out once ----- */
+        var hello = $("#hello-thread"), typing = $("#typing"), replies = $("#replies");
+        var msgs = $$(".msg.me", hello);
+        function finishHello() { msgs.forEach(function (m) { m.style.visibility = ""; }); typing.style.display = "none"; replies.style.visibility = ""; hello.classList.remove("playing"); }
+        var playHello = !reduce && location.pathname.replace(/\/$/, "") === "" && !location.hash;
+        try { if (sessionStorage.getItem("hello-played")) playHello = false; } catch (e) {}
+        if (!playHello) finishHello();
+        else {
+          msgs.forEach(function (m) { m.style.visibility = "hidden"; }); replies.style.visibility = "hidden"; hello.classList.remove("playing");
+          var i = 0;
+          (function next() {
+            if (i >= msgs.length) { typing.style.display = "none"; replies.style.visibility = ""; if (replies.animate) replies.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 300, easing: "ease-out" }); try { sessionStorage.setItem("hello-played", "1"); } catch (e) {} return; }
+            typing.style.top = msgs[i].offsetTop + "px"; typing.style.display = "flex";
+            setTimeout(function () {
+              typing.style.display = "none";
+              msgs[i].style.visibility = ""; msgs[i].classList.add("pop"); i++;
+              setTimeout(next, 260);
+            }, i === 0 ? 500 : Math.min(1100, 380 + msgs[i].textContent.length * 6));
+          })();
+          setTimeout(finishHello, 7000);
+        }
+
+        /* ----- quick replies: say it, then go there ----- */
+        $$(".reply[data-say]").forEach(function (r) {
+          r.addEventListener("click", function (e) {
+            e.preventDefault();
+            var said = r.getAttribute("data-said");
+            if (!said) { bubble(hello, r.getAttribute("data-say"), "them", replies); r.setAttribute("data-said", "1"); }
+            setTimeout(function () { jumpTo(r.getAttribute("data-jump")); }, said || reduce ? 0 : 420);
+          });
+        });
+
+        /* ----- story: drag sideways, or use the arrows ----- */
+        var track = $("#story-track"), drag = null;
+        track.addEventListener("pointerdown", function (e) {
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+          track.setPointerCapture(e.pointerId);
+        });
+        track.addEventListener("pointermove", function (e) {
+          if (!drag) return;
+          var dx = e.clientX - drag.x;
+          if (Math.abs(dx) > 3) { drag.moved = true; track.classList.add("dragging"); }
+          track.scrollLeft = drag.left - dx;
+        });
+        function endDrag() {
+          if (!drag) return;
+          drag = null; track.classList.remove("dragging");
+        }
+        track.addEventListener("pointerup", endDrag); track.addEventListener("pointercancel", endDrag);
+        $$(".story-nav button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var card = $(".chapter", track), step = card ? card.getBoundingClientRect().width + 16 : 320;
+            track.scrollBy({ left: step * Number(b.getAttribute("data-dir")), behavior: reduce ? "instant" : "smooth" });
+          });
+        });
+
+        /* ----- contact: compose a message, send it through email ----- */
+        var form = $("#compose-form"), text = $("#compose-text"), hint = $("#compose-hint"), cthread = $("#contact-thread");
+        var hintText = hint.textContent;
+        function grow() { text.style.height = "auto"; text.style.height = Math.min(text.scrollHeight, 160) + "px"; }
+        text.addEventListener("input", function () { grow(); if (hint.classList.contains("err")) { hint.classList.remove("err"); hint.textContent = hintText; } });
+        text.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); } });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var body = text.value.trim();
+          if (!body) { hint.textContent = "Type a message first, then press send."; hint.classList.add("err"); text.focus(); return; }
+          bubble(cthread, body, "them");
+          text.value = ""; grow();
+          setTimeout(function () { bubble(cthread, "Thanks! Your email app should open now. If it doesn't, write to careerbahar@gmail.com.", "me"); }, reduce ? 0 : 450);
+          setTimeout(function () { location.href = "mailto:careerbahar@gmail.com?subject=" + encodeURIComponent("Hi Bahar") + "&body=" + encodeURIComponent(body); }, reduce ? 0 : 700);
         });
 
         /* ----- copy email with toast ----- */
-        var toast = document.getElementById("toast"), toastT;
+        var toast = $("#toast"), toastT;
         function showToast(msg) {
           toast.textContent = msg; toast.classList.add("show");
           clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("show"); }, 1800);
         }
-        document.querySelectorAll(".copy-email").forEach(function (a) {
-          a.addEventListener("click", function (e) {
-            var mail = a.getAttribute("href").replace("mailto:", "");
-            if (navigator.clipboard && window.isSecureContext) {
-              e.preventDefault();
-              navigator.clipboard.writeText(mail).then(function () { showToast("Email copied"); }, function () { location.href = "mailto:" + mail; });
-            }
+        $$(".copy-email").forEach(function (a) {
+          a.addEventListener("click", function () {
+            var mail = a.getAttribute("data-mail");
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(function () { showToast("Email copied"); }, function () { location.href = "mailto:" + mail; });
+            else location.href = "mailto:" + mail;
           });
         });
 

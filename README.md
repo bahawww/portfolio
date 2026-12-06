@@ -10,33 +10,33 @@ Live: **https://baharzqi.vercel.app**
 
 | Bagian | Isi |
 |---|---|
-| Hero | Tagline besar, intro singkat, foto, tombol CV dan email, lalu *fiber breakout* sebagai indeks halaman |
-| Selected work | Studi kasus migrasi MPLS di Weave (dengan tabel spesifikasi) dan Louvre Workspace |
-| Experience | Riwayat kerja dan pendidikan, plus daftar perangkat yang dipakai |
-| Certifications | CCNA (Cisco NetAcad) dan BNSP |
-| Writing | Daftar artikel terbaru, diambil otomatis dari daftar blog |
-| Contact | Email besar (klik untuk menyalin), LinkedIn, GitHub, Instagram |
-| Blog | 4 artikel tentang proyek: Louvre, Sport Louvre, logo Louvre, Langit Jakarta |
+| Hello | Foto, nama, dan percakapan pembuka bergaya chat yang mengetik sendiri, plus tombol balasan cepat |
+| How I got here | Timeline 2020 sampai sekarang yang digeser ke samping (drag atau tombol panah) |
+| Things I made | Louvre Workspace, Langit Jakarta, Sport Louvre, logo Louvre; kartu membuka artikelnya |
+| Certified and equipped | CCNA, BNSP, dan perangkat yang dipakai |
+| Say hi | Kotak chat: pesan dikirim lewat aplikasi email pengunjung, plus salin email dan link sosial |
+| Blog | 4 artikel tentang proyek |
 
 Konten dalam bahasa Inggris, dengan tema terang dan gelap yang mengikuti pengaturan sistem.
 
-Versi desain sebelumnya (v1, gaya minimal dengan dock) disimpan di branch `v1-classic`.
+Versi desain sebelumnya disimpan di branch `v1-classic` (minimal dengan dock) dan `v2-editorial` (editorial dengan kode warna fiber).
 
 ## Desain
 
-Warna tiap section mengikuti kode warna serat optik TIA-598: biru (Selected work), oranye (Experience), hijau (Certifications), cokelat (Writing), abu (Contact). Di hero, satu kabel pecah menjadi lima strand berwarna yang masing-masing berakhir di link section tersebut. Strand digambar sekali saat halaman dibuka, dan menyala (ada pulsa cahaya berjalan) saat link-nya disorot.
+Motif chat dipakai di seluruh halaman, terinspirasi contoh portfolio di artikel Figma: form kontak bergaya pesan iOS (Marco Cornacchia), timeline karier menyamping (Mike Matas), dan elemen yang bisa digeser (Natalie Almosa). Font **Plus Jakarta Sans** dari foundry Indonesia Tokotype. Pesan pembuka hanya diputar sekali per sesi dan langsung tampil penuh kalau pengunjung memakai *reduce motion*.
 
 ## Teknologi
 
 - **Satu file `index.html`**: HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa build step, tanpa dependensi.
-- Font di-host sendiri (`assets/fonts`): **Source Serif 4** untuk judul dan **IBM Plex Sans** untuk teks, masing-masing satu file variable (sekitar 50 KB); kode memakai monospace sistem.
+- Font **Plus Jakarta Sans** variable di-host sendiri (`assets/fonts`, 27 KB, satu file untuk semua ketebalan); kode memakai monospace sistem.
 - Di-deploy di **Vercel** sebagai situs statis. Setiap push ke `main` otomatis deploy ke production.
 
 ## Fitur interaktif
 
-- **Fiber breakout** di hero: digambar ulang lewat JS sesuai lebar layar, jadi garisnya tidak gepeng. Di HP berubah menjadi daftar biasa.
-- **Motion blur** saat ganti tema dan saat pindah halaman (View Transitions API).
-- **Garis progres baca** di bawah top bar, dan garis batas top bar muncul saat halaman di-scroll.
+- **Chat pembuka** dengan indikator mengetik; tombol balasan cepat menambahkan bubble pengunjung lalu menggulir ke bagian yang dipilih.
+- **Timeline** yang bisa di-drag dengan mouse, digeser di HP, atau dipindah dengan tombol panah.
+- **Kotak kirim pesan** di kontak: validasi pesan kosong, Enter untuk kirim, lalu membuka email dengan isi pesan.
+- **Motion blur** saat ganti tema dan pindah halaman (View Transitions API), plus garis progres baca di top bar.
 - **Blog** dengan URL asli per artikel (`/blog/<slug>`), masing-masing punya halaman statis dengan judul dan deskripsi sendiri agar bisa diindeks Google. Link lama `#blog/<slug>` otomatis dialihkan. Tombol back browser kembali ke menu sebelumnya, dan posisi scroll daftar blog dipulihkan.
 - **Blok kode** dengan nomor baris, bingkai terminal, dan warna sintaks VS Code (Dark+ / Light+). Gambar artikel bisa diklik untuk diperbesar.
 
@@ -55,7 +55,7 @@ favicon.svg, .ico       simbol Louvre (dari repo louvre-logo)
 cv/                     CV PDF untuk tombol CV Review
 assets/
   foto-bahar-light.webp foto profil (dipakai di kedua tema)
-  fonts/                Source Serif 4 + IBM Plex Sans variable (woff2) + lisensi OFL
+  fonts/                Plus Jakarta Sans variable (woff2) + lisensi OFL
   logo/                 logo tempat kerja, kampus, dan sertifikasi (WebP 96 px)
   projects/             ilustrasi kartu proyek (1600 px + versi 800 px untuk HP)
   blog/                 gambar artikel (WebP), screenshot versi gelap dan terang
@@ -75,10 +75,10 @@ Pakai server (bukan `file://`) supaya `favicon.svg` dan link `/cv/...` ikut term
 
 | Mau mengubah | Cari di `index.html` |
 |---|---|
-| Tagline, intro | `<section class="hero` |
-| Studi kasus | `<!-- SELECTED WORK -->`, satu `<article class="case">` per studi kasus |
-| Pengalaman, pendidikan, perangkat | `<!-- EXPERIENCE AND EDUCATION -->` |
-| Sertifikasi | `<!-- CERTIFICATIONS -->` |
+| Pesan pembuka | `<!-- HELLO` (satu `<p class="msg me">` per bubble) |
+| Timeline | `<!-- STORY -->`, satu `<article class="chapter">` per tahun |
+| Proyek | `<!-- THINGS I MADE -->` |
+| Sertifikasi dan perangkat | `<!-- CERTIFICATIONS AND TOOLS -->` |
 | Artikel blog | `#view-blog` (daftar) dan `<article class="post" data-slug="...">` (isi) |
 | Warna dan font | blok `:root` di awal `<style>` |
 
@@ -90,7 +90,7 @@ Untuk artikel baru: tambah satu tombol `post-item` dengan `data-post="<slug>"` d
 
 ## Performa
 
-Muatan halaman utama: HTML sekitar 84 KB (sekitar 20 KB setelah kompresi Vercel), dua font sekitar 97 KB, sisanya gambar WebP. Tanpa canvas animasi. Lighthouse mobile lokal: Performance 100, Accessibility 100, SEO 100. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
+Muatan halaman utama: HTML sekitar 84 KB (sekitar 20 KB setelah kompresi Vercel), satu font 27 KB, sisanya gambar WebP yang di-lazy-load. Font dan foto profil di-preload, gambar proyek memakai `srcset` (800 px di HP), gambar blog `loading="lazy"`.
 
 ## Catatan
 
