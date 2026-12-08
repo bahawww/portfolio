@@ -476,7 +476,25 @@
       html.hv .article-body h2:hover .h-anchor, .h-anchor:focus-visible { opacity: 1; }
       html.hv .h-anchor:hover { color: var(--fg); }
       .h-anchor:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; border-radius: 4px; }
-      @media (hover: none), (max-width: 620px) { .h-anchor { position: static; display: inline-block; width: auto; margin-left: 8px; opacity: 1; } }
+      @media (hover: none), (max-width: 620px) { .h-anchor { position: static; left: auto; top: auto; display: inline-block; width: auto; margin-left: 8px; opacity: 1; } }
+
+      /* ---------- narrow screens: diagrams keep readable text (about 11-12 px) and scroll sideways ---------- */
+      .fig-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+      .fig-scroll::-webkit-scrollbar { display: none; }
+      @media (max-width: 620px) {
+        .fig-scroll > svg.diagram { min-width: 600px; }
+        /* the right edge fades, so a cut-off diagram reads as "there is more" */
+        .fig-scroll { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+        .fig-scroll.at-end { -webkit-mask-image: none; mask-image: none; }
+      }
+
+      /* ---------- short screens (phone in landscape): the blur bands took 40% of the height ---------- */
+      @media (max-height: 520px) {
+        /* "html" raises specificity: the base .edge rules come later in this file */
+        html .edge { height: 72px; }
+        html .edge.edge-top { height: calc(24px + env(safe-area-inset-top)); }
+        .end { height: 72px; }
+      }
 
       /* ---------- touch screens: 44 px hit areas without changing how anything looks ---------- */
       @media (pointer: coarse) {
@@ -899,7 +917,7 @@
 <h2>Loop engineering</h2>
 <p>The unit of work is a loop: the agent acts, checks, and acts again until a condition is true. Most bad agent sessions fail at the check, not at the code. "Make the text look tidy" has no check, so the agent stops when it feels done.</p>
 <p>So I write the stop condition first, as something a machine can measure. When I justified the intro on this site, the condition was: at every width from 580 to 1920 px, no gap between two words may be wider than 1.6 normal spaces. The agent measured every word gap with <code>getClientRects()</code>, found one line at 21.3 px against a 4.1 px space, and rewrote three phrases until the widest gap was 6.4 px. I looked at a screenshot only after the numbers passed.</p>
-<figure class="fig"><svg class="diagram" viewBox="0 0 640 200" role="img" aria-label="Agent loop: a task with a stop condition goes to act, then to a check that runs outside the model; pass ends the loop, fail goes back to act, within a budget of turns">
+<figure class="fig"><div class="fig-scroll"><svg class="diagram" viewBox="0 0 640 200" role="img" aria-label="Agent loop: a task with a stop condition goes to act, then to a check that runs outside the model; pass ends the loop, fail goes back to act, within a budget of turns">
   <defs><marker id="arl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrowhead"/></marker></defs>
   <g><rect x="16" y="70" width="124" height="52" rx="10" class="d-box"/><text x="78" y="93" class="d-t">Task</text><text x="78" y="109" class="d-s">done = …</text></g>
   <g><rect x="184" y="70" width="124" height="52" rx="10" class="d-box"/><text x="246" y="93" class="d-t">Act</text><text x="246" y="109" class="d-s">edit, run</text></g>
@@ -910,24 +928,24 @@
   <path d="M476 96H516" class="d-line" marker-end="url(#arl)"/><text x="497" y="86" class="d-s">pass</text>
   <path d="M414 122C414 168 246 168 246 126" class="d-line d-dash" marker-end="url(#arl)"/><text x="330" y="176" class="d-s">fail: act again</text>
   <rect x="172" y="44" width="316" height="146" rx="14" class="d-zone"/><text x="184" y="38" class="d-zone-label">budget: max N turns</text>
-</svg><figcaption>The stop condition is written before the agent starts, and something other than the model checks it.</figcaption></figure>
+</svg></div><figcaption>The stop condition is written before the agent starts, and something other than the model checks it.</figcaption></figure>
 <p>Two rules keep a loop honest. The check runs outside the model, as a test, a script or a screenshot diff, because a model that grades its own work tends to agree with itself. And the loop has a budget, because some conditions are never met. Hooks are a good home for both: Claude Code and Antigravity can run a shell command at fixed points of the agent's cycle, so the check runs whether the model remembers it or not.</p>
 
 <h2>Swarms</h2>
 <p>A swarm is many loops at once. It pays off when the work splits into parts that share no files: ten pages to migrate, four bugs in four modules, three design options to compare. In Claude Code that means subagents and git worktrees, so each agent edits its own checkout. Antigravity runs subagents in parallel too, each starting from a clean context.</p>
-<figure class="fig"><svg class="diagram" viewBox="0 0 640 226" role="img" aria-label="Swarm: one plan splits the work into four agents, each owning one folder in its own worktree; their results join in one merge step with review and checks">
+<figure class="fig"><div class="fig-scroll"><svg class="diagram" viewBox="0 0 640 226" role="img" aria-label="Swarm: one plan splits the work into four agents, each owning one folder in its own worktree; their results join in one merge step with review and checks">
   <defs><marker id="ars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrowhead"/></marker></defs>
   <rect x="200" y="6" width="200" height="210" rx="14" class="d-zone"/><text x="300" y="222" class="d-zone-label" text-anchor="middle">one worktree each</text>
   <g><rect x="16" y="84" width="124" height="52" rx="10" class="d-box"/><text x="78" y="107" class="d-t">Plan</text><text x="78" y="123" class="d-s">split by files</text></g>
   <g><rect x="212" y="16" width="176" height="40" rx="10" class="d-box"/><text x="300" y="41" class="d-t">agent A · pages/</text></g><g><rect x="212" y="66" width="176" height="40" rx="10" class="d-box"/><text x="300" y="91" class="d-t">agent B · api/</text></g><g><rect x="212" y="116" width="176" height="40" rx="10" class="d-box"/><text x="300" y="141" class="d-t">agent C · tests/</text></g><g><rect x="212" y="166" width="176" height="40" rx="10" class="d-box"/><text x="300" y="191" class="d-t">agent D · docs/</text></g>
   <g><rect x="462" y="84" width="162" height="52" rx="10" class="d-box d-accent"/><text x="543" y="107" class="d-t">Merge</text><text x="543" y="123" class="d-s">review + checks</text></g>
   <path d="M140 110C170 110 176 36 208 36" class="d-line" marker-end="url(#ars)"/><path d="M388 36C420 36 428 110 458 110" class="d-line" marker-end="url(#ars)"/><path d="M140 110C170 110 176 86 208 86" class="d-line" marker-end="url(#ars)"/><path d="M388 86C420 86 428 110 458 110" class="d-line" marker-end="url(#ars)"/><path d="M140 110C170 110 176 136 208 136" class="d-line" marker-end="url(#ars)"/><path d="M388 136C420 136 428 110 458 110" class="d-line" marker-end="url(#ars)"/><path d="M140 110C170 110 176 186 208 186" class="d-line" marker-end="url(#ars)"/><path d="M388 186C420 186 428 110 458 110" class="d-line" marker-end="url(#ars)"/>
-</svg><figcaption>Split by ownership, not by role. Each agent owns a folder and a check, so the merge is mechanical.</figcaption></figure>
+</svg></div><figcaption>Split by ownership, not by role. Each agent owns a folder and a check, so the merge is mechanical.</figcaption></figure>
 <p>The usual mistake is to split by role, with a "PM agent", a "dev agent" and a "QA agent" passing notes. That copies an org chart, and every hand-off loses context. I split by ownership instead: one agent, one set of files, one check. Keep the cost in mind too. Every agent starts with an empty context and reads the codebase again, so eight agents cost about eight times the tokens. A swarm buys breadth. It does not make eight agents think harder about one race condition.</p>
 
 <h2>Graph engineering</h2>
 <p>Real work has order. The schema exists before the API, the API before the UI, and the tests pass before anyone calls it done. A swarm ignores order; a graph writes it down. Each node is a small loop with a contract: what it reads, what it writes, and the check that proves it. Each edge says "this cannot start until that passes".</p>
-<figure class="fig"><svg class="diagram" viewBox="0 0 640 232" role="img" aria-label="Task graph: schema leads to API and to a migration test; API leads to UI and to a contract test; UI, migration test and contract test all lead to a release check">
+<figure class="fig"><div class="fig-scroll"><svg class="diagram" viewBox="0 0 640 232" role="img" aria-label="Task graph: schema leads to API and to a migration test; API leads to UI and to a contract test; UI, migration test and contract test all lead to a release check">
   <defs><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrowhead"/></marker></defs>
   <g><rect x="12" y="90" width="112" height="52" rx="10" class="d-box"/><text x="68" y="113" class="d-t">Schema</text><text x="68" y="129" class="d-s">migrate up/down</text></g>
   <g><rect x="172" y="24" width="112" height="52" rx="10" class="d-box"/><text x="228" y="47" class="d-t">API</text><text x="228" y="63" class="d-s">types compile</text></g>
@@ -942,7 +960,7 @@
   <path d="M444 50C472 50 472 106 496 106" class="d-line" marker-end="url(#arg)"/>
   <path d="M444 182C472 182 472 126 496 126" class="d-line" marker-end="url(#arg)"/>
   <path d="M228 208C236 230 552 232 560 146" class="d-line d-dash" marker-end="url(#arg)"/>
-</svg><figcaption>Each node is a small loop with its own check. An edge means: this cannot start until that passes.</figcaption></figure>
+</svg></div><figcaption>Each node is a small loop with its own check. An edge means: this cannot start until that passes.</figcaption></figure>
 <p>This is where my network background helps, because a graph of agents behaves like a routed network. A failed node should fail on its own and be retried, like a dropped packet, instead of taking the whole run down. Independent branches run in parallel, like traffic on different paths. And the plan becomes something I can review before any code exists: I read the graph, cut a node, add a check, then let it run. A dozen nodes take minutes to review. The diff they produce takes much longer.</p>
 
 <p>At every layer the job is the same: define done before the agent starts, and let something other than the model decide when it is reached. Models change every few months. That has not.</p>
@@ -997,7 +1015,7 @@ No model (price stays)     12.5%</pre>
 <figure class="fig"><div class="fig-grid"><img src="/assets/blog/udara-ringkasan.webp" srcset="/assets/blog/udara-ringkasan-600.webp 600w, /assets/blog/udara-ringkasan-800.webp 800w, /assets/blog/udara-ringkasan.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), 265px" alt="Langit Jakarta summary page" loading="lazy" width="1200" height="900" /><img src="/assets/blog/udara-simulator.webp" srcset="/assets/blog/udara-simulator-600.webp 600w, /assets/blog/udara-simulator-800.webp 800w, /assets/blog/udara-simulator.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), 265px" alt="Langit Jakarta simulator" loading="lazy" width="1200" height="900" /></div><figcaption>Left: the daily summary for all five stations. Right: the simulator, where you move pollutant sliders and watch the prediction change.</figcaption></figure>
 
 <h2>A service, not a script</h2>
-<figure class="fig"><svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Langit Jakarta architecture: Caddy routes to the API and web app; the API uses PostgreSQL and Redis; Celery worker and beat retrain models; a backup container dumps the database">
+<figure class="fig"><div class="fig-scroll"><svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Langit Jakarta architecture: Caddy routes to the API and web app; the API uses PostgreSQL and Redis; Celery worker and beat retrain models; a backup container dumps the database">
   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrowhead"/></marker></defs>
   <g><rect x="14" y="104" width="104" height="52" rx="10" class="d-box d-accent"/><text x="66" y="127" class="d-t">Caddy</text><text x="66" y="144" class="d-s">:8300 local</text></g>
   <g><rect x="166" y="40" width="112" height="44" rx="10" class="d-box"/><text x="222" y="67" class="d-t">Next.js web</text></g>
@@ -1015,7 +1033,7 @@ No model (price stays)     12.5%</pre>
   <path d="M500 118H454" class="d-line" marker-end="url(#ar2)"/>
   <path d="M500 140C470 160 470 190 454 194" class="d-line d-dash" marker-end="url(#ar2)"/>
   <path d="M500 204H454" class="d-line d-dash" marker-end="url(#ar2)"/>
-</svg><figcaption>Eight Docker Compose services. Only Caddy is published, and only on the loopback address.</figcaption></figure>
+</svg></div><figcaption>Eight Docker Compose services. Only Caddy is published, and only on the loopback address.</figcaption></figure>
 
 <p>The stack runs as eight Docker Compose services: PostgreSQL, Redis, the FastAPI backend, a Celery worker and scheduler, the Next.js frontend, Caddy, and a backup container.</p>
 <ul>
@@ -1747,6 +1765,12 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           }
           next.focus({ preventScroll: true });
           next.scrollIntoView({ behavior: reduceMotion() ? "instant" : "smooth", block: "nearest" });
+        });
+
+        /* ----- diagrams that scroll sideways: drop the edge fade once the end is reached ----- */
+        document.querySelectorAll(".fig-scroll").forEach(function (el) {
+          function edge() { el.classList.toggle("at-end", el.scrollLeft + el.clientWidth >= el.scrollWidth - 4); }
+          el.addEventListener("scroll", edge, { passive: true }); window.addEventListener("resize", edge); edge();
         });
 
         route();
