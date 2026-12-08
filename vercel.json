@@ -1,4 +1,6 @@
 {
+  "buildCommand": "python3 scripts/build-pages.py",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "redirects": [
     {

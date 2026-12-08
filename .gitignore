@@ -1,0 +1,4 @@
+# made by scripts/build-pages.py at deploy time (and locally before previewing)
+/about/
+/writing/
+/sitemap.xml
