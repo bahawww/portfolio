@@ -39,7 +39,7 @@ The current version comes from a style study kept in `taste/piyushraj/` (colour,
 The interactions are small and most of them are about networks:
 
 - My name lifts letter by letter near the cursor and picks up a colour gradient.
-- The Weave and Polines links get a dotted underline that flows like packets on hover.
+- The Weave and Semarang State Polytechnic links get a dotted underline that flows like packets on hover.
 - "17 station sites" opens a small map of Java with the backbone route through 8 cities.
 - The Final project row opens a mini terminal that pings my thesis.
 - The clock in the dock shows the time in Semarang and how far it is from the visitor. Keys `1` `2` `3` switch pages and `T` switches the theme.
