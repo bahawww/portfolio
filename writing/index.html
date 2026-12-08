@@ -451,8 +451,8 @@
       .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; z-index: 30; }
       .edge i { position: absolute; inset: 0;
         -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b));
-        -webkit-mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e));
-        mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e)); }
+        -webkit-mask-image: linear-gradient(var(--dir, to bottom), transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e));
+        mask-image: linear-gradient(var(--dir, to bottom), transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e)); }
       .edge i:nth-child(1) { --b: .5px; --a: 0%;    --c: 16.6%; --d: 33.3%; --e: 50%; }
       .edge i:nth-child(2) { --b: 1px;  --a: 16.6%; --c: 33.3%; --d: 50%;   --e: 66.6%; }
       .edge i:nth-child(3) { --b: 2px;  --a: 33.3%; --c: 50%;   --d: 66.6%; --e: 83.3%; }
@@ -460,7 +460,11 @@
       .edge i:nth-child(5) { --b: 8px;  --a: 66.6%; --c: 83.3%; --d: 100%;  --e: 101%; }
       .edge i:nth-child(6) { --b: 16px; --a: 83.3%; --c: 100%;  --d: 100%;  --e: 101%; }
       .edge::after { content: ""; position: absolute; inset: 0;
-        background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 35%, transparent) 55%, color-mix(in srgb, var(--bg) 85%, transparent) 100%); }
+        background: linear-gradient(var(--dir, to bottom), transparent 0%, color-mix(in srgb, var(--bg) 35%, transparent) 55%, color-mix(in srgb, var(--bg) 85%, transparent) 100%); }
+      /* a small band at the top, the same blur mirrored and lighter; the notch area on phones is added on top */
+      .edge.edge-top { --dir: to top; top: 0; bottom: auto; height: calc(36px + env(safe-area-inset-top)); }
+      .edge-top i:nth-child(1) { --b: .25px; } .edge-top i:nth-child(2) { --b: .5px; } .edge-top i:nth-child(3) { --b: 1px; }
+      .edge-top i:nth-child(4) { --b: 2px; } .edge-top i:nth-child(5) { --b: 4px; } .edge-top i:nth-child(6) { --b: 8px; }
 
       /* ---------- entering a page: blocks rise into place, one after another ---------- */
       .ent { animation: ent .62s cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(var(--k, 0) * 55ms); }
@@ -984,6 +988,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
     </main>
 
     <div class="edge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="edge edge-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <!-- ================= DOCK ================= -->
     <nav class="dock" id="dock" aria-label="Main navigation">
       <span class="dock-sheen" aria-hidden="true"></span>
