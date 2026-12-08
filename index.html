@@ -147,6 +147,12 @@
 
       /* ---------- letter ---------- */
       .letter p { margin: 0 0 20px; color: var(--muted); }
+      /* tidy rag: no one-word last lines, no names split over two lines */
+      .letter p, .article-body p, .article-body li, .post-title { text-wrap: pretty; }
+      /* the intro paragraphs are short: even line lengths read tidier (Chrome balances up to 6 lines, so phones keep pretty) */
+      @media (min-width: 381px) { .letter p { text-wrap: balance; } }
+      .blog-head h1, .article-head h1 { text-wrap: balance; }
+      .letter .u, .letter .sites, .nw { white-space: nowrap; }
       .letter p:first-of-type { color: var(--fg); }
       .letter b { font-weight: 500; color: var(--fg); }
       .u { color: var(--fg); text-decoration: underline dotted var(--underline); text-underline-offset: 4px; }
@@ -578,7 +584,7 @@
 <circle class="m-dot" cx="143.6" cy="30.8" r="2.2" style="--i:6"/>
 <text class="m-lbl" x="143.6" y="24.8" text-anchor="middle">Semarang</text>
 <circle class="m-dot" cx="206.6" cy="37.8" r="2.2" style="--i:7"/>
-<text class="m-lbl" x="206.6" y="31.799999999999997" text-anchor="middle">Surabaya</text></svg><span class="map-cap">17 sites across 8 cities, Serang to Surabaya</span></span></span> onto MPLS, with cutovers inside the 00:00–04:00 window, and kept 1,680 devices under watch. Now I'm finishing Telecommunications Engineering at <a class="u pkt" href="/about" data-goto="about">Semarang State Polytechnic</a> and bringing AI into networks for my final project.</p>
+<text class="m-lbl" x="206.6" y="31.799999999999997" text-anchor="middle">Surabaya</text></svg><span class="map-cap">17 sites across 8 cities, Serang to Surabaya</span></span></span> onto MPLS, with cutovers inside the <span class="nw">00:00–04:00</span> window, and kept 1,680 devices under watch. Now I'm finishing Telecommunications Engineering at <a class="u pkt" href="/about" data-goto="about">Semarang State Polytechnic</a> and bringing AI into networks for my final project.</p>
         </div>
 
         <hr>
