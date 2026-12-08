@@ -381,6 +381,63 @@
         .colon, .js .dock { animation: none !important; }
       }
 
+      /* ---------- project preview that follows the cursor ---------- */
+      .peek { position: fixed; left: 0; top: 0; z-index: 60; width: 280px; pointer-events: none; border-radius: 10px; overflow: hidden;
+        background: var(--tile); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -12px rgb(0 0 0 / .35);
+        opacity: 0; scale: .94; transform-origin: 0 100%;
+        transition: opacity .18s var(--ease), scale .28s cubic-bezier(.32,.72,0,1); }
+      .peek.on { opacity: 1; scale: 1; }
+      .peek img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+      @media (prefers-reduced-motion: reduce) { .peek { transition: opacity .1s linear; scale: 1; } }
+
+      /* ---------- toolkit: proof links ---------- */
+      .proof a { color: var(--muted); text-decoration: none; transition: color .2s var(--ease); }
+      .proof a::after { content: "\00a0\2192"; }
+      html.hv .proof a:hover { color: var(--fg); }
+      .proof a:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; border-radius: 4px; }
+      .r.flash { animation: flash 1.8s var(--ease); }
+      @keyframes flash { 0%, 45% { background: var(--hover); box-shadow: 0 0 0 1px var(--line); } 100% { background: transparent; box-shadow: 0 0 0 1px transparent; } }
+
+      /* ---------- command line (/ or Ctrl+K) ---------- */
+      .cmd { width: min(520px, calc(100% - 32px)); max-width: none; max-height: min(460px, calc(100dvh - 120px)); margin: 14vh auto auto; padding: 0; border: 0;
+        border-radius: 14px; background: var(--bg); color: var(--fg); overflow: hidden;
+        box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .06), 0 24px 60px -12px rgb(0 0 0 / .35); font: 500 13.5px/20px var(--mono); }
+      .cmd[open] { display: flex; flex-direction: column; animation: cmd-in .24s cubic-bezier(.32,.72,0,1); }
+      @keyframes cmd-in { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+      .cmd::backdrop { background: rgb(0 0 0 / .22); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+      .cmd-in { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+      .cmd-ps { flex: none; color: var(--muted); }
+      .cmd-in input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; }
+      .cmd-in input::placeholder { color: var(--faint); }
+      .cmd-out { padding: 10px 16px 0; color: var(--muted); white-space: pre-wrap; }
+      .cmd-out:empty { display: none; }
+      .cmd-out.err { color: #d97706; }
+      .cmd-list { flex: 1; margin: 0; padding: 6px; overflow-y: auto; list-style: none; }
+      .cmd-o { display: flex; align-items: baseline; gap: 12px; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+      .cmd-o[aria-selected="true"] { background: var(--hover); }
+      .cmd-c { flex: none; color: var(--fg); }
+      .cmd-d { min-width: 0; overflow: hidden; color: var(--muted); font: 500 13px/20px var(--sans); white-space: nowrap; text-overflow: ellipsis; }
+      .cmd-foot { display: flex; gap: 14px; padding: 9px 16px; border-top: 1px solid var(--line); color: var(--muted); font: 500 11.5px/16px var(--sans); }
+      .cmd-foot kbd { display: inline-block; min-width: 16px; padding: 0 4px; margin-right: 3px; border-radius: 4px; text-align: center;
+        font: 500 10.5px/16px var(--mono); color: var(--fg); background: var(--tile); box-shadow: inset 0 -1px 0 var(--line), 0 0 0 1px var(--line); }
+      @media (hover: none) { .cmd-foot { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .cmd[open] { animation: none; } }
+
+      /* ---------- reading progress: the Writing pill fills while an article is read ---------- */
+      .dock-pill { overflow: hidden; }
+      .dock-pill::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+        background: rgba(0,0,0,.07); transition: transform .12s linear; }
+      html[data-theme="dark"] .dock-pill::after { background: rgba(255,255,255,.1); }
+
+      /* ---------- page switch: view transitions (the dock stays put) ---------- */
+      html[data-vt="page"] .dock { view-transition-name: dock; }
+      html[data-vt="page"]::view-transition-old(root) { animation: vt-out .2s var(--ease) both; }
+      html[data-vt="page"]::view-transition-new(root) { animation: vt-in .34s var(--ease) both; }
+      html[data-vt="page"]::view-transition-group(dock), html[data-vt="page"]::view-transition-new(dock) { animation: none; }
+      html[data-vt="page"]::view-transition-old(dock) { display: none; }
+      @keyframes vt-out { to { opacity: 0; filter: blur(3px); transform: translateY(-6px); } }
+      @keyframes vt-in { from { opacity: 0; } }
+
       /* soft fade at the bottom edge of the window */
       /* progressive blur: six stacked layers, each blurring a band a little more than the one above it */
       .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; z-index: 30; }
@@ -563,6 +620,12 @@
   <body>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /></div>
+    <dialog class="cmd" id="cmd" aria-label="Command line">
+      <div class="cmd-in"><span class="cmd-ps" aria-hidden="true">bahar#</span><input id="cmd-input" type="text" role="combobox" aria-label="Command" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="show projects" /></div>
+      <div class="cmd-out" id="cmd-out" role="status" aria-live="polite"></div>
+      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></ul>
+      <div class="cmd-foot" aria-hidden="true"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd>pick</span><span><kbd>Tab</kbd>complete</span><span><kbd>Enter</kbd>run</span><span><kbd>Esc</kbd>close</span></div>
+    </dialog>
 
     <div class="col">
       <header class="top">
@@ -640,9 +703,9 @@
         <section class="sec" id="projects" aria-labelledby="h-proj">
           <h2 id="h-proj">Projects</h2>
           <div class="rows">
-            <a class="r" href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg class="ic svg louvre" viewBox="-11 -16 190 190" aria-hidden="true"><path fill="currentColor" d="M84.00,4.98L60.30,46.18L107.70,46.18ZM56.00,53.64L32.30,94.84L79.70,94.84ZM112.00,53.64L88.30,94.84L135.70,94.84ZM28.00,102.31L4.30,143.51L51.70,143.51ZM84.00,102.31L60.30,143.51L107.70,143.51ZM140.00,102.31L116.30,143.51L163.70,143.51ZM60.30,51.16L107.70,51.16L84.00,92.36ZM32.30,99.82L79.70,99.82L56.00,141.02ZM88.30,99.82L135.70,99.82L112.00,141.02Z"/></svg><span class="n">Louvre</span><span class="d">All my apps on one server, one domain</span><span class="v">louvre.my.id<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a class="r" href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9.5a2.5 2.5 0 0 1 .6-4.9A3.5 3.5 0 0 1 9.4 4a2.8 2.8 0 0 1 2.4 5.5z" fill="#7dd3fc"/><path d="M3 12h8" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg><span class="n">Langit Jakarta</span><span class="d">Air quality models</span><span class="v">udara.louvre.my.id<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a class="r" href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="#22c55e"/><path d="M7 4.2l2.4 1.7-.9 2.8h-3l-.9-2.8z" fill="#dcfce7"/></svg><span class="n">Sport Louvre</span><span class="d">Football player values</span><span class="v">sport.louvre.my.id<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="r" href="https://louvre.my.id/" data-peek="/assets/projects/louvre-workspace-v5-800.webp" target="_blank" rel="noopener noreferrer"><svg class="ic svg louvre" viewBox="-11 -16 190 190" aria-hidden="true"><path fill="currentColor" d="M84.00,4.98L60.30,46.18L107.70,46.18ZM56.00,53.64L32.30,94.84L79.70,94.84ZM112.00,53.64L88.30,94.84L135.70,94.84ZM28.00,102.31L4.30,143.51L51.70,143.51ZM84.00,102.31L60.30,143.51L107.70,143.51ZM140.00,102.31L116.30,143.51L163.70,143.51ZM60.30,51.16L107.70,51.16L84.00,92.36ZM32.30,99.82L79.70,99.82L56.00,141.02ZM88.30,99.82L135.70,99.82L112.00,141.02Z"/></svg><span class="n">Louvre</span><span class="d">All my apps on one server, one domain</span><span class="v">louvre.my.id<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="r" href="https://udara.louvre.my.id/" data-peek="/assets/blog/udara-light-600.webp" data-peek-dark="/assets/blog/udara-dark-600.webp" target="_blank" rel="noopener noreferrer"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9.5a2.5 2.5 0 0 1 .6-4.9A3.5 3.5 0 0 1 9.4 4a2.8 2.8 0 0 1 2.4 5.5z" fill="#7dd3fc"/><path d="M3 12h8" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg><span class="n">Langit Jakarta</span><span class="d">Air quality models</span><span class="v">udara.louvre.my.id<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="r" href="https://sport.louvre.my.id/" data-peek="/assets/blog/sport-light-600.webp" data-peek-dark="/assets/blog/sport-dark-600.webp" target="_blank" rel="noopener noreferrer"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="#22c55e"/><path d="M7 4.2l2.4 1.7-.9 2.8h-3l-.9-2.8z" fill="#dcfce7"/></svg><span class="n">Sport Louvre</span><span class="d">Football player values</span><span class="v">sport.louvre.my.id<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             <div class="hop egg">
               <button class="r" type="button" aria-expanded="false"><svg class="ic svg" viewBox="0 0 14 14" aria-hidden="true"><circle cx="3" cy="3.5" r="1.6" fill="#a78bfa"/><circle cx="11" cy="3.5" r="1.6" fill="#a78bfa"/><circle cx="7" cy="10.5" r="1.6" fill="#7c3aed"/><path d="M3 3.5h8M3 3.5l4 7 4-7" stroke="#a78bfa" stroke-width="1" fill="none"/></svg><span class="n">Final project</span><span class="d">AI for computer networks</span><span class="v">in progress<svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
               <div class="hop-detail"><div><div class="egg-body"><pre class="egg-term" aria-live="polite"></pre></div></div></div>
@@ -692,9 +755,9 @@
         <section class="sec" id="toolkit" aria-labelledby="h-tools">
           <h2 id="h-tools">Toolkit</h2>
           <div class="rows">
-            <div class="r split"><span class="n">MPLS, routing &amp; switching</span><span class="v">Huawei, Nokia, MikroTik, Cisco</span></div>
-            <div class="r split"><span class="n">Monitoring</span><span class="v">Zabbix, Prometheus, Grafana</span></div>
-            <div class="r split"><span class="n">Software</span><span class="v">Python, TypeScript</span></div>
+            <div class="hop tk"><button class="r split" type="button" aria-expanded="false"><span class="n">MPLS, routing &amp; switching</span><span class="v">Huawei, Nokia, MikroTik, Cisco<svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="hop-detail"><div><ul class="proof"><li><a href="/#experience" data-proof="home|#experience .hop:nth-of-type(1)">Weave: moved 17 station sites from MikroTik/H3C to Huawei and Nokia MPLS</a></li><li><a href="/about#certs" data-proof="about|#certs .r:nth-of-type(1)">Cisco CCNA, 2024 – 2026</a></li></ul></div></div></div>
+            <div class="hop tk"><button class="r split" type="button" aria-expanded="false"><span class="n">Monitoring</span><span class="v">Zabbix, Prometheus, Grafana<svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="hop-detail"><div><ul class="proof"><li><a href="/#experience" data-proof="home|#experience .hop:nth-of-type(1)">Weave: LibreNMS and Zabbix on Proxmox VE, 1,680 devices</a></li></ul></div></div></div>
+            <div class="hop tk"><button class="r split" type="button" aria-expanded="false"><span class="n">Software</span><span class="v">Python, TypeScript<svg class="plus" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="hop-detail"><div><ul class="proof"><li><a href="/#projects" data-proof="home|#projects a.r[href*='udara']">Langit Jakarta: FastAPI, scikit-learn and Celery</a></li><li><a href="/#projects" data-proof="home|#projects a.r[href*='sport']">Sport Louvre: FastAPI, scikit-learn and Next.js</a></li></ul></div></div></div>
           </div>
         </section>
 
@@ -918,7 +981,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
       <span class="dock-sheen" aria-hidden="true"></span>
       <span class="dock-hover" id="dock-hover" aria-hidden="true"></span>
       <span class="dock-pill" id="dock-pill" aria-hidden="true"></span>
-      <span class="clock" id="clock" tabindex="0" aria-describedby="clock-tip"><span id="clock-h">00</span><span class="colon">:</span><span id="clock-m">00</span><span class="clock-tip" id="clock-tip" role="tooltip"><span class="ct-1">Semarang · WIB, UTC+7</span><span class="ct-2" id="clock-diff"></span><span class="ct-3"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> tabs · <kbd>T</kbd> theme</span></span></span>
+      <span class="clock" id="clock" tabindex="0" aria-describedby="clock-tip"><span id="clock-h">00</span><span class="colon">:</span><span id="clock-m">00</span><span class="clock-tip" id="clock-tip" role="tooltip"><span class="ct-1">Semarang · WIB, UTC+7</span><span class="ct-2" id="clock-diff"></span><span class="ct-3"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> tabs · <kbd>T</kbd> theme · <kbd>/</kbd> command</span></span></span>
       <span class="dots" aria-hidden="true"></span>
       <button class="tab" type="button" data-goto="home" aria-label="Work">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.5 4A1.5 1.5 0 0 1 3 2.5h3.1c.4 0 .78.16 1.06.44l.9.9c.1.1.22.16.36.16H13A1.5 1.5 0 0 1 14.5 5.5v7A1.5 1.5 0 0 1 13 14H3a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
@@ -1178,6 +1241,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             window.scrollTo({ top: targetY, behavior: "instant" });
             enter(name, !booted);
             booted = true;
+            readProg();
           }
           clearTimeout(leaveT);
           if (booted && cur === name && name !== "article") {
@@ -1185,6 +1249,13 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             return;
           }
           if (!booted || reduceMotion()) { apply(); return; }
+          if (document.startViewTransition) {
+            root.setAttribute("data-vt", "page");
+            var vt = document.startViewTransition(apply);
+            var clear = function () { root.removeAttribute("data-vt"); };
+            vt.finished.then(clear, clear);
+            return;
+          }
           document.getElementById(views[cur]).classList.add("leave");
           leaveT = setTimeout(apply, 160);
         }
@@ -1333,6 +1404,187 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             }
           });
         });
+
+        /* ----- reading progress: fill the Writing pill while an article is read ----- */
+        var progRaf = 0;
+        function readProg() {
+          var p = 0;
+          if (root.getAttribute("data-view") === "article") {
+            var post = document.querySelector("#view-article .post:not([hidden])");
+            if (post) { var r = post.getBoundingClientRect(), total = r.height - innerHeight; p = total <= 0 ? 1 : Math.min(1, Math.max(0, -r.top / total)); }
+          }
+          pill.style.setProperty("--p", p.toFixed(3));
+        }
+        window.addEventListener("scroll", function () { if (!progRaf) progRaf = requestAnimationFrame(function () { progRaf = 0; readProg(); }); }, { passive: true });
+
+        /* ----- go to a row on any page, open it if it is a hop, and flash it ----- */
+        function reveal(view, sel) {
+          var same = current() === view;
+          if (!same) go(view);
+          setTimeout(function () {
+            var el = document.querySelector(sel); if (!el) return;
+            var row = el.classList.contains("hop") ? el.querySelector("button.r") : el;
+            if (el.classList.contains("hop") && !el.classList.contains("open")) row.click();
+            el.scrollIntoView({ behavior: reduceMotion() ? "instant" : "smooth", block: "center" });
+            row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
+            setTimeout(function () { row.classList.remove("flash"); }, 1900);
+          }, same ? 0 : 450);
+        }
+        document.querySelectorAll("[data-proof]").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var v = a.getAttribute("data-proof"), i = v.indexOf("|");
+            reveal(v.slice(0, i), v.slice(i + 1));
+          });
+        });
+
+        /* ----- project preview: a screenshot follows the cursor over project rows ----- */
+        (function () {
+          if (!root.classList.contains("hv")) return;
+          var rows = document.querySelectorAll("#projects a.r[data-peek]"); if (!rows.length) return;
+          var pk = document.createElement("div"); pk.className = "peek"; pk.setAttribute("aria-hidden", "true");
+          var im = document.createElement("img"); im.alt = ""; im.decoding = "async"; pk.appendChild(im); document.body.appendChild(pk);
+          var tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false;
+          function src(a) { var d = root.getAttribute("data-theme") === "dark" && a.getAttribute("data-peek-dark"); return d || a.getAttribute("data-peek"); }
+          function spot() {
+            var w = pk.offsetWidth, h = pk.offsetHeight || 175, nx = tx + 20, ny = ty - h - 16;
+            if (nx + w > innerWidth - 12) nx = tx - w - 20;
+            if (ny < 12) ny = ty + 24;
+            return [nx, ny];
+          }
+          function put() { pk.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px"; }
+          function tick() {
+            var p = spot();
+            if (reduceMotion()) { x = p[0]; y = p[1]; } else { x += (p[0] - x) * 0.2; y += (p[1] - y) * 0.2; }
+            put();
+            raf = on && (Math.abs(p[0] - x) > 0.3 || Math.abs(p[1] - y) > 0.3) ? requestAnimationFrame(tick) : 0;
+          }
+          function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+          function hide() { on = false; pk.classList.remove("on"); }
+          rows.forEach(function (a) {
+            a.addEventListener("pointerenter", function (e) {
+              if (e.pointerType !== "mouse") return;
+              var s = src(a); if (im.getAttribute("src") !== s) im.src = s;
+              tx = e.clientX; ty = e.clientY;
+              if (!on) { var p = spot(); x = p[0]; y = p[1]; put(); }
+              on = true; pk.classList.add("on"); kick();
+            });
+            a.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; kick(); });
+            a.addEventListener("pointerleave", hide);
+            a.addEventListener("click", hide);
+          });
+          window.addEventListener("scroll", hide, { passive: true });
+        })();
+
+        /* ----- command line: / or Ctrl+K, router-style commands with prefix matching ("sh pro") ----- */
+        (function () {
+          var dlg = document.getElementById("cmd"); if (!dlg || !dlg.showModal) return;
+          var input = document.getElementById("cmd-input"), list = document.getElementById("cmd-list"), out = document.getElementById("cmd-out");
+          var mail = "careerbahar@gmail.com";
+          function ext(u) { return function () { window.open(u, "_blank", "noopener"); }; }
+          function theme(t) { return function () { if (root.getAttribute("data-theme") !== t) document.getElementById("theme-toggle").click(); }; }
+          var C = [
+            ["show experience", "Weave and Telkom Indonesia", function () { reveal("home", "#experience"); }],
+            ["show projects", "Louvre, Langit Jakarta, Sport Louvre", function () { reveal("home", "#projects"); }],
+            ["show contact", "Email and CV", function () { reveal("home", "#reach"); }],
+            ["show education", "Politeknik Negeri Semarang, SMK N 1 Bukateja", function () { reveal("about", "#education"); }],
+            ["show toolkit", "MPLS, monitoring, software", function () { reveal("about", "#toolkit"); }],
+            ["show certifications", "CCNA and BNSP", function () { reveal("about", "#certs"); }],
+            ["goto work", "Work page", function () { go("home"); }],
+            ["goto writing", "All posts", function () { go("blog"); }],
+            ["goto about", "About & Contact page", function () { go("about"); }]
+          ];
+          document.querySelectorAll("#view-article .post[data-slug]").forEach(function (a) {
+            var sl = a.getAttribute("data-slug"), h = a.querySelector("h1");
+            C.push(["read " + sl, h ? h.textContent : sl, function () { if (showPost(sl)) go("article", sl); }]);
+          });
+          C.push(
+            ["open louvre", "louvre.my.id", ext("https://louvre.my.id/")],
+            ["open langit-jakarta", "udara.louvre.my.id", ext("https://udara.louvre.my.id/")],
+            ["open sport-louvre", "sport.louvre.my.id", ext("https://sport.louvre.my.id/")],
+            ["open cv", "One page, PDF", ext("/cv/CV_Bahar_Rizqi_Patria.pdf")],
+            ["open github", "github.com/bahawww", ext("https://github.com/bahawww")],
+            ["open linkedin", "linkedin.com/in/careerbahar", ext("https://www.linkedin.com/in/careerbahar")],
+            ["copy email", mail, function () {
+              if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(function () {
+                toast.textContent = "Copied: " + mail; toast.classList.add("show");
+                clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+              }); else location.href = "mailto:" + mail;
+            }],
+            ["theme dark", "Dark theme", theme("dark")],
+            ["theme light", "Light theme", theme("light")],
+            ["help", "List every command", null]
+          );
+          var shown = [], sel = 0;
+          function score(c, q) {
+            if (!q) return 1;
+            var qw = q.split(/\s+/), cw = c[0].split(" ");
+            if (qw.length <= cw.length && qw.every(function (w, i) { return cw[i].indexOf(w) === 0; })) return 3;
+            if (c[0].indexOf(q) >= 0) return 2;
+            return (c[0] + " " + c[1]).toLowerCase().indexOf(q) >= 0 ? 1 : 0;
+          }
+          function render() {
+            var q = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+            if (q === "?") q = "";
+            shown = C.map(function (c, i) { return [score(c, q), i, c]; }).filter(function (x) { return x[0] > 0; })
+              .sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+            sel = Math.min(sel, Math.max(0, shown.length - 1));
+            list.innerHTML = "";
+            shown.forEach(function (c, i) {
+              var li = document.createElement("li"); li.className = "cmd-o"; li.id = "cmd-o-" + i; li.setAttribute("role", "option");
+              li.setAttribute("aria-selected", i === sel ? "true" : "false");
+              var a = document.createElement("span"); a.className = "cmd-c"; a.textContent = c[0];
+              var b = document.createElement("span"); b.className = "cmd-d"; b.textContent = c[1];
+              li.appendChild(a); li.appendChild(b);
+              li.addEventListener("mousemove", function () { if (sel !== i) { sel = i; mark(); } });
+              li.addEventListener("click", function () { sel = i; run(); });
+              list.appendChild(li);
+            });
+            mark();
+          }
+          function mark() {
+            Array.prototype.forEach.call(list.children, function (li, i) { li.setAttribute("aria-selected", i === sel ? "true" : "false"); });
+            var cur = list.children[sel];
+            if (cur) { input.setAttribute("aria-activedescendant", cur.id); cur.scrollIntoView({ block: "nearest" }); }
+            else input.removeAttribute("aria-activedescendant");
+          }
+          function say(t, err) { out.textContent = t; out.classList.toggle("err", !!err); }
+          function run() {
+            var raw = input.value.trim();
+            var c = raw === "?" ? C[C.length - 1] : shown[sel];
+            if (!c) {
+              /* like a router: put the ^ under the first word that no command accepts */
+              var words = raw.toLowerCase().split(/\s+/), at = 0, pos = 0;
+              for (var i = 0; i < words.length; i++) {
+                var ok = C.some(function (x) { var cw = x[0].split(" "); return words.slice(0, i + 1).every(function (w, j) { return cw[j] && cw[j].indexOf(w) === 0; }); });
+                if (!ok) { at = pos; break; }
+                pos = raw.toLowerCase().indexOf(words[i], pos) + words[i].length + 1; at = pos;
+              }
+              say("bahar# " + raw + "\n" + " ".repeat(7 + Math.min(at, raw.length)) + "^\n% Invalid input detected at '^' marker. Type ? for help.", true);
+              return;
+            }
+            if (!c[2]) { input.value = ""; say("All commands. Short forms work too, like “sh pro”."); sel = 0; render(); return; }
+            dlg.close(); c[2]();
+          }
+          function open() {
+            if (dlg.open) return;
+            input.value = ""; say(""); sel = 0; render();
+            dlg.showModal(); input.focus();
+          }
+          input.addEventListener("input", function () { sel = 0; say(""); render(); });
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowDown") { e.preventDefault(); if (shown.length) { sel = (sel + 1) % shown.length; mark(); } }
+            else if (e.key === "ArrowUp") { e.preventDefault(); if (shown.length) { sel = (sel - 1 + shown.length) % shown.length; mark(); } }
+            else if (e.key === "Tab") { e.preventDefault(); if (shown[sel]) { input.value = shown[sel][0]; sel = 0; render(); } }
+            else if (e.key === "Enter") { e.preventDefault(); run(); }
+          });
+          dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+          document.addEventListener("keydown", function (e) {
+            var tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
+            if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); if (dlg.open) dlg.close(); else open(); }
+            else if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }
+          });
+        })();
 
         route();
       })();
