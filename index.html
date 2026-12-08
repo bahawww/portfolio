@@ -440,7 +440,8 @@
 
       /* soft fade at the bottom edge of the window */
       /* progressive blur: six stacked layers, each blurring a band a little more than the one above it */
-      .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; z-index: 30; }
+      /* the blurred band takes the pointer, so blurred rows under it can not be clicked or hovered; wheel and touch still scroll the page */
+      .edge { position: fixed; left: 0; right: 0; bottom: 0; height: 120px; z-index: 30; }
       .edge i { position: absolute; inset: 0;
         -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b));
         -webkit-mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e));
