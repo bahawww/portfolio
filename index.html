@@ -431,6 +431,13 @@
 
       /* ---------- page switch: view transitions (the dock stays put) ---------- */
       html[data-vt="page"] .dock { view-transition-name: dock; }
+      /* the photo and the links at the top are the same on Work and About: keep them still and live, not cross-faded.
+         When only one side has them (Writing has no header), fade them like the page. */
+      html[data-vt="page"] .top { view-transition-name: top; }
+      html[data-vt="page"]::view-transition-group(top), html[data-vt="page"]::view-transition-new(top) { animation: none; }
+      html[data-vt="page"]::view-transition-old(top) { display: none; }
+      html[data-vt="page"]::view-transition-old(top):only-child { display: block; animation: vt-out .2s var(--ease) both; }
+      html[data-vt="page"]::view-transition-new(top):only-child { animation: vt-in .34s var(--ease) both; }
       html[data-vt="page"]::view-transition-old(root) { animation: vt-out .2s var(--ease) both; }
       html[data-vt="page"]::view-transition-new(root) { animation: vt-in .34s var(--ease) both; }
       html[data-vt="page"]::view-transition-group(dock), html[data-vt="page"]::view-transition-new(dock) { animation: none; }
