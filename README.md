@@ -11,7 +11,7 @@ Three pages, switched from the dock at the bottom of the screen.
 | Page | URL | Content |
 |---|---|---|
 | Work | `/` | A short intro, Experience (click a row for details), Projects, Get in touch |
-| Writing | `/writing` | Two posts about my projects: Sport Louvre and Langit Jakarta |
+| Writing | `/writing` | Three posts: how I work with coding agents, Sport Louvre, and Langit Jakarta |
 | About & Contact | `/about` | Education, Toolkit, Certifications, and Links (CV, GitHub, LinkedIn, Instagram, email) |
 
 Light and dark themes follow the system setting, and a visitor's choice is saved in their browser.
