@@ -66,8 +66,23 @@ def eager_first_figure(page: str, slug: str) -> str:
     f = re.search(r'<figure class="fig.*?</figure>', art, re.S)
     if not f:
         return page
-    fig = f.group(0).replace(' loading="lazy"', ' fetchpriority="high"')
-    return page[: m.start()] + art.replace(f.group(0), fig, 1) + page[m.end():]
+    if 'class="fig themed"' not in f.group(0):
+        fig = f.group(0).replace(' loading="lazy"', ' fetchpriority="high"')
+        return page[: m.start()] + art.replace(f.group(0), fig, 1) + page[m.end():]
+    # A themed figure has a light and a dark image; only one is shown. Eager loading would download both,
+    # so keep both lazy (a hidden lazy image is never fetched) and preload only the one for the theme
+    # chosen in the <head> script, before the body is parsed.
+    def pick(cls):
+        img = re.search(r'<img class="%s"[^>]*>' % cls, f.group(0)).group(0)
+        return re.search(r'srcset="([^"]+)"', img).group(1), re.search(r'sizes="([^"]+)"', img).group(1)
+    (ls, lz), (ds, dz) = pick("only-light"), pick("only-dark")
+    pre = ('<script>(function(){var d=document.documentElement.getAttribute("data-theme")==="dark",l=document.createElement("link");'
+           'l.rel="preload";l.as="image";l.fetchPriority="high";l.setAttribute("imagesrcset",d?%r:%r);l.setAttribute("imagesizes",d?%r:%r);'
+           'document.head.appendChild(l);})();</script>\n    ' % (ds, ls, dz, lz)).replace("'", '"')
+    fig = f.group(0).replace('<img class=', '<img fetchpriority="high" class=')
+    page = page[: m.start()] + art.replace(f.group(0), fig, 1) + page[m.end():]
+    # after the viewport meta: before it, a phone still reports a 980 px layout width and the preload would pick the 1200 px file
+    return page.replace("    <meta name=\"color-scheme\"", "    " + pre + "<meta name=\"color-scheme\"", 1)
 
 
 for slug, title, _, desc in posts:

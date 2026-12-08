@@ -27,11 +27,11 @@
     <meta name="twitter:card" content="summary" />
     <link rel="apple-touch-icon" href="/favicon.ico" />
     <meta name="description" content="Portfolio of Bahar Rizqi Patria: Network Engineer (MPLS, fiber optic, network monitoring) and D4 Telecommunications Engineering student at Politeknik Negeri Semarang." />
-    <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-latin-400-700.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
-        font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
-        src: url("/assets/fonts/inter-latin-var.woff2") format("woff2");
+        font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap;
+        src: url("/assets/fonts/inter-latin-400-700.woff2") format("woff2");
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
       @font-face {
@@ -41,6 +41,13 @@
       @font-face {
         font-family: "Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
         src: url("/assets/fonts/plex-mono-latin-400.woff2") format("woff2");
+      }
+      /* the dock clock only needs digits and ":": this 2 KB face covers them, so phones (no clock tooltip)
+         do not download the full 15 KB mono font unless a code block or the command line is shown */
+      @font-face {
+        font-family: "Plex Mono"; font-style: normal; font-weight: 400; font-display: swap;
+        src: url("/assets/fonts/plex-mono-digits-400.woff2") format("woff2");
+        unicode-range: U+0020, U+0030-003A;
       }
       /* Taste: taste/piyushraj (values and rules). One size, two inks, hairlines, one-line rows. */
       :root {
@@ -470,6 +477,22 @@
       html.hv .h-anchor:hover { color: var(--fg); }
       .h-anchor:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; border-radius: 4px; }
       @media (hover: none), (max-width: 620px) { .h-anchor { position: static; display: inline-block; width: auto; margin-left: 8px; opacity: 1; } }
+
+      /* ---------- touch screens: 44 px hit areas without changing how anything looks ---------- */
+      @media (pointer: coarse) {
+        .tab::before { content: ""; position: absolute; inset: -6px -2px; }
+        .top-links a { position: relative; }
+        .top-links a::before { content: ""; position: absolute; inset: -5px; }
+        .h-anchor { position: relative; }
+        .h-anchor::before { content: ""; position: absolute; inset: -10px -14px; }
+      }
+      /* very narrow phones (320 px): the dock with "About & Contact" open was 8 px wider than the screen */
+      @media (max-width: 359px) {
+        .clock { padding: 0 6px 0 10px; }
+        .dots { margin: 0 2px; }
+        .tab { padding: 0 8px; }
+        .tab.theme { padding: 0 7px; }
+      }
 
       /* ---------- j / k: keep the focused row clear of the blurred bands ---------- */
       .r, .post-item { scroll-margin: 64px 0 150px; }
@@ -935,7 +958,7 @@
           </header>
           <div class="article-body">
 <p><a href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer">Sport Louvre</a> is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903 market value records since 2004, all from Transfermarkt.</p>
-<figure class="fig themed"><img class="only-dark" src="/assets/blog/sport-dark.webp" srcset="/assets/blog/sport-dark-600.webp 600w, /assets/blog/sport-dark.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/sport-light.webp" srcset="/assets/blog/sport-light-600.webp 600w, /assets/blog/sport-light.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/sport-dark.webp" srcset="/assets/blog/sport-dark-600.webp 600w, /assets/blog/sport-dark-800.webp 800w, /assets/blog/sport-dark.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/sport-light.webp" srcset="/assets/blog/sport-light-600.webp 600w, /assets/blog/sport-light-800.webp 800w, /assets/blog/sport-light.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
 
 <p>The task required two models: a Decision Tree to classify each player's price trend (rising, stable, declining, or dropping sharply), and Linear Regression to predict the next market value. I built both, but I also compared them against a simple question: what if I just assumed nothing changes?</p>
 <h2>The baseline is humbling</h2>
@@ -966,12 +989,12 @@ No model (price stays)     12.5%</pre>
           <div class="article-body">
 <p>It started as a college assignment called "From Data to an AI Solution". The first models were built in Orange Data Mining, using air quality index (ISPU) data from five monitoring stations in Jakarta, January 2024 to November 2025, published by the Jakarta Environment Agency on Satu Data Jakarta.</p>
 <p>I wanted to see what it would take to turn that notebook-style work into something that runs on its own. The result is <a href="https://udara.louvre.my.id/" target="_blank" rel="noopener noreferrer">Langit Jakarta</a>.</p>
-<figure class="fig themed"><img class="only-dark" src="/assets/blog/udara-dark.webp" srcset="/assets/blog/udara-dark-600.webp 600w, /assets/blog/udara-dark.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/udara-light.webp" srcset="/assets/blog/udara-light-600.webp 600w, /assets/blog/udara-light.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><figcaption>The model results page, in both themes.</figcaption></figure>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/udara-dark.webp" srcset="/assets/blog/udara-dark-600.webp 600w, /assets/blog/udara-dark-800.webp 800w, /assets/blog/udara-dark.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/udara-light.webp" srcset="/assets/blog/udara-light-600.webp 600w, /assets/blog/udara-light-800.webp 800w, /assets/blog/udara-light.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Langit Jakarta model results page" loading="lazy" width="1200" height="750" /><figcaption>The model results page, in both themes.</figcaption></figure>
 
 <h2>Three simple models, kept honest</h2>
 <p>The app classifies each day's air quality category from six pollutants using three plain scikit-learn models with no tuning: Decision Tree, Random Forest, and kNN. On the 626-row test set from the original assignment, the Decision Tree got 615 days right (98.24%), Random Forest 611 (97.60%), and kNN 575 (91.85%).</p>
 <p>While cleaning the data, I found 21 rows from one station in December 2024 whose labels did not match the official thresholds. Instead of deleting them, they are flagged as inconsistent so anyone can see them.</p>
-<figure class="fig"><div class="fig-grid"><img src="/assets/blog/udara-ringkasan.webp" srcset="/assets/blog/udara-ringkasan-600.webp 600w, /assets/blog/udara-ringkasan.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Langit Jakarta summary page" loading="lazy" width="1200" height="900" /><img src="/assets/blog/udara-simulator.webp" srcset="/assets/blog/udara-simulator-600.webp 600w, /assets/blog/udara-simulator.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Langit Jakarta simulator" loading="lazy" width="1200" height="900" /></div><figcaption>Left: the daily summary for all five stations. Right: the simulator, where you move pollutant sliders and watch the prediction change.</figcaption></figure>
+<figure class="fig"><div class="fig-grid"><img src="/assets/blog/udara-ringkasan.webp" srcset="/assets/blog/udara-ringkasan-600.webp 600w, /assets/blog/udara-ringkasan-800.webp 800w, /assets/blog/udara-ringkasan.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), 265px" alt="Langit Jakarta summary page" loading="lazy" width="1200" height="900" /><img src="/assets/blog/udara-simulator.webp" srcset="/assets/blog/udara-simulator-600.webp 600w, /assets/blog/udara-simulator-800.webp 800w, /assets/blog/udara-simulator.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), 265px" alt="Langit Jakarta simulator" loading="lazy" width="1200" height="900" /></div><figcaption>Left: the daily summary for all five stations. Right: the simulator, where you move pollutant sliders and watch the prediction change.</figcaption></figure>
 
 <h2>A service, not a script</h2>
 <figure class="fig"><svg class="diagram" viewBox="0 0 640 260" role="img" aria-label="Langit Jakarta architecture: Caddy routes to the API and web app; the API uses PostgreSQL and Redis; Celery worker and beat retrain models; a backup container dumps the database">
