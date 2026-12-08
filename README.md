@@ -42,14 +42,15 @@ The interactions are small and most of them are about networks:
 - The Weave and Semarang State Polytechnic links get a dotted underline that flows like packets on hover.
 - "17 station sites" opens a small map of Java with the backbone route through 8 cities.
 - The Final project row opens a mini terminal that pings my thesis.
-- The clock in the dock shows the time in Jakarta (WIB) and how far it is from the visitor. Keys `1` `2` `3` switch pages, `T` switches the theme and `/` opens the command line.
+- The clock in the dock shows the time in Jakarta (WIB) and how far it is from the visitor. Keys `1` `2` `3` switch pages, `T` switches the theme, `/` opens the command line and `J` `K` move between rows (or between headings in a post).
+- In a post, the Writing pill opens the list of sections, and `#` next to each heading copies a link to it.
 - The hover background glides between rows, the bottom edge has a progressive blur, and page blocks rise in one after another when a page opens.
 
 All motion is off for visitors who turn on *reduce motion*.
 
 ## Stack
 
-One `index.html` file with plain HTML, CSS and JavaScript. No framework, no build step, no npm dependencies. It is deployed as a static site on Vercel, and every push to `main` goes to production.
+One `index.html` file with plain HTML, CSS and JavaScript. No framework and no npm dependencies. It is deployed as a static site on Vercel, and every push to `main` goes to production. The only build step is `python3 scripts/build-pages.py`, which Vercel runs on each deploy (see `vercel.json`).
 
 Fonts are self-hosted: Inter (variable, 48 KB) and IBM Plex Mono for the clock and code blocks.
 
@@ -59,8 +60,8 @@ Last mobile Lighthouse run (local): Performance 99 to 100, Accessibility 100, SE
 
 ```
 index.html              the whole site: content, styles and scripts (the source of truth)
-about/, writing/        copies of index.html per page, made by scripts/build-pages.py
-scripts/build-pages.py  writes a static page per URL and sitemap.xml
+scripts/build-pages.py  writes a copy of index.html per URL (about/, writing/) and sitemap.xml;
+                        these are made at deploy time and are not in git (.gitignore)
 taste/piyushraj/        the style study behind the design (not deployed)
 404.html                not found page
 vercel.json             cache headers and basic security headers
@@ -75,6 +76,7 @@ assets/
 ## Running it locally
 
 ```sh
+python3 scripts/build-pages.py   # makes /about, /writing and the post pages
 python3 -m http.server 8080
 ```
 
@@ -98,9 +100,9 @@ After editing `index.html`, run:
 python3 scripts/build-pages.py
 ```
 
-It refreshes the pages in `about/` and `writing/` and `sitemap.xml`. Commit everything it writes.
+It refreshes the local pages in `about/` and `writing/` and `sitemap.xml`, so you can check them before you push. Do not commit them: git ignores them, and Vercel makes them again on each deploy.
 
-To add a post, add a `post-item` with `data-post="<slug>"` to the Writing list, then an `<article class="post" data-slug="<slug>" hidden>` inside `#view-article`. Code blocks use `<pre class="code" data-lang="sh|ts|text">` and get their colours automatically.
+To add a post, add a `post-item` with `data-post="<slug>"` to the Writing list, then an `<article class="post" data-slug="<slug>" hidden>` inside `#view-article`. Code blocks use `<pre class="code" data-lang="sh|text">` and get their colours automatically.
 
 When you replace an image, give it a new file name. Assets are cached for 7 days, so a file with the old name can keep showing the old version in visitors' browsers.
 
