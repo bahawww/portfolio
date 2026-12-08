@@ -431,13 +431,12 @@
 
       /* ---------- page switch: view transitions (the dock stays put) ---------- */
       html[data-vt="page"] .dock { view-transition-name: dock; }
-      /* the photo and the links at the top are the same on Work and About: keep them still and live, not cross-faded.
-         When only one side has them (Writing has no header), fade them like the page. */
-      html[data-vt="page"] .top { view-transition-name: top; }
+      /* the photo and the links at the top are the same on Work and About. When the old page is still at the top,
+         keep them still and live (data-vt-keep, set in go()); when it was scrolled, the header was off screen,
+         so it fades in with the page instead of popping in. */
+      html[data-vt="page"][data-vt-keep] .top { view-transition-name: top; }
       html[data-vt="page"]::view-transition-group(top), html[data-vt="page"]::view-transition-new(top) { animation: none; }
       html[data-vt="page"]::view-transition-old(top) { display: none; }
-      html[data-vt="page"]::view-transition-old(top):only-child { display: block; animation: vt-out .2s var(--ease) both; }
-      html[data-vt="page"]::view-transition-new(top):only-child { animation: vt-in .34s var(--ease) both; }
       html[data-vt="page"]::view-transition-old(root) { animation: vt-out .2s var(--ease) both; }
       html[data-vt="page"]::view-transition-new(root) { animation: vt-in .34s var(--ease) both; }
       html[data-vt="page"]::view-transition-group(dock), html[data-vt="page"]::view-transition-new(dock) { animation: none; }
@@ -1264,8 +1263,10 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           if (!booted || reduceMotion()) { apply(); return; }
           if (document.startViewTransition) {
             root.setAttribute("data-vt", "page");
+            var hasTop = function (v) { return v === "home" || v === "about"; };
+            if (hasTop(cur) && hasTop(name) && window.scrollY < 2 && targetY < 2) root.setAttribute("data-vt-keep", ""); else root.removeAttribute("data-vt-keep");
             var vt = document.startViewTransition(apply);
-            var clear = function () { root.removeAttribute("data-vt"); };
+            var clear = function () { root.removeAttribute("data-vt"); root.removeAttribute("data-vt-keep"); };
             vt.finished.then(clear, clear);
             return;
           }
