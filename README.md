@@ -42,7 +42,7 @@ The interactions are small and most of them are about networks:
 - The Weave and Semarang State Polytechnic links get a dotted underline that flows like packets on hover.
 - "17 station sites" opens a small map of Java with the backbone route through 8 cities.
 - The Final project row opens a mini terminal that pings my thesis.
-- The clock in the dock shows the time in Semarang and how far it is from the visitor. Keys `1` `2` `3` switch pages and `T` switches the theme.
+- The clock in the dock shows the time in Jakarta (WIB) and how far it is from the visitor. Keys `1` `2` `3` switch pages, `T` switches the theme and `/` opens the command line.
 - The hover background glides between rows, the bottom edge has a progressive blur, and page blocks rise in one after another when a page opens.
 
 All motion is off for visitors who turn on *reduce motion*.
