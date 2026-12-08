@@ -2,6 +2,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/writing/one-server-one-domain",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/writing/logo-from-memory",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/writing",
       "permanent": true
