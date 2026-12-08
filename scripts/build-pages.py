@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static copies of index.html for /about, /blog and every /blog/<slug>.
+"""Build static copies of index.html for /about, /writing and every /writing/<slug>.
 
 Each copy is the same single-page site, but with its own <title>, description,
 canonical URL and Open Graph tags, so search engines and link previews see the
@@ -53,8 +53,8 @@ for m in re.finditer(r'<article class="post" data-slug="([^"]+)"[^>]*>(.*?)</art
     first_p = re.search(r'<div class="article-body">\s*<p>(.*?)</p>', body, re.S)
     posts.append((slug, title, date_iso, clip(text(first_p.group(1))) if first_p else title))
 
-write("blog/index.html", with_meta(src, "Writing | Bahar Rizqi Patria",
-      "Notes on the things Bahar Rizqi Patria builds, from networks to the apps that run on them.", f"{SITE}/blog"))
+write("writing/index.html", with_meta(src, "Writing | Bahar Rizqi Patria",
+      "Notes on the things Bahar Rizqi Patria builds, from networks to the apps that run on them.", f"{SITE}/writing"))
 write("about/index.html", with_meta(src, "About & Contact | Bahar Rizqi Patria",
       "Education, toolkit, certifications and contact details of Bahar Rizqi Patria, network engineer.", f"{SITE}/about"))
 def eager_first_figure(page: str, slug: str) -> str:
@@ -71,10 +71,10 @@ def eager_first_figure(page: str, slug: str) -> str:
 
 
 for slug, title, _, desc in posts:
-    write(f"blog/{slug}/index.html", eager_first_figure(with_meta(src, f"{title} | Bahar Rizqi Patria", desc, f"{SITE}/blog/{slug}"), slug))
+    write(f"writing/{slug}/index.html", eager_first_figure(with_meta(src, f"{title} | Bahar Rizqi Patria", desc, f"{SITE}/writing/{slug}"), slug))
 
 today = date.today().isoformat()
-urls = [(f"{SITE}/", today), (f"{SITE}/about", today), (f"{SITE}/blog", today)] + [(f"{SITE}/blog/{s}", d) for s, _, d, _ in posts]
+urls = [(f"{SITE}/", today), (f"{SITE}/about", today), (f"{SITE}/writing", today)] + [(f"{SITE}/writing/{s}", d) for s, _, d, _ in posts]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 sitemap += [f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
 sitemap.append("</urlset>")

@@ -10,8 +10,8 @@ Three pages, switched from the dock at the bottom of the screen.
 
 | Page | URL | Content |
 |---|---|---|
-| Work | `/` | A short intro, Experience (click a row for details), Projects |
-| Writing | `/blog` | Four posts about my projects: Louvre, Sport Louvre, the Louvre logo, Langit Jakarta |
+| Work | `/` | A short intro, Experience (click a row for details), Projects, Get in touch |
+| Writing | `/writing` | Four posts about my projects: Louvre, Sport Louvre, the Louvre logo, Langit Jakarta |
 | About & Contact | `/about` | Education, Toolkit, Certifications, and Links (CV, GitHub, LinkedIn, Instagram, email) |
 
 Light and dark themes follow the system setting, and a visitor's choice is saved in their browser.
@@ -59,7 +59,7 @@ Last mobile Lighthouse run (local): Performance 99 to 100, Accessibility 100, SE
 
 ```
 index.html              the whole site: content, styles and scripts (the source of truth)
-about/, blog/           copies of index.html per page, made by scripts/build-pages.py
+about/, writing/        copies of index.html per page, made by scripts/build-pages.py
 scripts/build-pages.py  writes a static page per URL and sitemap.xml
 taste/piyushraj/        the style study behind the design (not deployed)
 404.html                not found page
@@ -98,7 +98,7 @@ After editing `index.html`, run:
 python3 scripts/build-pages.py
 ```
 
-It refreshes the pages in `about/` and `blog/` and `sitemap.xml`. Commit everything it writes.
+It refreshes the pages in `about/` and `writing/` and `sitemap.xml`. Commit everything it writes.
 
 To add a post, add a `post-item` with `data-post="<slug>"` to the Writing list, then an `<article class="post" data-slug="<slug>" hidden>` inside `#view-article`. Code blocks use `<pre class="code" data-lang="sh|ts|text">` and get their colours automatically.
 

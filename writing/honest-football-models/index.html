@@ -7,7 +7,7 @@
         try { t = localStorage.getItem("theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", t);
-        if (/^\/blog(\/|$)/.test(location.pathname)) document.documentElement.setAttribute("data-view", "blog");
+        if (/^\/writing(\/|$)/.test(location.pathname)) document.documentElement.setAttribute("data-view", "blog");
       })();
     </script>
     <meta charset="utf-8" />
@@ -15,17 +15,17 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <title>One server, one domain: building Louvre | Bahar Rizqi Patria</title>
+    <title>What a football dataset taught me about honest models | Bahar Rizqi Patria</title>
     <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://baharzqi.vercel.app/blog/one-server-one-domain" />
-    <link rel="canonical" href="https://baharzqi.vercel.app/blog/one-server-one-domain" />
-    <meta property="og:title" content="One server, one domain: building Louvre | Bahar Rizqi Patria" />
-    <meta property="og:description" content="By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a…" />
+    <meta property="og:url" content="https://baharzqi.vercel.app/writing/honest-football-models" />
+    <link rel="canonical" href="https://baharzqi.vercel.app/writing/honest-football-models" />
+    <meta property="og:title" content="What a football dataset taught me about honest models | Bahar Rizqi Patria" />
+    <meta property="og:description" content="Sport Louvre is a dashboard that analyzes the market value of football players from Europe&#x27;s top five leagues. The data covers 2,418 players and 47,903…" />
     <meta name="twitter:card" content="summary" />
     <link rel="apple-touch-icon" href="/favicon.ico" />
-    <meta name="description" content="By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a…" />
+    <meta name="description" content="Sport Louvre is a dashboard that analyzes the market value of football players from Europe&#x27;s top five leagues. The data covers 2,418 players and 47,903…" />
     <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
@@ -248,7 +248,7 @@
       html.hv .r:active { background: none; }
       .r .ic { flex: none; width: 14px; height: 14px; border-radius: 3px; object-fit: cover; margin-right: 6px; background: #fff; }
       .r .ic.lk { color: var(--fg); background: none; border-radius: 0; }
-      .r .v .arr { width: 11px; height: 11px; margin-left: 5px; vertical-align: -1px; color: var(--faint);
+      .r .v .arr { width: 11px; height: 11px; margin-left: 5px; vertical-align: -1px; color: var(--muted);
         transition: transform .3s cubic-bezier(.32,.72,0,1), color .25s var(--ease); }
       html.hv a.r:hover .v .arr { transform: translate(2px, -2px); color: var(--fg); }
       .r .v .cp { margin-left: 8px; padding: 1px 6px; border-radius: 5px; font-size: 11.5px; color: var(--muted); background: var(--tile); box-shadow: inset 0 0 0 1px var(--line); }
@@ -260,7 +260,7 @@
       .r .n.grow { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .r .d { min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .r .v { flex: none; margin-left: auto; padding-left: 16px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-      .r .v .plus { display: inline-block; width: 1ch; margin-left: 8px; color: var(--faint); transition: transform .2s var(--ease); }
+      .r .v .plus { display: inline-block; width: 1ch; margin-left: 8px; color: var(--muted); transition: transform .2s var(--ease); }
       .hop.open .plus { transform: rotate(45deg); }
       .hop-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }
       .hop.open .hop-detail { grid-template-rows: 1fr; }
@@ -604,6 +604,17 @@
             </div>
           </div>
         </section>
+
+        <hr>
+
+        <!-- CONTACT (end of Work) -->
+        <section class="sec" id="reach" aria-labelledby="h-reach">
+          <h2 id="h-reach">Get in touch</h2>
+          <div class="rows links">
+            <a class="r copy-email" href="mailto:careerbahar@gmail.com" title="Click to copy"><svg class="ic svg lk" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 4l6 4.6L14 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="n">Email</span><span class="d">Fastest reply</span><span class="v">careerbahar@gmail.com<span class="cp">copy</span></span></a>
+            <a class="r" href="/cv/CV_Bahar_Rizqi_Patria.pdf" target="_blank" rel="noopener"><svg class="ic svg lk" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.2L12.5 4.8v9.2a.5.5 0 0 1-.5.5H4a.5.5 0 0 1-.5-.5V2a.5.5 0 0 1 .5-.5z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.7V5h3.3M5.5 8h5M5.5 10.5h3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="n">CV</span><span class="d">One page, PDF</span><span class="v">Read<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </section>
         <div class="end"></div>
 
       </div>
@@ -684,19 +695,19 @@
         <div class="post-list">
           <button class="post-item" type="button" data-post="honest-football-models">
             <span class="post-title">What a football dataset taught me about honest models</span>
-            <span class="post-date">2026-11-13</span>
+            <span class="post-date">Nov 13, 2026</span>
           </button>
           <button class="post-item" type="button" data-post="one-server-one-domain">
             <span class="post-title">One server, one domain: building Louvre</span>
-            <span class="post-date">2026-11-12</span>
+            <span class="post-date">Nov 12, 2026</span>
           </button>
           <button class="post-item" type="button" data-post="logo-from-memory">
             <span class="post-title">Designing a logo you can draw from memory</span>
-            <span class="post-date">2026-11-11</span>
+            <span class="post-date">Nov 11, 2026</span>
           </button>
           <button class="post-item" type="button" data-post="langit-jakarta">
             <span class="post-title">Langit Jakarta: from class assignment to a self-retraining service</span>
-            <span class="post-date">2026-10-30</span>
+            <span class="post-date">Oct 30, 2026</span>
           </button>
         </div>
       </div>
@@ -712,11 +723,11 @@
         <article class="post" data-slug="honest-football-models" hidden>
           <header class="article-head">
             <h1>What a football dataset taught me about honest models</h1>
-            <span class="post-date" data-date="2026-11-13">2026-11-13</span>
+            <span class="post-date" data-date="2026-11-13">Nov 13, 2026</span>
           </header>
           <div class="article-body">
 <p><a href="https://sport.louvre.my.id/" target="_blank" rel="noopener noreferrer">Sport Louvre</a> is a dashboard that analyzes the market value of football players from Europe's top five leagues. The data covers 2,418 players and 47,903 market value records since 2004, all from Transfermarkt.</p>
-<figure class="fig themed"><img class="only-dark" src="/assets/blog/sport-dark.webp" srcset="/assets/blog/sport-dark-600.webp 600w, /assets/blog/sport-dark.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><img class="only-light" src="/assets/blog/sport-light.webp" srcset="/assets/blog/sport-light-600.webp 600w, /assets/blog/sport-light.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" loading="lazy" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
+<figure class="fig themed"><img class="only-dark" src="/assets/blog/sport-dark.webp" srcset="/assets/blog/sport-dark-600.webp 600w, /assets/blog/sport-dark.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" fetchpriority="high" width="1200" height="750" /><img class="only-light" src="/assets/blog/sport-light.webp" srcset="/assets/blog/sport-light-600.webp 600w, /assets/blog/sport-light.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Sport Louvre dashboard screenshot" fetchpriority="high" width="1200" height="750" /><figcaption>The Arena tab of Sport Louvre, with the results summary at the top.</figcaption></figure>
 
 <p>The task required two models: a Decision Tree to classify each player's price trend (rising, stable, declining, or dropping sharply), and Linear Regression to predict the next market value. I built both, but I also compared them against a simple question: what if I just assumed nothing changes?</p>
 <h2>The baseline is humbling</h2>
@@ -742,11 +753,11 @@ No model (price stays)     12.5%</pre>
         <article class="post" data-slug="one-server-one-domain" hidden>
           <header class="article-head">
             <h1>One server, one domain: building Louvre</h1>
-            <span class="post-date" data-date="2026-11-12">2026-11-12</span>
+            <span class="post-date" data-date="2026-11-12">Nov 12, 2026</span>
           </header>
           <div class="article-body">
 <p>By November 2026 I had several small apps running on my own Linux server: a football analytics dashboard, an air quality dashboard, a brand guide, and a private server dashboard. Each one lived on its own subdomain, but there was no front door. Louvre is that front door, at <a href="https://louvre.my.id/" target="_blank" rel="noopener noreferrer">louvre.my.id</a>.</p>
-<figure class="fig"><img src="/assets/blog/louvre-og.webp" srcset="/assets/blog/louvre-og-600.webp 600w, /assets/blog/louvre-og.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Louvre logo on a dark background" fetchpriority="high" width="1200" height="520" /><figcaption>The Louvre mark: one symbol for every app under the same domain.</figcaption></figure>
+<figure class="fig"><img src="/assets/blog/louvre-og.webp" srcset="/assets/blog/louvre-og-600.webp 600w, /assets/blog/louvre-og.webp 1200w" sizes="(max-width: 620px) calc(100vw - 40px), 540px" alt="Louvre logo on a dark background" loading="lazy" width="1200" height="520" /><figcaption>The Louvre mark: one symbol for every app under the same domain.</figcaption></figure>
 
 <h2>Keep the landing page boring</h2>
 <p>The landing page is built with Astro as a fully static site. There is one CSS file, no JavaScript framework shipped to the browser, and only a few small inline scripts for the theme switch, the language switch, and animations. It is available in English and Indonesian, in light and dark themes.</p>
@@ -791,7 +802,7 @@ No model (price stays)     12.5%</pre>
         <article class="post" data-slug="logo-from-memory" hidden>
           <header class="article-head">
             <h1>Designing a logo you can draw from memory</h1>
-            <span class="post-date" data-date="2026-11-11">2026-11-11</span>
+            <span class="post-date" data-date="2026-11-11">Nov 11, 2026</span>
           </header>
           <div class="article-body">
 <p>Once Louvre had a few apps, it needed a face. My one rule for the logo was simple: someone should be able to draw it from memory after seeing it once.</p>
@@ -821,7 +832,7 @@ $ python3 src/kits.py      # downloadable .zip kits</pre>
         <article class="post" data-slug="langit-jakarta" hidden>
           <header class="article-head">
             <h1>Langit Jakarta: from class assignment to a self-retraining service</h1>
-            <span class="post-date" data-date="2026-10-30">2026-10-30</span>
+            <span class="post-date" data-date="2026-10-30">Oct 30, 2026</span>
           </header>
           <div class="article-body">
 <p>It started as a college assignment called "From Data to an AI Solution". The first models were built in Orange Data Mining, using air quality index (ISPU) data from five monitoring stations in Jakarta, January 2024 to November 2025, published by the Jakarta Environment Agency on Satu Data Jakarta.</p>
@@ -1121,7 +1132,7 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           return Object.keys(views).filter(function (k) { return document.getElementById(views[k]).classList.contains("active"); })[0] || "home";
         }
         function go(name, slug, fromHistory) {
-          var path = name === "home" ? "/" : name === "article" ? "/blog/" + slug : "/" + name;
+          var path = name === "home" ? "/" : name === "article" ? "/writing/" + slug : name === "blog" ? "/writing" : "/" + name;
           if (!fromHistory && (location.pathname.replace(/\/$/, "") || "/") !== path) history.pushState({ view: name, slug: slug || null }, "", path);
           if (name === "article") document.title = (document.querySelector('#view-article .post[data-slug="' + slug + '"] h1') || {}).textContent + " | Bahar Rizqi Patria";
           else if (name === "blog") document.title = "Writing | Bahar Rizqi Patria";
@@ -1186,10 +1197,10 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
         function route() {
           if (!(history.state && history.state.view === "article")) cameFromBlog = false;
           var h = location.hash.replace(/^#/, "");
-          if (h === "blog" || h.indexOf("blog/") === 0) { history.replaceState(null, "", "/" + h); h = ""; }
+          if (/^(blog|writing)(\/|$)/.test(h)) { history.replaceState(null, "", "/" + h.replace(/^blog/, "writing")); h = ""; }
           var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").replace(/^\//, "");
-          if (path.indexOf("blog/") === 0 && showPost(path.slice(5))) go("article", path.slice(5), true);
-          else if (path === "blog") go("blog", null, true);
+          if (path.indexOf("writing/") === 0 && showPost(path.slice(8))) go("article", path.slice(8), true);
+          else if (path === "writing") go("blog", null, true);
           else if (path === "about") go("about", null, true);
           else {
             var t = h && document.getElementById(h);
@@ -1275,11 +1286,11 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
         })();
 
-        /* ----- relative post dates: "November 12, 2026 (3w ago)" ----- */
+        /* ----- relative post dates: "Nov 12, 2026 (3w ago)" ----- */
         document.querySelectorAll(".article-head .post-date[data-date]").forEach(function (el) {
           var d = new Date(el.getAttribute("data-date") + "T00:00:00"), now = new Date(), days = Math.floor((now - d) / 864e5);
           var rel = days < 1 ? "today" : days < 7 ? days + "d ago" : days < 30 ? Math.floor(days / 7) + "w ago" : days < 365 ? Math.floor(days / 30) + "mo ago" : Math.floor(days / 365) + "y ago";
-          el.textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + " (" + rel + ")";
+          el.textContent = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + " (" + rel + ")";
         });
 
         /* ----- copy email with toast ----- */
