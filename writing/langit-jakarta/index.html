@@ -385,9 +385,10 @@
         body { font-size: 15px; line-height: 25px; }
         .top { padding: 40px 0 32px; }
         .tile { --t: 52px; --tr: 12px; }
-        .r { flex-wrap: wrap; row-gap: 0; padding-top: 2px; padding-bottom: 2px; }
+        .r { flex-wrap: wrap; align-items: flex-start; row-gap: 0; padding-top: 2px; padding-bottom: 2px; }
+        .r .ic { margin-top: 5px; }
         .r .d { order: 3; width: 100%; white-space: normal; padding-left: 30px; font-size: 14px; line-height: 21px; }
-        .r .n.grow { flex: 1 1 0; white-space: normal; }
+        .r .n, .r .n.grow { flex: 1 1 0; min-width: 0; white-space: normal; }
         .rows { gap: 14px; }
         .r.split { flex-wrap: wrap; row-gap: 0; padding-top: 2px; padding-bottom: 2px; }
         .r.split .v { width: 100%; margin-left: 0; padding-left: 0; white-space: normal; }
@@ -636,7 +637,7 @@
         <section class="sec" id="education" aria-labelledby="h-edu">
           <h2 id="h-edu">Education</h2>
           <div class="rows">
-            <div class="r"><img class="ic" src="/assets/logo/polines.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">Polines</span><span class="d">D4 Telecom Engineering, GPA 3.70</span><span class="v">2023 – Present</span></div>
+            <div class="r"><img class="ic" src="/assets/logo/polines.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">Politeknik Negeri Semarang</span><span class="d">D4 Telecom, GPA 3.70</span><span class="v">2023 – Present</span></div>
             <div class="r"><img class="ic" src="/assets/logo/smkn1-bukateja.webp" width="14" height="14" alt="" loading="lazy" decoding="async" /><span class="n">SMK N 1 Bukateja</span><span class="d">Computer &amp; Network Eng.</span><span class="v">2020 – 2023</span></div>
           </div>
         </section>
