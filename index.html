@@ -1428,6 +1428,18 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
           }
         }
         window.addEventListener("popstate", route);
+        /* Escape = back. Open layers close first; the site is never left:
+           an entry this script pushed has a site page before it, the first entry goes to its parent page */
+        window.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.isComposing) return;
+          var tg = e.target;
+          if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
+          if (document.querySelector("dialog[open], .lightbox.open, .toc.open, .sites.open, .tile.big") || (tg && tg.closest && tg.closest(".sites"))) return;
+          var v = current();
+          if (history.state && history.state.view) { e.preventDefault(); history.back(); return; }
+          var up = v === "article" ? "/writing" : v !== "home" ? "/" : null;
+          if (up) { e.preventDefault(); history.replaceState(null, "", up); route(); }
+        }, true);
         document.querySelectorAll('a[href^="#"]').forEach(function (a) {
           a.addEventListener("click", function (e) {
             var t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
