@@ -426,7 +426,6 @@
       .cmd-c { flex: none; color: var(--fg); }
       .cmd-d { min-width: 0; overflow: hidden; color: var(--muted); font: 500 13px/20px var(--sans); white-space: nowrap; text-overflow: ellipsis; }
       @media (hover: none) {
-        .clock { cursor: pointer; -webkit-tap-highlight-color: transparent; }
         .cmd-foot { display: none !important; }
         .cmd-o { padding-top: 12px; padding-bottom: 12px; }
       }
@@ -1698,13 +1697,6 @@ $ curl -sI https://udara.louvre.my.id/ | head -1</pre>
             else if (e.key === "Enter") { e.preventDefault(); run(); }
           });
           dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-          /* touch screens have no / key: a tap on the clock opens the command line */
-          var clk = document.getElementById("clock");
-          if (clk && window.matchMedia && window.matchMedia("(hover: none)").matches) {
-            clk.setAttribute("role", "button");
-            clk.setAttribute("aria-label", "Open the command line");
-            clk.addEventListener("click", open);
-          }
           document.addEventListener("keydown", function (e) {
             var tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
             if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); if (dlg.open) dlg.close(); else open(); }
