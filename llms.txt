@@ -6,7 +6,7 @@ At Weave I moved 17 station sites onto MPLS, with every cutover inside the 00:00
 
 ## Work
 
-- [Weave, IP Network Engineer Support (Feb – Sep 2026)](https://baharzqi.vercel.app/#experience): Migrated the Viberlink B2B network at 17 station sites (Jabodetabek, Bandung, Sukabumi, Cianjur, Serang, Purwokerto, Yogyakarta, Semarang, and Surabaya) from MikroTik CRS326/H3C to Huawei and Nokia MPLS. Built Proxmox VE based network monitoring (LibreNMS and Zabbix) for real-time monitoring of 1,680 devices.
+- [Weave, IP Network Engineer (Feb – Sep 2026)](https://baharzqi.vercel.app/#experience): Migrated the Viberlink B2B network at 17 station sites (Jabodetabek, Bandung, Sukabumi, Cianjur, Serang, Purwokerto, Yogyakarta, Semarang, and Surabaya) from MikroTik CRS326/H3C to Huawei and Nokia MPLS. Built Proxmox VE based network monitoring (LibreNMS and Zabbix) for real-time monitoring of 1,680 devices.
 - [Telkom Indonesia, Operations Support (Jan – Jul 2022)](https://baharzqi.vercel.app/#experience): Managed daily Work Order distribution to field technicians for IndiHome new installations and dismantling.
 - [Louvre](https://louvre.my.id/): All my apps on one server, one domain.
 - [Langit Jakarta](https://udara.louvre.my.id/): Air quality models. Code: https://github.com/bahawww/langit-jakarta-ispu
