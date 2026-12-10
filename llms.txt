@@ -1,0 +1,33 @@
+# Bahar Rizqi Patria
+
+> Network engineer who looks after the links you never notice, because they never fail.
+
+At Weave I moved 17 station sites onto MPLS, with every cutover inside the 00:00–04:00 window, and kept 1,680 devices under watch. Now I'm in my final year of Telecommunications Engineering at Semarang State Polytechnic and bringing AI into networks for my final project.
+
+## Work
+
+- [Weave, IP Network Engineer Support (Feb – Sep 2026)](https://baharzqi.vercel.app/#experience): Migrated the Viberlink B2B network at 17 station sites (Jabodetabek, Bandung, Sukabumi, Cianjur, Serang, Purwokerto, Yogyakarta, Semarang, and Surabaya) from MikroTik CRS326/H3C to Huawei and Nokia MPLS. Built Proxmox VE based network monitoring (LibreNMS and Zabbix) for real-time monitoring of 1,680 devices.
+- [Telkom Indonesia, Operations Support (Jan – Jul 2022)](https://baharzqi.vercel.app/#experience): Managed daily Work Order distribution to field technicians for IndiHome new installations and dismantling.
+- [Louvre](https://louvre.my.id/): All my apps on one server, one domain.
+- [Langit Jakarta](https://udara.louvre.my.id/): Air quality models. Code: https://github.com/bahawww/langit-jakarta-ispu
+- [Sport Louvre](https://sport.louvre.my.id/): Football player values. Code: https://github.com/bahawww/sport-louvre
+- Final project: AI for computer networks, in progress.
+
+## Writing
+
+- [Loops, swarms and graphs: how I work with coding agents](https://baharzqi.vercel.app/writing/loops-swarms-graphs) (Dec 7, 2026)
+- [What a football dataset taught me about honest models](https://baharzqi.vercel.app/writing/honest-football-models) (Nov 1, 2026)
+- [Langit Jakarta: from class assignment to a self-retraining service](https://baharzqi.vercel.app/writing/langit-jakarta) (Oct 4, 2026)
+
+## Pages
+
+- [Home](https://baharzqi.vercel.app/)
+- [About & Contact](https://baharzqi.vercel.app/about): Education, toolkit, certifications and contact details.
+- [CV](https://baharzqi.vercel.app/cv/CV_Bahar_Rizqi_Patria.pdf): One page, PDF.
+
+## Contact
+
+- Email (fastest reply): careerbahar@gmail.com
+- LinkedIn: https://www.linkedin.com/in/careerbahar
+- GitHub: https://github.com/bahawww
+- Instagram (DMs are open): https://www.instagram.com/baharzqi
