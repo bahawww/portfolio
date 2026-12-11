@@ -23,7 +23,7 @@ At Weave I moved 17 station sites onto MPLS, with every cutover inside the 00:00
 
 - [Home](https://baharzqi.vercel.app/)
 - [About & Contact](https://baharzqi.vercel.app/about): Education, toolkit, certifications and contact details.
-- [CV](https://baharzqi.vercel.app/cv/CV_Bahar_Rizqi_Patria.pdf?v=20261210): One page, PDF.
+- [CV](https://baharzqi.vercel.app/cv/CV_Bahar_Rizqi_Patria.pdf?v=20261211): One page, PDF.
 
 ## Contact
 
