@@ -524,33 +524,18 @@
     var next = targetTheme || (cur === "dark" ? "light" : "dark");
     if (next === cur) return;
     try { localStorage.setItem("theme", next); } catch (e) {}
-    var x = innerWidth / 2, y = innerHeight;
-    if (themeBtn) {
-      var rect = themeBtn.getBoundingClientRect();
-      x = rect.left + rect.width / 2;
-      y = rect.top + rect.height / 2;
-    }
-    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    root.style.setProperty("--tx", x.toFixed(1) + "px");
-    root.style.setProperty("--ty", y.toFixed(1) + "px");
-    root.style.setProperty("--tr", Math.ceil(r) + "px");
 
     function swap() {
       root.setAttribute("data-theme", next);
       syncThemeMeta(next);
     }
-    if (document.startViewTransition && !reduceMotion()) {
-      var seq = ++vtSeq;
-      root.setAttribute("data-vt", "theme");
-      root.removeAttribute("data-vt-keep");
-      var vt = document.startViewTransition(swap);
-      var finish = function () { if (seq === vtSeq) root.removeAttribute("data-vt"); };
-      vt.finished.then(finish, finish);
-    } else {
-      root.classList.add("no-theme-anim");
+    if (reduceMotion() || !document.startViewTransition) {
       swap();
-      void root.offsetWidth;
-      requestAnimationFrame(function () { root.classList.remove("no-theme-anim"); });
+    } else {
+      ++vtSeq;
+      root.removeAttribute("data-vt");
+      root.removeAttribute("data-vt-keep");
+      document.startViewTransition(swap);
     }
     announce("Switched to " + next + " theme");
   }

@@ -556,7 +556,7 @@ html.hv .proj-note:hover { color: var(--fg); background: var(--hover); border-co
 .tab {
   position: relative; display: flex; align-items: center; justify-content: center;
   height: 32px; padding: 0 10px; border-radius: 999px;
-  color: var(--muted); transition: color .25s var(--ease);
+  color: var(--muted); text-decoration: none; transition: color .25s var(--ease);
 }
 html.hv .tab:hover { color: var(--fg); }
 .tab.active { color: #000; }
@@ -573,19 +573,12 @@ html.hv .tab:not(.theme):hover svg { transform: translateY(-1px) scale(1.08); }
   font-size: 12.5px; line-height: 1; font-weight: 500; white-space: nowrap;
 }
 
-/* theme toggle: smooth cross-spin between sun and moon */
-.tab.theme { display: grid; place-items: center; width: 32px; padding: 0; margin-right: 2px; }
-.tab.theme svg {
-  grid-area: 1 / 1; width: 14px; height: 14px;
-  transition: transform .34s var(--ease-out), opacity .22s var(--ease);
-}
-.icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
-.icon-moon { opacity: 0; transform: rotate(-90deg) scale(.6); }
-html[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(.6); }
-html[data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
-html.hv .tab.theme:hover .icon-sun { transform: rotate(18deg) scale(1.08); }
-html.hv[data-theme="dark"] .tab.theme:hover .icon-sun { transform: rotate(90deg) scale(.6); }
-html.hv[data-theme="dark"] .tab.theme:hover .icon-moon { transform: rotate(-14deg) scale(1.08); }
+/* theme toggle: simple sun/moon swap */
+.tab.theme { width: 32px; padding: 0; margin-right: 2px; }
+.tab.theme svg { width: 14px; height: 14px; }
+.icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: block; }
 
 /* tooltip label on icon-only dock tabs */
 .tab[data-goto]::after {
@@ -671,73 +664,26 @@ html.hv .proof a:hover { color: var(--fg); }
   background: var(--bg); color: var(--fg); overflow: hidden; overscroll-behavior: contain;
   box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .06), 0 24px 60px -12px rgb(0 0 0 / .35);
   font: 400 13.5px/20px var(--mono);
-  opacity: 0; transform: translateY(6px) scale(.98);
-  transition: opacity .15s var(--ease), transform .16s var(--ease), overlay .16s allow-discrete, display .16s allow-discrete;
 }
-.cmd[open] {
-  display: flex; flex-direction: column; opacity: 1; transform: none;
-  transition: opacity .22s var(--ease-out), transform .24s var(--ease-out), overlay .24s allow-discrete, display .24s allow-discrete;
-}
-@starting-style {
-  .cmd[open] { opacity: 0; transform: translateY(6px) scale(.98); }
-}
-.cmd::backdrop {
-  background: rgb(0 0 0 / 0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px);
-  transition: background-color .16s var(--ease), backdrop-filter .16s var(--ease), -webkit-backdrop-filter .16s var(--ease), overlay .16s allow-discrete, display .16s allow-discrete;
-}
-.cmd[open]::backdrop {
-  background: rgb(0 0 0 / .24); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  transition: background-color .22s var(--ease-out), backdrop-filter .22s var(--ease-out), -webkit-backdrop-filter .22s var(--ease-out), overlay .24s allow-discrete, display .24s allow-discrete;
-}
-@starting-style {
-  .cmd[open]::backdrop { background: rgb(0 0 0 / 0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); }
-}
-.cmd-in {
-  display: flex; align-items: center; gap: 8px; padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-  transition: box-shadow .18s var(--ease);
-}
-.cmd-in:focus-within { box-shadow: inset 0 -2px 0 var(--fg); }
+.cmd[open] { display: flex; flex-direction: column; animation: cmd-in .24s var(--ease-out); }
+@keyframes cmd-in { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+.cmd::backdrop { background: rgb(0 0 0 / .22); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.cmd-in { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .cmd-ps { flex: none; color: var(--muted); }
-.cmd-in input {
-  flex: 1; min-width: 0; padding: 0; border: 0; outline: none;
-  background: none; color: var(--fg); font: inherit;
-}
-.cmd-in input::placeholder { color: var(--muted); opacity: 1; }
-.cmd-close {
-  flex: none; display: grid; place-items: center;
-  width: 28px; height: 28px; border-radius: 7px;
-  border: 1px solid var(--border-ui); color: var(--muted); background: transparent;
-  font: 400 12px/1 var(--sans);
-  transition: color .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease);
-}
-.cmd-close svg { width: 14px; height: 14px; }
-html.hv .cmd-close:hover { color: var(--fg); background: var(--hover); border-color: var(--fg); }
+.cmd-in input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; }
+.cmd-in input::placeholder { color: var(--faint); }
 .cmd-out { padding: 10px 16px 0; color: var(--muted); white-space: pre-wrap; }
 .cmd-out:empty { display: none; }
 .cmd-out.err { color: var(--signal-warn); }
 .cmd-list { flex: 1; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
-.cmd-o {
-  position: relative; display: flex; align-items: baseline; gap: 12px;
-  padding: 7px 10px 7px 13px; border-radius: 8px; cursor: pointer;
-}
-.cmd-o[aria-selected="true"] {
-  background: var(--tile);
-  box-shadow: inset 3px 0 0 var(--fg), inset 0 0 0 1px var(--border-ui);
-}
+.cmd-o { display: flex; align-items: baseline; gap: 12px; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.cmd-o[aria-selected="true"] { background: var(--hover); }
 .cmd-c { flex: none; color: var(--fg); }
-.cmd-d {
-  min-width: 0; overflow: hidden; color: var(--muted);
-  font: 500 13px/20px var(--sans); white-space: nowrap; text-overflow: ellipsis;
-}
-.cmd-foot {
-  display: flex; gap: 14px; padding: 9px 16px; border-top: 1px solid var(--line);
-  color: var(--muted); font: 500 12px/18px var(--sans);
-}
+.cmd-d { min-width: 0; overflow: hidden; color: var(--muted); font: 500 13px/20px var(--sans); white-space: nowrap; text-overflow: ellipsis; }
+.cmd-foot { display: flex; gap: 14px; padding: 9px 16px; border-top: 1px solid var(--line); color: var(--muted); font: 500 11.5px/16px var(--sans); }
 .cmd-foot kbd {
-  display: inline-block; min-width: 18px; padding: 0 4px; margin-right: 3px;
-  border-radius: 4px; text-align: center;
-  font: 400 12px/17px var(--mono); color: var(--fg); background: var(--tile);
+  display: inline-block; min-width: 16px; padding: 0 4px; margin-right: 3px; border-radius: 4px; text-align: center;
+  font: 400 10.5px/16px var(--mono); color: var(--fg); background: var(--tile);
   box-shadow: inset 0 -1px 0 var(--line), 0 0 0 1px var(--line);
 }
 @media (hover: none) {
@@ -745,7 +691,7 @@ html.hv .cmd-close:hover { color: var(--fg); background: var(--hover); border-co
   .cmd-o { padding-top: 12px; padding-bottom: 12px; }
 }
 
-/* ---------- view transitions: page & origin-anchored theme ---------- */
+/* ---------- view transitions: page ---------- */
 html[data-vt="page"] .dock { view-transition-name: dock; }
 html[data-vt="page"][data-vt-keep] .top { view-transition-name: top; }
 html[data-vt="page"]::view-transition-group(top),
@@ -757,17 +703,6 @@ html[data-vt="page"]::view-transition-old(dock) { display: none; }
 html[data-vt="page"]::view-transition-old(root) { animation: vt-out .18s var(--ease) both; }
 html[data-vt="page"]::view-transition-new(root) { animation: none; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
-
-html[data-vt="theme"]::view-transition-old(root),
-html[data-vt="theme"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html[data-vt="theme"]::view-transition-new(root) {
-  animation: vt-theme .42s var(--ease-out) both;
-}
-@keyframes vt-theme {
-  from { clip-path: circle(0px at var(--tx, 50%) var(--ty, 50%)); }
-  to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 50%)); }
-}
-.no-theme-anim, .no-theme-anim * { transition: none !important; }
 
 /* ---------- article: table of contents from Writing pill ---------- */
 .tab.has-toc .lbl span::after {
@@ -914,7 +849,7 @@ html.hv .post-item:hover .post-title { color: var(--fg); }
 .back-btn {
   display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
   font-size: 13px; font-weight: 500; color: var(--muted); padding: 6px 0;
-  transition: color .2s var(--ease);
+  text-decoration: none; transition: color .2s var(--ease);
 }
 html.hv .back-btn:hover { color: var(--fg); }
 .back-btn svg { width: 15px; height: 15px; transition: transform .22s var(--ease-out); }
