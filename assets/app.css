@@ -778,22 +778,39 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
 /* ---------- j / k: keep focused rows clear of edge fades ---------- */
 .r, .post-item { scroll-margin: 64px 0 150px; }
 
-/* ---------- subtle top & bottom edge fades (pure CSS gradient, zero blur jank) ---------- */
+/* ---------- edge fades (lightweight 2-strip progressive blur at bottom; blocks accidental hover/tap) ---------- */
 .edge {
   position: fixed; left: 50%; bottom: 0; width: min(100%, 660px);
-  translate: -50% 0; height: calc(104px + env(safe-area-inset-bottom)); z-index: 30;
-  pointer-events: none;
-  background: linear-gradient(to top, var(--bg) 18%, rgb(253 253 252 / .82) 55%, transparent);
+  translate: -50% 0; height: calc(108px + env(safe-area-inset-bottom)); z-index: 30;
+  pointer-events: auto; touch-action: pan-y; cursor: default;
+  contain: strict;
 }
-.edge i { display: none; }
-html[data-theme="dark"] .edge {
-  background: linear-gradient(to top, var(--bg) 18%, rgb(17 17 16 / .82) 55%, transparent);
+.edge i {
+  position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e));
+  mask-image: linear-gradient(to bottom, transparent var(--a), #000 var(--c), #000 var(--d), transparent var(--e));
 }
+/* 2 tight strips instead of 4 full-height layers: tiny 2px upper band + 8px cropped to bottom 58% */
+.edge i:nth-child(1) { top: 0; --b: 2px; --a: 0%; --c: 32%; --d: 72%; --e: 96%; }
+.edge i:nth-child(2) { height: 58%; --b: 8px; --a: 0%; --c: 48%; --d: 100%; --e: 101%; }
+.edge i:nth-child(3), .edge i:nth-child(4) { display: none; }
+.edge::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, rgb(253 253 252 / .36) 52%, rgb(253 253 252 / .86) 100%);
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 36%, transparent) 52%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
+}
+html[data-theme="dark"] .edge::after {
+  background: linear-gradient(to bottom, transparent 0%, rgb(17 17 16 / .36) 52%, rgb(17 17 16 / .86) 100%);
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 36%, transparent) 52%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
+}
+/* top edge: zero-blur lightweight fade so header & iPhone notch stay crisp and tappable */
 .edge.edge-top {
   top: 0; bottom: auto; height: calc(36px + env(safe-area-inset-top));
   pointer-events: none;
   background: linear-gradient(to bottom, var(--bg) 24%, rgb(253 253 252 / .78) 64%, transparent);
 }
+.edge.edge-top i, .edge.edge-top::after { display: none; }
 html[data-theme="dark"] .edge.edge-top {
   background: linear-gradient(to bottom, var(--bg) 24%, rgb(17 17 16 / .78) 64%, transparent);
 }
