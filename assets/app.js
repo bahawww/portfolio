@@ -626,7 +626,7 @@
     }
 
     document.querySelectorAll(".rows").forEach(function (list) {
-      bindRowGlide(list, "a.r:not(.r-static), button.r:not(.r-static)");
+      bindRowGlide(list, "li.proj-li, li:not(.proj-li) > a.r:not(.r-static), button.r:not(.r-static)");
     });
     var postList = document.querySelector("#view-blog .post-list");
     if (postList) {
