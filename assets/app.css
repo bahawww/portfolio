@@ -484,7 +484,7 @@ html.hv a.r:hover .v .cp { color: var(--fg); }
 /* project rows: flush-right at rest; quiet notes micro-tag reveals on hover / focus-within */
 .proj-li {
   display: flex; align-items: center; gap: 0; min-width: 0;
-  width: calc(100% + 16px); margin: 0 -8px; padding: 0 8px; border-radius: 8px;
+  width: auto; margin: 0 -8px; padding: 0 8px; border-radius: 8px;
 }
 .proj-li > .r { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; padding: 0; }
 .proj-note {
@@ -1225,7 +1225,7 @@ pre.code .line::before {
     width: 100%; margin-left: 0; padding-left: 26px;
     display: flex; align-items: center; justify-content: flex-start;
   }
-  .proj-li { flex-wrap: wrap; align-items: flex-start; row-gap: 4px; width: calc(100% + 16px); margin: 0 -8px; padding: 0 8px; }
+  .proj-li { flex-wrap: wrap; align-items: flex-start; row-gap: 4px; width: auto; margin: 0 -8px; padding: 0 8px; }
   .proj-li > .r { width: 100%; margin: 0; padding: 2px 0; flex: 1 0 100%; }
   .proj-note { max-width: none; opacity: 1; padding: 2px 7px; border-width: 1px; margin-left: 26px; }
   .hop-detail ul { padding-left: 22px; }
