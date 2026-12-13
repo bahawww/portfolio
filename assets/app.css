@@ -140,6 +140,9 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; text-align: left; }
 img { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px; }
+main.view:focus, main.view:focus-visible,
+.sec[tabindex="-1"]:focus, .sec[tabindex="-1"]:focus-visible,
+h2[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* hide inactive views before JS boots (zero FOUC) */
