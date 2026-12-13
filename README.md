@@ -40,7 +40,7 @@ The interactions are small and most of them are about networks:
 
 - My name lifts letter by letter near the cursor and picks up a colour gradient.
 - The Weave and Semarang State Polytechnic links get a dotted underline that flows like packets on hover.
-- "17 station sites" opens a small map of Java with the backbone route through 8 cities.
+- "17 station sites" opens a small map of Java with the backbone route through 9 cities.
 - The Final project row opens a mini terminal that pings my thesis.
 - The clock in the dock shows the time in Jakarta (WIB) and how far it is from the visitor. Keys `1` `2` `3` switch pages, `T` switches the theme, `/` opens the command line and `J` `K` move between rows (or between headings in a post).
 - In a post, the Writing pill opens the list of sections, and `#` next to each heading copies a link to it.
@@ -50,34 +50,36 @@ All motion is off for visitors who turn on *reduce motion*.
 
 ## Stack
 
-One `index.html` file with plain HTML, CSS and JavaScript. No framework and no npm dependencies. It is deployed as a static site on Vercel, and every push to `main` goes to production. The only build step is `python3 scripts/build-pages.py`, which Vercel runs on each deploy (see `vercel.json`).
+Plain HTML (`index.html`), CSS (`assets/app.css`), and JavaScript (`assets/app.js`). No framework and no npm dependencies. It is deployed as a static site on Vercel, and every push to `main` goes to production. The only build step is `python3 scripts/build-pages.py` (Python 3 standard library only), which minifies and content-hashes `assets/app.css` and `assets/app.js`, emits route-specific static HTML and `sitemap.xml` into `dist/`, and runs a validation gate on every deploy (see `vercel.json`).
 
-Fonts are self-hosted: Inter (variable, 48 KB) and IBM Plex Mono for the clock and code blocks.
+Fonts are self-hosted: a 19 KB Inter Latin variable subset, a 9 KB IBM Plex Mono subset for code blocks and the command line, and a 2 KB digits-only Plex Mono subset for the dock clock.
 
 Last mobile Lighthouse run (local): Performance 99 to 100, Accessibility 100, SEO 100, CLS 0.
 
 ## Layout
 
 ```
-index.html              the whole site: content, styles and scripts (the source of truth)
-scripts/build-pages.py  writes a copy of index.html per URL (about/, writing/) and sitemap.xml;
-                        these are made at deploy time and are not in git (.gitignore)
-taste/piyushraj/        the style study behind the design (not deployed)
-404.html                not found page
-vercel.json             cache headers and basic security headers
-cv/                     my CV as a PDF
+index.html              site markup and content (the source of truth)
 assets/
-  fonts/                Inter, IBM Plex Mono and their OFL licences
+  app.css               site styles (minified + content-hashed into dist/assets/app.<hash>.css)
+  app.js                site interactions and router (minified + content-hashed into dist/assets/app.<hash>.js)
+  fonts/                Inter (19 KB subset), IBM Plex Mono (9 KB + 2 KB digits) and OFL licences
   logo/                 logos of workplaces, campus and certifications (WebP, 96 px)
   projects/             project images (1600 px and 800 px)
-  blog/                 post images (1200 px, plus 600 px versions for phones)
+  blog/                 post images (1200 px, plus 600 px and 800 px versions)
+scripts/build-pages.py  builds dist/ (hashed CSS/JS, per-route HTML, sitemap.xml) and validates links & CSP
+dist/                   deployable static output (built at deploy time, gitignored)
+taste/piyushraj/        the style study behind the design (not deployed)
+404.html                not found page
+vercel.json             build config, redirects, cache headers, and security headers (CSP, HSTS, etc.)
+cv/                     my CV as a PDF
 ```
 
 ## Running it locally
 
 ```sh
-python3 scripts/build-pages.py   # makes /about, /writing and the post pages
-python3 -m http.server 8080
+python3 scripts/build-pages.py   # builds dist/ (hashed assets, /about, /writing, posts, sitemap.xml)
+python3 -m http.server 8080 -d dist
 ```
 
 Then open http://localhost:8080. Use a server, not `file://`, so fonts, the favicon and the `/cv/...` link load.
@@ -94,17 +96,17 @@ Then open http://localhost:8080. Use a server, not `file://`, so fonts, the favi
 | Post list and posts | `#view-blog` and `<article class="post" data-slug="...">` |
 | Dock | `<nav class="dock"` |
 
-After editing `index.html`, run:
+After editing `index.html`, `assets/app.css`, or `assets/app.js`, run:
 
 ```sh
 python3 scripts/build-pages.py
 ```
 
-It refreshes the local pages in `about/` and `writing/` and `sitemap.xml`, so you can check them before you push. Do not commit them: git ignores them, and Vercel makes them again on each deploy.
+It rebuilds `dist/` and runs the validation gate (slug parity, local asset checks, `rel="noopener noreferrer"`, and boot-script CSP hash parity). Do not commit `dist/`: git ignores it, and Vercel builds it on each deploy.
 
 To add a post, add a `post-item` with `data-post="<slug>"` to the Writing list, then an `<article class="post" data-slug="<slug>" hidden>` inside `#view-article`. Code blocks use `<pre class="code" data-lang="sh|text">` and get their colours automatically.
 
-When you replace an image, give it a new file name. Assets are cached for 7 days, so a file with the old name can keep showing the old version in visitors' browsers.
+CSS and JS are content-hashed and cached as `immutable` for a year; when you replace an image or PDF, give it a new file name (or query version) because unhashed assets are cached for 7 days.
 
 ## Notes
 

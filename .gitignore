@@ -1,4 +1,5 @@
 # made by scripts/build-pages.py at deploy time (and locally before previewing)
+dist/
 /about/
 /writing/
 /sitemap.xml
