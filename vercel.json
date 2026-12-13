@@ -54,7 +54,7 @@
       ]
     },
     {
-      "source": "/assets/app\\.[a-f0-9]+\\.(css|js)",
+      "source": "/assets/app.:hash.:ext",
       "headers": [
         {
           "key": "Cache-Control",
